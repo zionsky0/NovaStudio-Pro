@@ -18,12 +18,12 @@
 </a>
 &nbsp;
 <a href="https://novastudiopro.tech/#download">
-  <img src="https://img.shields.io/badge/⬇_DOWNLOAD_%26_TRY_FREE-v4.1.1-6366f1?style=for-the-badge&logoColor=white" alt="Download & Try Free v4.1.1" height="44" />
+  <img src="https://img.shields.io/badge/⬇_DOWNLOAD_%26_TRY_FREE-v4.2.0-6366f1?style=for-the-badge&logoColor=white" alt="Download & Try Free v4.2.0" height="44" />
 </a>
 
 <br /><br />
 
-> **Download & try NovaStudio Pro for free first!** Grab the latest Windows or macOS build directly from **[novastudiopro.tech/#download](https://novastudiopro.tech/#download)** or **[GitHub Releases v4.1.1](https://github.com/zionsky0/NovaStudio-Pro/releases/tag/v4.1.1)** ([Windows Installer `.exe`](https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.1.1/NovaStudio-Pro-Setup.exe) · [macOS `.app` `.zip`](https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.1.1/NovaStudio-Pro-macOS-AppleSilicon.zip)), then unlock full 4K rendering & exports with a one-time Polar.sh license key.
+> **Download & try NovaStudio Pro for free first!** Grab the latest Windows or macOS build directly from **[novastudiopro.tech/#download](https://novastudiopro.tech/#download)** or **[GitHub Releases v4.2.0](https://github.com/zionsky0/NovaStudio-Pro/releases/tag/v4.2.0)** ([Windows Installer `.exe`](https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.2.0/NovaStudio-Pro-Setup.exe) · [macOS `.app` `.zip`](https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.2.0/NovaStudio-Pro-macOS-AppleSilicon.zip)), then unlock full 4K rendering & exports with a one-time Polar.sh license key.
 
 <br />
 

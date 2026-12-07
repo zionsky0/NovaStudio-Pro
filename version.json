@@ -1,8 +1,8 @@
 {
-  "version": "4.1.1",
-  "tag": "v4.1.1",
+  "version": "4.2.0",
+  "tag": "v4.2.0",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.1.1/NovaStudio-Pro-Setup.exe",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.1.1/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "notes": "Focused YouTube & local MP4/MKV experience, Groq ultra-fast LPU (~1,000 tok/s free tier), Built-in Local Fast-Scout ($0 instant), and 1-click free AI Clip Prompter."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.2.0/NovaStudio-Pro-Setup.exe",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.2.0/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "notes": "Adds sidebar Check Updates button and 1-click automatic update & restart on both Windows and macOS."
 }
