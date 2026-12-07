@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/⚡_BUY_NOVASTUDIO_PRO_—_£20_LIFETIME-0ea5e9?style=for-the-badge&logoColor=white" alt="Buy NovaStudio Pro — £20 Lifetime" height="44" />
 </a>
 &nbsp;
-<a href="https://zionsky0.github.io/NovaStudio-Pro/">
+<a href="https://novastudiopro.tech">
   <img src="https://img.shields.io/badge/🌐_VISIT_OFFICIAL_WEBSITE-10b981?style=for-the-badge&logoColor=white" alt="Visit Official Website" height="44" />
 </a>
 &nbsp;
