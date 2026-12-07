@@ -1,0 +1,8 @@
+{
+  "version": "4.0.0",
+  "tag": "v4.0.0",
+  "websiteUrl": "https://zionsky0.github.io/NovaStudio-Pro/#download",
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.0.0/NovaStudio-Pro-Windows.zip",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.0.0/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "notes": "Native dark-mode Windows GUI & System Tray launcher, 200x faster phrase search, 240p/360p fast scrub, and Polar.sh multi-currency licensing."
+}

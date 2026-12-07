@@ -131,6 +131,26 @@
     .price-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
     .price-amount { display: flex; align-items: baseline; gap: 8px; }
     .price-num { font-size: 54px; font-weight: 800; color: #fff; letter-spacing: -0.04em; line-height: 1; }
+    .curr-select {
+      appearance: none;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .curr-select:focus { outline: none; border-color: var(--sky); }
+    .dl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+    .dl-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 16px 18px; border-radius: 14px;
+      background: rgba(15, 23, 42, 0.72); border: 1px solid var(--border);
+      transition: border-color .15s ease, transform .15s ease;
+    }
+    .dl-card:hover { border-color: rgba(56, 189, 248, 0.45); transform: translateY(-1px); }
     .price-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 24px; margin: 26px 0 30px; list-style: none; font-size: 14px; color: #e2e8f0; }
     .price-list li { display: flex; align-items: flex-start; gap: 9px; }
     .price-list li span.chk { color: var(--emerald); font-weight: 800; }
@@ -163,7 +183,7 @@
 
     @media (max-width: 900px) {
       .nav-links { display: none; }
-      .studio-grid, .feat-grid, .steps, .req-grid, .price-list { grid-template-columns: 1fr; }
+      .studio-grid, .feat-grid, .steps, .req-grid, .price-list, .dl-grid { grid-template-columns: 1fr; }
       .pricing-wrap { padding: 24px; }
     }
 
@@ -221,29 +241,30 @@
         <a href="#features">Features</a>
         <a href="#compare">vs OpusClip</a>
         <a href="#pricing">Pricing</a>
+        <a href="#download">Download</a>
         <a href="#how-it-works">How It Works</a>
         <a href="#faq">FAQ</a>
       </div>
       <div class="nav-cta">
-        <a href="#how-it-works" class="btn btn-ghost btn-sm nav-how">How It Works</a>
-        <a href="https://buy.polar.sh/polar_cl_s8cLxZLGMAfxM5zNZONACW07joNk4EiOHCkw840woL0" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Buy · £20</a>
+        <a href="#download" class="btn btn-ghost btn-sm nav-how">Download</a>
+        <a href="https://buy.polar.sh/polar_cl_s8cLxZLGMAfxM5zNZONACW07joNk4EiOHCkw840woL0" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Buy · <span data-price-short>£20</span></a>
       </div>
     </div>
   </nav>
 
   <header class="hero">
     <div class="container">
-      <div class="pill mono"><span class="pill-dot"></span> £20 ONCE · NO SUBSCRIPTIONS · 100% LOCAL GPU</div>
+      <div class="pill mono"><span class="pill-dot"></span> <span data-price-short>£20</span> ONCE · NO SUBSCRIPTIONS · 100% LOCAL GPU</div>
       <h1>Clip 3-Hour VODs into <span class="grad-text">Viral Shorts &amp; Montages</span> in Seconds.</h1>
       <p class="hero-sub">
         Search thousands of YouTube, Kick, and Twitch transcripts instantly, auto-discover multi-clip Story Arcs with AI, track streamer facecams, and render up to 4K locally on your GPU <em>or</em> CPU — no dedicated graphics card required, no monthly fees, no watermarks.
       </p>
-      <div class="hero-actions" id="download">
+      <div class="hero-actions">
         <a href="https://buy.polar.sh/polar_cl_s8cLxZLGMAfxM5zNZONACW07joNk4EiOHCkw840woL0" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
-          ⚡ Buy &amp; Download for Windows — £20 Once
+          ⚡ Buy Lifetime License — <span data-price-short>£20</span> Once
         </a>
-        <a href="#features" class="btn btn-ghost btn-lg">
-          Explore Features ↓
+        <a href="#download" class="btn btn-ghost btn-lg">
+          ⬇ Download App (v4.0.0)
         </a>
       </div>
       <div class="hero-meta mono">
@@ -383,7 +404,7 @@
             <thead>
               <tr>
                 <th style="width:44%">Feature / Capability</th>
-                <th class="col-nova" style="width:28%">NovaStudio Pro <span class="badge b-emerald mono" style="margin-left:6px">£20 ONCE</span></th>
+                <th class="col-nova" style="width:28%">NovaStudio Pro <span class="badge b-emerald mono" style="margin-left:6px"><span data-price-short>£20</span> ONCE</span></th>
                 <th style="width:28%">OpusClip <span class="mono" style="font-size:11px;color:#64748b">($19–$29+/mo)</span></th>
               </tr>
             </thead>
@@ -391,7 +412,7 @@
               <tr class="cmp-cat mono"><td colspan="3">Pricing, Speed &amp; Ownership</td></tr>
               <tr>
                 <td>Pricing Model</td>
-                <td class="col-nova"><span class="cmp-yes">£20 one-time</span> · Own forever</td>
+                <td class="col-nova"><span class="cmp-yes"><span data-price-short>£20</span> one-time</span> · Own forever</td>
                 <td class="col-opus"><span class="cmp-no">$180–$348+ / year</span> subscription</td>
               </tr>
               <tr>
@@ -547,25 +568,37 @@
     <div class="container">
       <div class="sec-head">
         <div class="sec-eyebrow mono">Simple Perpetual Pricing</div>
-        <h2>Pay £20 Once. Own It Forever.</h2>
-        <p class="sec-sub">No recurring monthly fees. No credit anxiety. Unlock the full local studio permanently with instant Polar.sh licensing.</p>
+        <h2>Pay <span data-price-short>£20</span> Once. Own It Forever.</h2>
+        <p class="sec-sub">No recurring monthly fees. No credit anxiety. Unlock the full local studio permanently with instant Polar.sh multi-currency licensing.</p>
       </div>
 
       <div class="pricing-wrap">
         <div class="price-top">
           <div>
-            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap">
               <h3 style="font-size:22px;color:#fff;font-weight:800">NovaStudio Pro Lifetime</h3>
               <span class="badge b-emerald mono">ONE-TIME PAYMENT</span>
             </div>
-            <p style="font-size:14px;color:var(--muted)">Full desktop studio for Windows with free updates and offline grace.</p>
+            <p style="font-size:14px;color:var(--muted)">Full desktop studio for Windows &amp; macOS with free updates and offline grace.</p>
           </div>
           <div style="text-align:right">
-            <div class="price-amount">
-              <span class="price-num">£20</span>
-              <span class="mono" style="color:var(--muted);font-size:13px">GBP once</span>
+            <div class="price-amount" style="justify-content:flex-end">
+              <span class="price-num" data-price-short>£20</span>
+              <span class="mono" style="color:var(--muted);font-size:13px"><span data-price-code>GBP</span> once</span>
             </div>
-            <div class="mono" style="font-size:11.5px;color:var(--emerald);margin-top:4px">No subscriptions ever</div>
+            <div style="margin-top:8px;display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap">
+              <span class="mono" style="font-size:11px;color:var(--emerald)">Local currency:</span>
+              <select id="currency-select" class="curr-select mono" aria-label="Display currency">
+                <option value="GBP">🇬🇧 GBP (£20)</option>
+                <option value="USD">🇺🇸 USD ($25)</option>
+                <option value="EUR">🇪🇺 EUR (€23)</option>
+                <option value="CAD">🇨🇦 CAD (CA$35)</option>
+                <option value="AUD">🇦🇺 AUD (A$39)</option>
+                <option value="JPY">🇯🇵 JPY (¥3,800)</option>
+                <option value="INR">🇮🇳 INR (₹2,100)</option>
+                <option value="BRL">🇧🇷 BRL (R$149)</option>
+              </select>
+            </div>
           </div>
         </div>
 
@@ -582,12 +615,38 @@
 
         <div class="price-actions">
           <a href="https://buy.polar.sh/polar_cl_s8cLxZLGMAfxM5zNZONACW07joNk4EiOHCkw840woL0" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
-            🔑 Buy Lifetime &amp; Download — £20
+            🔑 Buy Lifetime License — <span data-price-short>£20</span>
           </a>
         </div>
         <p class="mono" style="text-align:center;font-size:11.5px;color:#64748b;margin-top:16px">
-          Secure checkout &amp; instant license delivery powered by Polar.sh (Card &amp; Apple Pay)
+          Secure multi-currency checkout &amp; instant license delivery powered by Polar.sh (Card &amp; Apple Pay)
         </p>
+
+        <div id="download" style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border)">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <div>
+              <div class="mono" style="font-size:11px;color:#38bdf8;font-weight:700;letter-spacing:0.06em">LATEST BUILD · v4.0.0</div>
+              <h4 style="font-size:16px;color:#fff;font-weight:700;margin-top:2px">Download NovaStudio Pro</h4>
+            </div>
+            <span class="mono" style="font-size:11.5px;color:var(--muted)">Already bought a key or updating? Grab the latest installer below.</span>
+          </div>
+          <div class="dl-grid">
+            <a href="https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.0.0/NovaStudio-Pro-Windows.zip" class="dl-card">
+              <div>
+                <div style="font-weight:700;color:#fff;font-size:14px">🪟 Windows 10 / 11 (x64)</div>
+                <div class="mono" style="font-size:11px;color:var(--muted);margin-top:2px">Native GUI + System Tray · FFmpeg &amp; yt-dlp bundled</div>
+              </div>
+              <span class="badge b-sky mono">ZIP · 65 MB</span>
+            </a>
+            <a href="https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.0.0/NovaStudio-Pro-macOS-AppleSilicon.zip" class="dl-card">
+              <div>
+                <div style="font-weight:700;color:#fff;font-size:14px">🍎 macOS Apple Silicon (M1–M4)</div>
+                <div class="mono" style="font-size:11px;color:var(--muted);margin-top:2px">arm64 Standalone · VideoToolbox GPU + FFmpeg</div>
+              </div>
+              <span class="badge b-emerald mono">ZIP · 71 MB</span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -602,7 +661,7 @@
         <div class="step-card">
           <div class="step-num mono">1</div>
           <h3>Purchase &amp; Get Your Key</h3>
-          <p>Complete the one-time £20 checkout on Polar.sh. Your personal <code class="mono" style="color:#7dd3fc">NOVA-...</code> license key appears immediately on screen and in your email.</p>
+          <p>Complete the one-time <span data-price-short>£20</span> checkout on Polar.sh. Your personal <code class="mono" style="color:#7dd3fc">NOVA-...</code> license key appears immediately on screen and in your email.</p>
         </div>
         <div class="step-card">
           <div class="step-num mono">2</div>
@@ -626,8 +685,8 @@
       </div>
       <div class="faq-list">
         <details class="faq" open>
-          <summary>Is this really a one-time £20 payment with no monthly subscription?</summary>
-          <p>Yes. You pay £20 once via Polar.sh and receive a perpetual license key for NovaStudio Pro. Because all rendering, captioning, and phrase searching run locally on your own computer, we don't have to charge you recurring cloud rendering fees.</p>
+          <summary>Is this really a one-time <span data-price-short>£20</span> payment with no monthly subscription?</summary>
+          <p>Yes. You pay <span data-price-short>£20</span> once via Polar.sh and receive a perpetual license key for NovaStudio Pro. Because all rendering, captioning, and phrase searching run locally on your own computer, we don't have to charge you recurring cloud rendering fees.</p>
         </details>
         <details class="faq">
           <summary>Do I need to pay extra for AI features?</summary>
@@ -659,5 +718,65 @@
       <div class="mono" style="font-size:11.5px">© 2026 NovaStudio Pro. Runs 100% locally.</div>
     </div>
   </footer>
+  <script>
+    (function () {
+      var RATES = {
+        GBP: { symbol: '£20', code: 'GBP' },
+        USD: { symbol: '$25', code: 'USD' },
+        EUR: { symbol: '€23', code: 'EUR' },
+        CAD: { symbol: 'CA$35', code: 'CAD' },
+        AUD: { symbol: 'A$39', code: 'AUD' },
+        JPY: { symbol: '¥3,800', code: 'JPY' },
+        INR: { symbol: '₹2,100', code: 'INR' },
+        BRL: { symbol: 'R$149', code: 'BRL' }
+      };
+
+      function detectCurrency() {
+        try {
+          var saved = localStorage.getItem('nova_site_currency');
+          if (saved && RATES[saved]) return saved;
+        } catch (e) {}
+
+        var tz = '';
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+        var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''])
+          .map(function (l) { return String(l).toUpperCase(); });
+
+        if (tz.indexOf('Europe/London') === 0 || langs.some(function (l) { return l.indexOf('-GB') !== -1; })) return 'GBP';
+        if (tz.indexOf('Asia/Tokyo') === 0 || langs.some(function (l) { return l.indexOf('JA') === 0; })) return 'JPY';
+        if (tz.indexOf('Asia/Kolkata') === 0 || tz.indexOf('Asia/Calcutta') === 0 || langs.some(function (l) { return l.indexOf('-IN') !== -1; })) return 'INR';
+        if (tz.indexOf('America/Sao_Paulo') === 0 || langs.some(function (l) { return l.indexOf('-BR') !== -1; })) return 'BRL';
+        if (tz.indexOf('Australia/') === 0 || langs.some(function (l) { return l.indexOf('-AU') !== -1; })) return 'AUD';
+        if (tz.indexOf('America/Toronto') === 0 || tz.indexOf('America/Vancouver') === 0 || tz.indexOf('America/Edmonton') === 0 || langs.some(function (l) { return l.indexOf('-CA') !== -1; })) return 'CAD';
+        if (tz.indexOf('Europe/') === 0) return 'EUR';
+        if (tz.indexOf('America/') === 0 || langs.some(function (l) { return l.indexOf('-US') !== -1; })) return 'USD';
+        return 'GBP';
+      }
+
+      function applyCurrency(curr) {
+        var cfg = RATES[curr] || RATES.GBP;
+        document.querySelectorAll('[data-price-short]').forEach(function (el) {
+          el.textContent = cfg.symbol;
+        });
+        document.querySelectorAll('[data-price-code]').forEach(function (el) {
+          el.textContent = cfg.code;
+        });
+        var sel = document.getElementById('currency-select');
+        if (sel) sel.value = cfg.code;
+      }
+
+      var initial = detectCurrency();
+      applyCurrency(initial);
+
+      var sel = document.getElementById('currency-select');
+      if (sel) {
+        sel.addEventListener('change', function () {
+          var next = sel.value;
+          try { localStorage.setItem('nova_site_currency', next); } catch (e) {}
+          applyCurrency(next);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
