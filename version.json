@@ -1,8 +1,8 @@
 {
-  "version": "4.0.0",
-  "tag": "v4.0.0",
+  "version": "4.1.0",
+  "tag": "v4.1.0",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.0.0/NovaStudio-Pro-Setup.exe",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.0.0/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "notes": "Native dark-mode Windows GUI & System Tray launcher, 200x faster phrase search, 240p/360p fast scrub, and Polar.sh multi-currency licensing."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.1.0/NovaStudio-Pro-Setup.exe",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.1.0/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "notes": "Adds ultra-fast Groq (~1,000 tok/s free tier), zero-setup Built-in Local Fast-Scout ($0 instant), and 1-click AI Clip Prompter for free web chats."
 }
