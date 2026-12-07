@@ -139,6 +139,7 @@
 
     /* Steps */
     .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .req-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
     .step-num { width: 32px; height: 32px; border-radius: 50%; background: rgba(14, 165, 233, 0.18); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc; display: grid; place-items: center; font-weight: 800; font-size: 13px; margin-bottom: 14px; }
     .step-card h3 { font-size: 16px; color: #fff; margin-bottom: 8px; }
@@ -162,7 +163,7 @@
 
     @media (max-width: 900px) {
       .nav-links { display: none; }
-      .studio-grid, .feat-grid, .steps, .price-list { grid-template-columns: 1fr; }
+      .studio-grid, .feat-grid, .steps, .req-grid, .price-list { grid-template-columns: 1fr; }
       .pricing-wrap { padding: 24px; }
     }
 
@@ -228,7 +229,7 @@
       <div class="pill mono"><span class="pill-dot"></span> £20 ONCE · NO SUBSCRIPTIONS · 100% LOCAL GPU</div>
       <h1>Clip 3-Hour VODs into <span class="grad-text">Viral Shorts &amp; Montages</span> in Seconds.</h1>
       <p class="hero-sub">
-        Search thousands of YouTube, Kick, and Twitch transcripts instantly, auto-discover multi-clip Story Arcs with AI, track streamer facecams, and render 4K locally on your own GPU — with no monthly fees or watermarks.
+        Search thousands of YouTube, Kick, and Twitch transcripts instantly, auto-discover multi-clip Story Arcs with AI, track streamer facecams, and render up to 4K locally on your GPU <em>or</em> CPU — no dedicated graphics card required, no monthly fees, no watermarks.
       </p>
       <div class="hero-actions" id="download">
         <a href="https://buy.polar.sh/polar_cl_s8cLxZLGMAfxM5zNZONACW07joNk4EiOHCkw840woL0" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
@@ -485,8 +486,51 @@
                 <td class="col-nova"><span class="cmp-yes">✓ Yes</span> · Built-in non-linear editor</td>
                 <td class="col-opus"><span class="cmp-warn">Basic text trimmer only</span></td>
               </tr>
+              <tr>
+                <td>LAN &amp; Tailscale Remote Mobile Studio (Phone Anywhere)<span class="cmp-excl mono">EXCLUSIVE</span></td>
+                <td class="col-nova"><span class="cmp-yes">✓ Yes</span> · Control your PC GPU from iPhone/Android</td>
+                <td class="col-opus"><span class="cmp-no">✕ No</span> (no local GPU server)</td>
+              </tr>
             </tbody>
           </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="requirements">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-eyebrow mono">Hardware &amp; Compatibility</div>
+        <h2>System Requirements</h2>
+        <p class="sec-sub">Runs smoothly on everyday laptops — and flies at 8–15x realtime on dedicated GPUs or Apple Silicon.</p>
+      </div>
+      <div class="req-grid">
+        <div class="step-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px">
+            <h3 style="margin:0">Minimum Requirements</h3>
+            <span class="badge b-sky mono">RUNS GREAT</span>
+          </div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;font-size:13.5px;color:#cbd5e1">
+            <li><span style="color:#38bdf8;font-weight:700">OS:</span> Windows 10/11 (64-bit) or macOS 13+ (Apple Silicon M1+)</li>
+            <li><span style="color:#38bdf8;font-weight:700">CPU:</span> 4-core modern processor (Intel i5 / Ryzen 5 / Apple M1)</li>
+            <li><span style="color:#38bdf8;font-weight:700">RAM:</span> 8 GB system memory</li>
+            <li><span style="color:#38bdf8;font-weight:700">GPU:</span> <strong>None required!</strong> Works on any CPU (slower than GPU, but runs on any laptop/PC)</li>
+            <li><span style="color:#38bdf8;font-weight:700">Storage:</span> 2 GB free disk space (for app + FFmpeg + yt-dlp)</li>
+          </ul>
+        </div>
+        <div class="step-card" style="border-color:rgba(52,211,153,0.32)">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px">
+            <h3 style="margin:0">Recommended (4K &amp; Multi-VOD)</h3>
+            <span class="badge b-emerald mono">8–15X GPU SPEED</span>
+          </div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;font-size:13.5px;color:#cbd5e1">
+            <li><span style="color:#34d399;font-weight:700">OS:</span> Windows 11 (64-bit) or macOS 14+ (Apple Silicon M2/M3/M4)</li>
+            <li><span style="color:#34d399;font-weight:700">CPU:</span> 8-core+ processor (for fast local Whisper &amp; phrase scanning)</li>
+            <li><span style="color:#34d399;font-weight:700">RAM:</span> 16 GB+ system memory (great for 3,000+ VOD queues)</li>
+            <li><span style="color:#34d399;font-weight:700">GPU:</span> NVIDIA RTX (NVENC), AMD RX (AMF), or Apple Silicon (VideoToolbox)</li>
+            <li><span style="color:#34d399;font-weight:700">Storage:</span> NVMe SSD with 20 GB+ free (Vault renders &amp; 360p scrub cache)</li>
+          </ul>
         </div>
       </div>
     </div>

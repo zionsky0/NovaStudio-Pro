@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="logo.png" alt="NovaStudio Pro" width="112" height="112" style="border-radius: 24px;" />
+<img src="logo.svg" alt="NovaStudio Pro" width="112" height="112" />
 
 # NovaStudio Pro
 
@@ -63,6 +63,20 @@ Everything cloud clippers charge **$19–$29 every single month** for — runnin
 | **BYOK AI (20+ Models) + Free Local Ollama** `EXCLUSIVE` | **✓ Yes** | ✕ Locked to Opus AI |
 | **Custom Intro / Mid-Roll / Outro Bumpers** `EXCLUSIVE` | **✓ Yes** | ✕ No |
 | **Full Multi-Track NLE Timeline (Razor Split, V2)** `EXCLUSIVE` | **✓ Yes** | Basic text trimmer only |
+| **LAN & Tailscale Remote Mobile Studio** `EXCLUSIVE` | **✓ Control your PC GPU from iPhone/Android anywhere** | ✕ No |
+
+---
+
+## System Requirements
+
+| Spec | Minimum | Recommended (4K & Multi-VOD) |
+| :--- | :--- | :--- |
+| **OS** | Windows 10/11 (64-bit) or macOS 13+ (Apple Silicon M1+) | Windows 11 (64-bit) or macOS 14+ (M2/M3/M4) |
+| **CPU** | 4-core processor (Intel i5 / Ryzen 5 / Apple M1) | 8-core+ processor |
+| **RAM** | 8 GB RAM | 16 GB+ RAM (ideal for 3,000+ VOD queues) |
+| **GPU** | **None required!** Automatically uses CPU (`x264`) on any laptop/PC (slower than GPU, works everywhere) | NVIDIA RTX (NVENC), AMD RX (AMF), or Apple Silicon (VideoToolbox) for 8–15x speed |
+| **Storage** | 2 GB free disk space | NVMe SSD with 20 GB+ free (Vault & 360p fast-scrub cache) |
+| **Remote Mobile** | Optional: Free [Tailscale](https://tailscale.com) app on phone + PC | Access your home GPU studio from anywhere in the world |
 
 ---
 
