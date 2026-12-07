@@ -16,8 +16,16 @@
 <a href="https://zionsky0.github.io/NovaStudio-Pro/">
   <img src="https://img.shields.io/badge/🌐_VISIT_OFFICIAL_WEBSITE-10b981?style=for-the-badge&logoColor=white" alt="Visit Official Website" height="44" />
 </a>
+&nbsp;
+<a href="https://github.com/zionsky0/NovaStudio-Pro/releases/tag/v4.0.0">
+  <img src="https://img.shields.io/badge/⬇_DOWNLOAD_v4.0.0_(ALREADY_LICENSED)-6366f1?style=for-the-badge&logoColor=white" alt="Download v4.0.0" height="44" />
+</a>
 
 <br /><br />
+
+> **Already bought a license or updating?** Grab the latest Windows & macOS builds directly from **[NovaStudio Pro v4.0.0 Releases](https://github.com/zionsky0/NovaStudio-Pro/releases/tag/v4.0.0)** ([Windows `.zip`](https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.0.0/NovaStudio-Pro-Windows.zip) · [macOS Apple Silicon `.zip`](https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.0.0/NovaStudio-Pro-macOS-AppleSilicon.zip)).
+
+<br />
 
 ![Windows](https://img.shields.io/badge/Windows_10%2F11-x64-0284c7?style=flat-square)
 ![macOS](https://img.shields.io/badge/macOS-Apple_Silicon-059669?style=flat-square)
