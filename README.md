@@ -23,7 +23,7 @@
 
 <br /><br />
 
-> **Already bought a license or updating?** Grab the latest Windows & macOS builds directly from **[NovaStudio Pro v4.0.0 Releases](https://github.com/zionsky0/NovaStudio-Pro/releases/tag/v4.0.0)** ([Windows `.zip`](https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.0.0/NovaStudio-Pro-Windows.zip) · [macOS Apple Silicon `.zip`](https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.0.0/NovaStudio-Pro-macOS-AppleSilicon.zip)).
+> **Already bought a license or updating?** Grab the latest Windows & macOS builds directly from **[NovaStudio Pro v4.0.0 Releases](https://github.com/zionsky0/NovaStudio-Pro/releases/tag/v4.0.0)** ([Windows Installer `.exe`](https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.0.0/NovaStudio-Pro-Setup.exe) · [macOS `.app` `.zip`](https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.0.0/NovaStudio-Pro-macOS-AppleSilicon.zip)).
 
 <br />
 
