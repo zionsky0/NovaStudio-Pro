@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#080c17"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </linearGradient>
+    <radialGradient id="ambientGlow" cx="35%" cy="28%" r="65%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#10b981" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#070a12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="leftBar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="diagRibbon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="48%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="rightBar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="sparkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="sparkGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Rounded Obsidian Squircle Base -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bgGrad)"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#ambientGlow)"/>
+  <rect x="19" y="19" width="474" height="474" rx="109" fill="none" stroke="url(#rimGrad)" stroke-width="4"/>
+
+  <!-- Subtle Inner Glass Arc -->
+  <path d="M 128 22 H 384 C 446 22 490 66 490 128 V 196 C 390 148 165 138 22 210 V 128 C 22 66 66 22 128 22 Z" fill="#ffffff" fill-opacity="0.035"/>
+
+  <!-- Geometric Nova "N" + Play-Cut Prism Monogram -->
+  <g filter="url(#softGlow)">
+    <!-- Left Vertical Pillar -->
+    <path d="M 134 148 C 134 134 145 124 159 124 H 184 C 194 124 202 130 207 139 L 207 372 C 207 382 199 390 189 390 H 158 C 145 390 134 379 134 366 Z" fill="url(#leftBar)"/>
+
+    <!-- Right Vertical Pillar -->
+    <path d="M 305 140 C 305 130 313 122 323 122 H 354 C 367 122 378 133 378 146 V 364 C 378 378 367 388 353 388 H 328 C 318 388 310 382 305 373 Z" fill="url(#rightBar)"/>
+
+    <!-- Luminous Diagonal Ribbon (Forms sleek N + forward play momentum) -->
+    <path d="M 159 124 H 204 C 216 124 227 130 233 141 L 355 349 C 365 366 353 388 333 388 H 308 C 296 388 285 382 279 371 L 146 146 C 140 135 147 124 159 124 Z" fill="url(#diagRibbon)"/>
+  </g>
+
+  <!-- Crisp Play-Cut Notch Accent Inside Diagonal -->
+  <path d="M 244 231 L 284 256 L 244 281 Z" fill="#070b14" fill-opacity="0.88"/>
+  <path d="M 248 238 L 276 256 L 248 274 Z" fill="#e0f2fe"/>
+
+  <!-- Luminous 4-Point Nova Star Spark (Top-Right Apex) -->
+  <g filter="url(#sparkGlow)">
+    <path d="M 392 84 C 395 112 406 123 434 126 C 406 129 395 140 392 168 C 389 140 378 129 350 126 C 378 123 389 112 392 84 Z" fill="url(#sparkGrad)"/>
+  </g>
+</svg>
