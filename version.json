@@ -1,8 +1,8 @@
 {
-  "version": "4.2.0",
-  "tag": "v4.2.0",
+  "version": "4.3.0",
+  "tag": "v4.3.0",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.2.0/NovaStudio-Pro-Setup.exe",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.2.0/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "notes": "Adds sidebar Check Updates button and 1-click automatic update & restart on both Windows and macOS."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.3.0/NovaStudio-Pro-Setup.exe",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.3.0/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "notes": "Private Bring-Your-Own Google Cloud YouTube OAuth with a built-in 2-minute setup guide (100% private, zero third-party trust, zero quota limits)."
 }
