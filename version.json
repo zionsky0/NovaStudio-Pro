@@ -1,8 +1,8 @@
 {
-  "version": "4.6.19",
-  "tag": "v4.6.19",
+  "version": "4.6.20",
+  "tag": "v4.6.20",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.19/NovaStudio-Pro-Setup.exe",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.19/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "notes": "v4.6.19: Fixed 'Request payload exceeds the 6 MB safety limit' when batch-scanning 6+ long VODs (raised JSON limit to 32 MB, added disk-cache transcript lookup in batch-start, and kept batch payloads lean)."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.20/NovaStudio-Pro-Setup.exe",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.20/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "notes": "v4.6.20: Automatic fallback to ▶ Direct Stream whenever YouTube's embed iframe reports 'This video is unavailable' (errors 101/150/153/5) on mobile Safari or embed-restricted VODs."
 }
