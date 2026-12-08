@@ -1,8 +1,8 @@
 {
-  "version": "4.5.3",
-  "tag": "v4.5.3",
+  "version": "4.5.4",
+  "tag": "v4.5.4",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.5.3/NovaStudio-Pro-Setup.exe",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.5.3/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "notes": "Fixed Simple Mode Step 4 live clip sync from Local $0 Fast-Scout / Groq / Ollama / Gemini, and upgraded Step 5 Output Options with Video Size/Aspect Ratio, FPS, Format, .SRT export, and a Live Subtitle Previewer (size, position, pop color, presets)."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.5.4/NovaStudio-Pro-Setup.exe",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.5.4/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "notes": "Removed redundant sidebar Google/YouTube connector button (kept YouTube tab connector cleanly in the YouTube tab)."
 }
