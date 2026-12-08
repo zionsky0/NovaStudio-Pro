@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1126" width="1080" height="1126" role="img" aria-label="NovaStudio Pro vs. OpusClip — Side-by-side specification sheet">
+  <defs>
+    <pattern id="cGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#7dd3fc" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="novaHead" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="1126" rx="3" fill="#080c14"/>
+  <rect x="0" y="0" width="1080" height="1126" rx="3" fill="url(#cGrid)"/>
+
+  <!-- Section Header -->
+  <text x="28" y="36" fill="#38bdf8" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="13" letter-spacing="1">SIDE-BY-SIDE SPECIFICATION SHEET</text>
+  <text x="28" y="72" fill="#eef5fc" font-family="'Eurostile', 'Michroma', 'Segoe UI', system-ui, sans-serif" font-size="25" font-weight="700" letter-spacing="0.8">NOVASTUDIO PRO VS. OPUSCLIP</text>
+  <text x="28" y="98" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="14.5">Everything OpusClip charges you $19–$29 every single month for — plus local power-creator tools OpusClip doesn't offer.</text>
+
+  <!-- Spec Sheet Container -->
+  <rect x="28" y="120" width="1024" height="982" rx="3" fill="#0e1420" stroke="#2f4361" stroke-width="1"/>
+
+  <!-- Table Header (y=120..168) -->
+  <rect x="29" y="121" width="1022" height="47" fill="#060910"/>
+  <rect x="488" y="121" width="298" height="47" fill="url(#novaHead)"/>
+  <line x1="28" y1="168" x2="1052" y2="168" stroke="#2f4361" stroke-width="1"/>
+
+  <!-- Highlighted Nova Column Tint -->
+  <rect x="488" y="168" width="298" height="933" fill="#38bdf8" fill-opacity="0.045"/>
+  <line x1="488" y1="120" x2="488" y2="1102" stroke="#1e2b3f" stroke-width="1"/>
+  <line x1="786" y1="120" x2="786" y2="1102" stroke="#1e2b3f" stroke-width="1"/>
+
+  <text x="48" y="149" fill="#8499b3" font-family="'Eurostile', 'Michroma', 'Segoe UI', sans-serif" font-size="12" font-weight="700" letter-spacing="0.8">FEATURE / CAPABILITY</text>
+  <text x="506" y="149" fill="#eef5fc" font-family="'Eurostile', 'Michroma', 'Segoe UI', sans-serif" font-size="12" font-weight="700" letter-spacing="0.8">NOVASTUDIO PRO (£20 ONCE)</text>
+  <text x="804" y="149" fill="#8499b3" font-family="'Eurostile', 'Michroma', 'Segoe UI', sans-serif" font-size="12" font-weight="700" letter-spacing="0.8">OPUSCLIP ($19–$29+/MO)</text>
+
+  <!-- Category 01 -->
+  <rect x="29" y="169" width="1022" height="34" fill="#0a101b"/>
+  <text x="48" y="191" fill="#38bdf8" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="12.5" letter-spacing="0.8">01. PRICING, SPEED &amp; OWNERSHIP</text>
+  <line x1="28" y1="203" x2="1052" y2="203" stroke="#1e2b3f" stroke-width="1"/>
+
+  <!-- Row 1 -->
+  <text x="48" y="229" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">Pricing Model</text>
+  <text x="506" y="229" fill="#eef5fc" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600"><tspan fill="#34d399" font-weight="700">£20 one-time</tspan> · Own forever</text>
+  <text x="804" y="229" fill="#8499b3" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5"><tspan fill="#f43f5e" font-weight="700">$180–$348+ / year</tspan> subscription</text>
+  <line x1="28" y1="243" x2="1052" y2="243" stroke="#1e2b3f" stroke-width="1"/>
+
+  <!-- Row 2 -->
+  <text x="48" y="269" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">Monthly Clip / Minute Limits</text>
+  <text x="506" y="269" fill="#eef5fc" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600"><tspan fill="#34d399" font-weight="700">Unlimited</tspan> (runs on your hardware)</text>
+  <text x="804" y="269" fill="#8499b3" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5"><tspan fill="#fbbf24" font-weight="600">Capped credits</tspan> (150–300 min)</text>
+  <line x1="28" y1="283" x2="1052" y2="283" stroke="#1e2b3f" stroke-width="1"/>
+
+  <!-- Row 3 -->
+  <text x="48" y="309" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">Max Export Quality &amp; Speed</text>
+  <text x="506" y="309" fill="#eef5fc" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600"><tspan fill="#34d399" font-weight="700">4K UHD (240p → 2160p)</tspan> · 8–15x GPU</text>
+  <text x="804" y="309" fill="#8499b3" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">1080p cloud queue (upload wait)</text>
+  <line x1="28" y1="323" x2="1052" y2="323" stroke="#1e2b3f" stroke-width="1"/>
+
+  <!-- Row 4 -->
+  <text x="48" y="349" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">Works Offline &amp; Private (Zero Cloud Uploads)</text>
+  <text x="506" y="349" fill="#eef5fc" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600"><tspan fill="#34d399" font-weight="700">Yes</tspan> · 100% local files</text>
+  <text x="804" y="349" fill="#8499b3" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5"><tspan fill="#f43f5e" font-weight="700">No</tspan> · Cloud servers required</text>
+  <line x1="28" y1="363" x2="1052" y2="363" stroke="#1e2b3f" stroke-width="1"/>
+
+  <!-- Category 02 -->
+  <rect x="29" y="364" width="1022" height="34" fill="#0a101b"/>
+  <text x="48" y="386" fill="#38bdf8" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="12.5" letter-spacing="0.8">02. CORE AI CLIPPING (EVERYTHING OPUS HAS — MATCHED LOCALLY)</text>
+  <line x1="28" y1="398" x2="1052" y2="398" stroke="#1e2b3f" stroke-width="1"/>
+
+  <!-- Row 5 -->
+  <text x="48" y="424" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">AI Viral Clip Detection &amp; Virality Scoring</text>
+  <text x="506" y="424" fill="#eef5fc" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600"><tspan fill="#34d399" font-weight="700">Yes</tspan> · Multi-Stage Cascade AI</text>
+  <text x="804" y="424" fill="#8499b3" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5"><tspan fill="#34d399" font-weight="700">Yes</tspan></text>
+  <line x1="28" y1="438" x2="1052" y2="438" stroke="#1e2b3f" stroke-width="1"/>
+
+  <!-- Row 6 -->
+  <text x="48" y="464" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">Hormozi-Style Kinetic Word-by-Word Captions</text>
+  <text x="506" y="464" fill="#eef5fc" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600"><tspan fill="#34d399" font-weight="700">Yes</tspan> · Custom ASS styles &amp; fonts</text>
+  <text x="804" y="464" fill="#8499b3" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5"><tspan fill="#34d399" font-weight="700">Yes</tspan></text>
+  <line x1="28" y1="478" x2="1052" y2="478" stroke="#1e2b3f" stroke-width="1"/>
+
+  <!-- Row 7 -->
+  <text x="48" y="504" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">Smart 9:16 Auto-Reframe &amp; Face Tracking</text>
+  <text x="506" y="504" fill="#eef5fc" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600"><tspan fill="#34d399" font-weight="700">Yes</tspan> · OpenCV + Custom Crop</text>
+  <text x="804" y="504" fill="#8499b3" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5"><tspan fill="#34d399" font-weight="700">Yes</tspan></text>
+  <line x1="28" y1="518" x2="1052" y2="518" stroke="#1e2b3f" stroke-width="1"/>
+
+  <!-- Row 8 -->
+  <text x="48" y="544" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">AI B-Roll Overlays &amp; Sound Effects</text>
+  <text x="506" y="544" fill="#eef5fc" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600"><tspan fill="#34d399" font-weight="700">Yes</tspan> · 5 GPU treatments + SFX</text>
+  <text x="804" y="544" fill="#8499b3" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5"><tspan fill="#34d399" font-weight="700">Yes</tspan> (Pro tier)</text>
+  <line x1="28" y1="558" x2="1052" y2="558" stroke="#1e2b3f" stroke-width="1"/>
+
+  <!-- Row 9 -->
+  <text x="48" y="584" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">Premiere Pro / DaVinci Resolve Timeline Export</text>
+  <text x="506" y="584" fill="#eef5fc" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600"><tspan fill="#34d399" font-weight="700">Yes</tspan> · .EDL &amp; .FCPXML</text>
+  <text x="804" y="584" fill="#8499b3" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5"><tspan fill="#34d399" font-weight="700">Yes</tspan> (Pro tier only)</text>
+  <line x1="28" y1="598" x2="1052" y2="598" stroke="#1e2b3f" stroke-width="1"/>
+
+  <!-- Row 10 -->
+  <text x="48" y="624" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">YouTube Upload &amp; Release Calendar</text>
+  <text x="506" y="624" fill="#eef5fc" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600"><tspan fill="#34d399" font-weight="700">Yes</tspan> · Multi-Channel YouTube Hub</text>
+  <text x="804" y="624" fill="#8499b3" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5"><tspan fill="#34d399" font-weight="700">Yes</tspan> (Pro tier only)</text>
+  <line x1="28" y1="638" x2="1052" y2="638" stroke="#1e2b3f" stroke-width="1"/>
+
+  <!-- Category 03 -->
+  <rect x="29" y="639" width="1022" height="34" fill="#0a101b"/>
+  <text x="48" y="661" fill="#38bdf8" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="12.5" letter-spacing="0.8">03. EXCLUSIVE TO NOVASTUDIO PRO (THINGS OPUSCLIP CANNOT DO)</text>
+  <line x1="28" y1="673" x2="1052" y2="673" stroke="#1e2b3f" stroke-width="1"/>
+
+  <!-- Row 11 -->
+  <text x="48" y="698" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">Search Entire Channels (10,000 VODs) <tspan fill="#34d399" font-family="'Share Tech Mono', monospace" font-size="11">EXCLUSIVE</tspan></text>
+  <text x="506" y="698" fill="#eef5fc" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600"><tspan fill="#34d399" font-weight="700">Instant</tspan> · Word-level phrase cuts</text>
+  <text x="804" y="698" fill="#8499b3" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5"><tspan fill="#f43f5e" font-weight="700">No</tspan> (single video at a time)</text>
+  <line x1="28" y1="712" x2="1052" y2="712" stroke="#1e2b3f" stroke-width="1"/>
+
+  <!-- Row 12 -->
+  <text x="48" y="737" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">AI Dual-Cam Streamer Split (3-Pane) <tspan fill="#34d399" font-family="'Share Tech Mono', monospace" font-size="11">EXCLUSIVE</tspan></text>
+  <text x="506" y="737" fill="#eef5fc" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600"><tspan fill="#34d399" font-weight="700">Yes</tspan> · Dual facecams + gameplay</text>
+  <text x="804" y="737" fill="#8499b3" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5"><tspan fill="#f43f5e" font-weight="700">No</tspan></text>
+  <line x1="28" y1="751" x2="1052" y2="751" stroke="#1e2b3f" stroke-width="1"/>
+
+  <!-- Row 13 -->
+  <text x="48" y="776" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">Multi-Clip Macro Story Arcs <tspan fill="#34d399" font-family="'Share Tech Mono', monospace" font-size="11">EXCLUSIVE</tspan></text>
+  <text x="506" y="776" fill="#eef5fc" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600"><tspan fill="#34d399" font-weight="700">Yes</tspan> · Auto-stitched 3–6 beat arcs</text>
+  <text x="804" y="776" fill="#8499b3" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5"><tspan fill="#f43f5e" font-weight="700">No</tspan> (contiguous cuts only)</text>
+  <line x1="28" y1="790" x2="1052" y2="790" stroke="#1e2b3f" stroke-width="1"/>
+
+  <!-- Row 14 -->
+  <text x="48" y="815" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">Full YouTube &amp; Local MP4/MKV <tspan fill="#34d399" font-family="'Share Tech Mono', monospace" font-size="11">EXCLUSIVE</tspan></text>
+  <text x="506" y="815" fill="#eef5fc" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600"><tspan fill="#34d399" font-weight="700">Yes</tspan> · Channels, playlists &amp; local</text>
+  <text x="804" y="815" fill="#8499b3" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5"><tspan fill="#fbbf24" font-weight="600">Limited</tspan> (single video / cloud)</text>
+  <line x1="28" y1="829" x2="1052" y2="829" stroke="#1e2b3f" stroke-width="1"/>
+
+  <!-- Row 15 -->
+  <text x="48" y="854" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">360p Ad-Free Fast-Scrub Proxy <tspan fill="#34d399" font-family="'Share Tech Mono', monospace" font-size="11">EXCLUSIVE</tspan></text>
+  <text x="506" y="854" fill="#eef5fc" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600"><tspan fill="#34d399" font-weight="700">Yes</tspan> · Zero buffering or ads</text>
+  <text x="804" y="854" fill="#8499b3" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5"><tspan fill="#f43f5e" font-weight="700">No</tspan></text>
+  <line x1="28" y1="868" x2="1052" y2="868" stroke="#1e2b3f" stroke-width="1"/>
+
+  <!-- Row 16 -->
+  <text x="48" y="893" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">Free Local Whisper Transcription <tspan fill="#34d399" font-family="'Share Tech Mono', monospace" font-size="11">EXCLUSIVE</tspan></text>
+  <text x="506" y="893" fill="#eef5fc" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600"><tspan fill="#34d399" font-weight="700">£0 Forever</tspan> · Works on any URL</text>
+  <text x="804" y="893" fill="#8499b3" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5"><tspan fill="#f43f5e" font-weight="700">Burns paid credits</tspan></text>
+  <line x1="28" y1="907" x2="1052" y2="907" stroke="#1e2b3f" stroke-width="1"/>
+
+  <!-- Row 17 -->
+  <text x="48" y="932" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">BYOK AI (Gemini, GPT, Claude, Ollama) <tspan fill="#34d399" font-family="'Share Tech Mono', monospace" font-size="11">EXCLUSIVE</tspan></text>
+  <text x="506" y="932" fill="#eef5fc" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600"><tspan fill="#34d399" font-weight="700">20+ Models</tspan> + Free Prompter</text>
+  <text x="804" y="932" fill="#8499b3" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5"><tspan fill="#f43f5e" font-weight="700">Locked</tspan> to Opus's AI</text>
+  <line x1="28" y1="946" x2="1052" y2="946" stroke="#1e2b3f" stroke-width="1"/>
+
+  <!-- Row 18 -->
+  <text x="48" y="971" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">Custom Intro / Mid-Roll / Outro Bumpers <tspan fill="#34d399" font-family="'Share Tech Mono', monospace" font-size="11">EXCLUSIVE</tspan></text>
+  <text x="506" y="971" fill="#eef5fc" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600"><tspan fill="#34d399" font-weight="700">Yes</tspan> · Auto-prepended/appended</text>
+  <text x="804" y="971" fill="#8499b3" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5"><tspan fill="#f43f5e" font-weight="700">No</tspan></text>
+  <line x1="28" y1="985" x2="1052" y2="985" stroke="#1e2b3f" stroke-width="1"/>
+
+  <!-- Row 19 -->
+  <text x="48" y="1010" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">Embedded MP4 Quotes &amp; Ad-Safe Meta <tspan fill="#34d399" font-family="'Share Tech Mono', monospace" font-size="11">EXCLUSIVE</tspan></text>
+  <text x="506" y="1010" fill="#eef5fc" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600"><tspan fill="#34d399" font-weight="700">Yes</tspan> · Auto-saved per clip</text>
+  <text x="804" y="1010" fill="#8499b3" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5"><tspan fill="#f43f5e" font-weight="700">No</tspan></text>
+  <line x1="28" y1="1024" x2="1052" y2="1024" stroke="#1e2b3f" stroke-width="1"/>
+
+  <!-- Row 20 -->
+  <text x="48" y="1049" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">Full Multi-Track NLE Timeline (Razor, V2) <tspan fill="#34d399" font-family="'Share Tech Mono', monospace" font-size="11">EXCLUSIVE</tspan></text>
+  <text x="506" y="1049" fill="#eef5fc" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600"><tspan fill="#34d399" font-weight="700">Yes</tspan> · Built-in non-linear editor</text>
+  <text x="804" y="1049" fill="#8499b3" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5"><tspan fill="#fbbf24" font-weight="600">Basic text trimmer</tspan></text>
+  <line x1="28" y1="1063" x2="1052" y2="1063" stroke="#1e2b3f" stroke-width="1"/>
+
+  <!-- Row 21 -->
+  <text x="48" y="1088" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">LAN &amp; Tailscale Remote Mobile Studio <tspan fill="#34d399" font-family="'Share Tech Mono', monospace" font-size="11">EXCLUSIVE</tspan></text>
+  <text x="506" y="1088" fill="#eef5fc" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="600"><tspan fill="#34d399" font-weight="700">Yes</tspan> · Control PC GPU from phone</text>
+  <text x="804" y="1088" fill="#8499b3" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5"><tspan fill="#f43f5e" font-weight="700">No</tspan> (no local GPU server)</text>
+
+  <rect x="0.5" y="0.5" width="1079" height="1125" rx="3" fill="none" stroke="#1e2b3f" stroke-width="1"/>
+</svg>

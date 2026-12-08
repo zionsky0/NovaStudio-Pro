@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 398" width="1080" height="398" role="img" aria-label="System Requirements — Minimum and Recommended Hardware Specifications">
+  <defs>
+    <pattern id="rGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#7dd3fc" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="398" rx="3" fill="#080c14"/>
+  <rect x="0" y="0" width="1080" height="398" rx="3" fill="url(#rGrid)"/>
+
+  <!-- Header -->
+  <text x="28" y="36" fill="#38bdf8" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="13" letter-spacing="1">HARDWARE &amp; COMPATIBILITY</text>
+  <text x="28" y="70" fill="#eef5fc" font-family="'Eurostile', 'Michroma', 'Segoe UI', system-ui, sans-serif" font-size="25" font-weight="700" letter-spacing="0.8">SYSTEM REQUIREMENTS</text>
+  <text x="28" y="96" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="14.5">Runs smoothly on everyday laptops — and flies at 8–15x realtime on dedicated GPUs or Apple Silicon.</text>
+
+  <!-- Left Sheet: Minimum -->
+  <rect x="28" y="120" width="500" height="252" rx="3" fill="#0e1420" stroke="#2f4361" stroke-width="1"/>
+  <text x="54" y="154" fill="#eef5fc" font-family="'Eurostile', 'Michroma', 'Segoe UI', sans-serif" font-size="15" font-weight="700" letter-spacing="0.5">MINIMUM REQUIREMENTS</text>
+  <text x="502" y="154" text-anchor="end" fill="#38bdf8" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="12.5">RUNS GREAT</text>
+  <line x1="54" y1="168" x2="502" y2="168" stroke="#1e2b3f" stroke-width="1"/>
+
+  <text x="54" y="198" fill="#8499b3" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="12.5">OS</text>
+  <text x="132" y="198" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">Windows 10/11 (64-bit) or macOS 13+ (Apple M1+)</text>
+
+  <text x="54" y="230" fill="#8499b3" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="12.5">CPU</text>
+  <text x="132" y="230" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">4-core modern processor (i5 / Ryzen 5 / Apple M1)</text>
+
+  <text x="54" y="262" fill="#8499b3" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="12.5">RAM</text>
+  <text x="132" y="262" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">8 GB system memory</text>
+
+  <text x="54" y="294" fill="#8499b3" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="12.5">GPU</text>
+  <text x="132" y="294" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5"><tspan fill="#eef5fc" font-weight="700">None required.</tspan> Works on any CPU (any laptop/PC)</text>
+
+  <text x="54" y="326" fill="#8499b3" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="12.5">STORAGE</text>
+  <text x="132" y="326" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">2 GB free disk space (app + FFmpeg + yt-dlp)</text>
+
+  <!-- Right Sheet: Recommended -->
+  <rect x="552" y="120" width="500" height="252" rx="3" fill="#0e1420" stroke="#34d399" stroke-width="1"/>
+  <text x="578" y="154" fill="#eef5fc" font-family="'Eurostile', 'Michroma', 'Segoe UI', sans-serif" font-size="15" font-weight="700" letter-spacing="0.5">RECOMMENDED (4K &amp; MULTI-VOD)</text>
+  <text x="1026" y="154" text-anchor="end" fill="#34d399" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="12.5">8–15X GPU SPEED</text>
+  <line x1="578" y1="168" x2="1026" y2="168" stroke="#1e2b3f" stroke-width="1"/>
+
+  <text x="578" y="198" fill="#8499b3" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="12.5">OS</text>
+  <text x="656" y="198" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">Windows 11 (64-bit) or macOS 14+ (M2/M3/M4)</text>
+
+  <text x="578" y="230" fill="#8499b3" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="12.5">CPU</text>
+  <text x="656" y="230" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">8-core+ processor (fast local Whisper &amp; scanning)</text>
+
+  <text x="578" y="262" fill="#8499b3" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="12.5">RAM</text>
+  <text x="656" y="262" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">16 GB+ system memory (3,000+ VOD queues)</text>
+
+  <text x="578" y="294" fill="#8499b3" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="12.5">GPU</text>
+  <text x="656" y="294" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">NVIDIA RTX (NVENC), AMD RX (AMF), VideoToolbox</text>
+
+  <text x="578" y="326" fill="#8499b3" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="12.5">STORAGE</text>
+  <text x="656" y="326" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">NVMe SSD with 20 GB+ free (Vault &amp; 360p cache)</text>
+
+  <rect x="0.5" y="0.5" width="1079" height="397" rx="3" fill="none" stroke="#1e2b3f" stroke-width="1"/>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 448" width="1080" height="448" role="img" aria-label="NovaStudio Pro Lifetime — Pay £20 Once. Own It Forever.">
+  <defs>
+    <pattern id="pGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#7dd3fc" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="boxGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.11"/>
+      <stop offset="40%" stop-color="#0e1420" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#0e1420" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="priceGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1080" height="448" rx="3" fill="#080c14"/>
+  <rect x="0" y="0" width="1080" height="448" rx="3" fill="url(#pGrid)"/>
+
+  <!-- Centered Section Header -->
+  <text x="540" y="34" text-anchor="middle" fill="#38bdf8" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="13" letter-spacing="1.2">SIMPLE PERPETUAL PRICING</text>
+  <text x="540" y="68" text-anchor="middle" fill="#eef5fc" font-family="'Eurostile', 'Michroma', 'Segoe UI', system-ui, sans-serif" font-size="27" font-weight="700" letter-spacing="1">PAY £20 ONCE. OWN IT FOREVER.</text>
+  <text x="540" y="96" text-anchor="middle" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="14.5">No recurring monthly fees. No credit anxiety. Unlock the full local studio permanently with instant Polar.sh licensing.</text>
+
+  <!-- 90s Software Box Card with 6px Hard Shadow -->
+  <rect x="116" y="124" width="854" height="304" rx="3" fill="#03060c"/>
+  <rect x="110" y="118" width="854" height="304" rx="3" fill="url(#boxGrad)" stroke="#38bdf8" stroke-width="1"/>
+
+  <!-- Top Row inside Box -->
+  <text x="146" y="158" fill="#eef5fc" font-family="'Eurostile', 'Michroma', 'Segoe UI', sans-serif" font-size="19" font-weight="700" letter-spacing="0.6">NOVASTUDIO PRO LIFETIME</text>
+  <text x="146" y="182" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="14">Full desktop studio for Windows &amp; macOS with free updates and offline grace.</text>
+  <text x="146" y="204" fill="#8499b3" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="12">Multi-currency checkout: £20 GBP · $25 USD · €23 EUR · CA$35 · A$39 · ¥3,800</text>
+
+  <!-- Right Price Block -->
+  <text x="862" y="176" text-anchor="end" fill="url(#priceGrad)" font-family="'Eurostile', 'Michroma', 'Segoe UI', sans-serif" font-size="44" font-weight="700">£20</text>
+  <text x="928" y="176" text-anchor="end" fill="#8499b3" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="13">GBP ONCE</text>
+  <text x="928" y="202" text-anchor="end" fill="#34d399" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="12">PERPETUAL LICENSE KEY</text>
+
+  <line x1="146" y1="224" x2="928" y2="224" stroke="#1e2b3f" stroke-width="1"/>
+
+  <!-- 2-Column Feature Checklist (Latest v4.6.14 Copy) -->
+  <text x="146" y="256" fill="#34d399" font-family="'Share Tech Mono', monospace" font-size="14" font-weight="700">+</text>
+  <text x="166" y="256" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">Unlimited multi-channel &amp; playlist phrase clipping</text>
+
+  <text x="146" y="286" fill="#34d399" font-family="'Share Tech Mono', monospace" font-size="14" font-weight="700">+</text>
+  <text x="166" y="286" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">4K local GPU rendering (NVENC / AMF / QSV)</text>
+
+  <text x="146" y="316" fill="#34d399" font-family="'Share Tech Mono', monospace" font-size="14" font-weight="700">+</text>
+  <text x="166" y="316" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">YouTube videos, playlists, channels &amp; local MP4/MKV</text>
+
+  <text x="146" y="346" fill="#34d399" font-family="'Share Tech Mono', monospace" font-size="14" font-weight="700">+</text>
+  <text x="166" y="346" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">AI Streamer Split &amp; Dual-Cam Face Detection</text>
+
+  <text x="548" y="256" fill="#34d399" font-family="'Share Tech Mono', monospace" font-size="14" font-weight="700">+</text>
+  <text x="568" y="256" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">Free Local Whisper + 360p Fast Scrub Cache</text>
+
+  <text x="548" y="286" fill="#34d399" font-family="'Share Tech Mono', monospace" font-size="14" font-weight="700">+</text>
+  <text x="568" y="286" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">BYOK AI (Gemini / OpenAI / Claude / Free Ollama)</text>
+
+  <text x="548" y="316" fill="#34d399" font-family="'Share Tech Mono', monospace" font-size="14" font-weight="700">+</text>
+  <text x="568" y="316" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">Premiere Pro (.EDL) &amp; DaVinci (.FCPXML) exports</text>
+
+  <text x="548" y="346" fill="#34d399" font-family="'Share Tech Mono', monospace" font-size="14" font-weight="700">+</text>
+  <text x="568" y="346" fill="#c2d1e2" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="13.5">Activate &amp; move license between PCs anytime</text>
+
+  <!-- Polar Footer Line inside Box -->
+  <line x1="146" y1="372" x2="928" y2="372" stroke="#1e2b3f" stroke-width="1"/>
+  <text x="537" y="400" text-anchor="middle" fill="#8499b3" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="12.5">Instant <tspan fill="#38bdf8">NOVA-...</tspan> license key delivery powered by Polar.sh (Card &amp; Apple Pay)</text>
+
+  <rect x="0.5" y="0.5" width="1079" height="447" rx="3" fill="none" stroke="#1e2b3f" stroke-width="1"/>
+</svg>

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 392" width="1080" height="392" role="img" aria-label="NovaStudio Pro — Clip 3-Hour VODs into Viral Shorts and Montages in Seconds">
+  <defs>
+    <pattern id="grid48" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#7dd3fc" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="topGlow" cx="50%" cy="0%" r="68%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#080c14" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mintGlow" cx="88%" cy="18%" r="45%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#080c14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentText" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="logoBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </linearGradient>
+    <linearGradient id="logoL" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="logoD" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="50%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="logoR" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <clipPath id="heroClip">
+      <rect x="0" y="0" width="1080" height="392" rx="3"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#heroClip)">
+    <!-- Obsidian Chassis + Blueprint Grid -->
+    <rect x="0" y="0" width="1080" height="392" fill="#080c14"/>
+    <rect x="0" y="0" width="1080" height="392" fill="url(#grid48)"/>
+    <rect x="0" y="0" width="1080" height="392" fill="url(#topGlow)"/>
+    <rect x="0" y="0" width="1080" height="392" fill="url(#mintGlow)"/>
+
+    <!-- 7-Step 90s Broadcast Calibration Strip -->
+    <rect x="0" y="0" width="155" height="4" fill="#e0f2fe"/>
+    <rect x="155" y="0" width="154" height="4" fill="#7dd3fc"/>
+    <rect x="309" y="0" width="154" height="4" fill="#38bdf8"/>
+    <rect x="463" y="0" width="154" height="4" fill="#22d3ee"/>
+    <rect x="617" y="0" width="154" height="4" fill="#34d399"/>
+    <rect x="771" y="0" width="154" height="4" fill="#10b981"/>
+    <rect x="925" y="0" width="155" height="4" fill="#0284c7"/>
+
+    <!-- Top Navigation Bar -->
+    <rect x="0" y="4" width="1080" height="58" fill="#060910"/>
+    <line x1="0" y1="62" x2="1080" y2="62" stroke="#1e2b3f" stroke-width="1"/>
+
+    <!-- Brand Mark -->
+    <g transform="translate(32, 18) scale(0.0586)">
+      <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#logoBg)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="10"/>
+      <path d="M 134 148 C 134 134 145 124 159 124 H 184 C 194 124 202 130 207 139 L 207 372 C 207 382 199 390 189 390 H 158 C 145 390 134 379 134 366 Z" fill="url(#logoL)"/>
+      <path d="M 305 140 C 305 130 313 122 323 122 H 354 C 367 122 378 133 378 146 V 364 C 378 378 367 388 353 388 H 328 C 318 388 310 382 305 373 Z" fill="url(#logoR)"/>
+      <path d="M 159 124 H 204 C 216 124 227 130 233 141 L 355 349 C 365 366 353 388 333 388 H 308 C 296 388 285 382 279 371 L 146 146 C 140 135 147 124 159 124 Z" fill="url(#logoD)"/>
+      <path d="M 248 238 L 276 256 L 248 274 Z" fill="#e0f2fe"/>
+      <path d="M 392 84 C 395 112 406 123 434 126 C 406 129 395 140 392 168 C 389 140 378 129 350 126 C 378 123 389 112 392 84 Z" fill="#ffffff"/>
+    </g>
+    <text x="72" y="38" fill="#eef5fc" font-family="'Eurostile', 'Michroma', 'Segoe UI', system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1.6">NOVASTUDIO <tspan fill="#38bdf8">PRO</tspan></text>
+
+    <!-- Nav Links (Visual Header Reference) -->
+    <text x="540" y="37" text-anchor="middle" fill="#8499b3" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="12" letter-spacing="1">FEATURES   ·   VS OPUSCLIP   ·   SPECS   ·   PRICING   ·   FAQ</text>
+
+    <!-- Top-Right Keycap Tag -->
+    <rect x="935" y="19" width="115" height="28" rx="3" fill="#02050a"/>
+    <rect x="932" y="16" width="115" height="28" rx="3" fill="url(#accentText)" stroke="#7dd3fc" stroke-width="1"/>
+    <text x="989" y="34" text-anchor="middle" fill="#040911" font-family="'Archivo', 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="800" letter-spacing="0.4">BUY · £20</text>
+
+    <!-- Hero Meta Line -->
+    <text x="540" y="106" text-anchor="middle" fill="#34d399" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="13" letter-spacing="1.4">£20 ONCE   <tspan fill="#2f4361">/</tspan>   NO SUBSCRIPTIONS   <tspan fill="#2f4361">/</tspan>   100% LOCAL GPU &amp; CPU</text>
+
+    <!-- Hero Display Headline -->
+    <text x="540" y="160" text-anchor="middle" fill="#eef5fc" font-family="'Eurostile', 'Michroma', 'Segoe UI', system-ui, sans-serif" font-size="37" font-weight="700" letter-spacing="1.2">CLIP 3-HOUR VODS INTO</text>
+    <text x="540" y="208" text-anchor="middle" fill="url(#accentText)" font-family="'Eurostile', 'Michroma', 'Segoe UI', system-ui, sans-serif" font-size="37" font-weight="700" letter-spacing="1.2">VIRAL SHORTS &amp; MONTAGES IN SECONDS.</text>
+
+    <!-- Subheadline -->
+    <text x="540" y="252" text-anchor="middle" fill="#c2d1e2" font-family="'Archivo', 'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="15.5">Search thousands of YouTube transcripts instantly, auto-discover multi-clip Story Arcs with AI, track streamer facecams,</text>
+    <text x="540" y="276" text-anchor="middle" fill="#c2d1e2" font-family="'Archivo', 'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="15.5">and render up to 4K locally on your GPU or CPU — no dedicated graphics card required, no monthly fees, no watermarks.</text>
+
+    <!-- Hardware Spec Strip -->
+    <line x1="64" y1="308" x2="1016" y2="308" stroke="#1e2b3f" stroke-width="1"/>
+    <text x="540" y="335" text-anchor="middle" fill="#8499b3" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="12.5" letter-spacing="0.6">WINDOWS 10/11 &amp; MACOS (APPLE SILICON)   ·   NVENC / AMF / QSV / VIDEOTOOLBOX   ·   INSTANT POLAR.SH KEY   ·   WORKS OFFLINE</text>
+
+    <!-- Supported Inputs Strip (Zero Pills, YouTube + Local Only) -->
+    <rect x="0" y="352" width="1080" height="40" fill="#060910"/>
+    <line x1="0" y1="352" x2="1080" y2="352" stroke="#1e2b3f" stroke-width="1"/>
+    <text x="540" y="376" text-anchor="middle" fill="#8499b3" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="12" letter-spacing="0.7">
+      <tspan fill="#eef5fc">SUPPORTED INPUTS:</tspan>   YOUTUBE VIDEOS   ·   FULL YOUTUBE CHANNELS   ·   PLAYLISTS &amp; VODS   ·   9:16 YOUTUBE SHORTS   ·   LOCAL MP4 / MKV FILES
+    </text>
+  </g>
+
+  <!-- Crisp Outer Chassis Rule -->
+  <rect x="0.5" y="0.5" width="1079" height="391" rx="3" fill="none" stroke="#2f4361" stroke-width="1"/>
+</svg>

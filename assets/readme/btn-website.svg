@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242 52" width="242" height="52" role="img" aria-label="Visit novastudiopro.tech">
+  <rect x="4" y="4" width="236" height="46" rx="3" fill="#02050a"/>
+  <rect x="1" y="1" width="236" height="46" rx="3" fill="#060910" stroke="#2f4361" stroke-width="1.2"/>
+  <rect x="1" y="1" width="236" height="3" fill="#38bdf8"/>
+  <text x="119" y="29" text-anchor="middle" fill="#c2d1e2" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="13.5" letter-spacing="0.6">NOVASTUDIOPRO.TECH →</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 526 98" width="526" height="98" role="img" aria-label="Download macOS Apple Silicon (M1-M4) — Always Latest Release">
+  <!-- Hard Offset Shadow -->
+  <rect x="4" y="4" width="520" height="92" rx="3" fill="#02050a"/>
+  <!-- Recessed Hardware Card -->
+  <rect x="1" y="1" width="520" height="92" rx="3" fill="#060910" stroke="#2f4361" stroke-width="1.2"/>
+  <!-- Left Emerald Signal Bar -->
+  <rect x="1" y="1" width="4" height="92" fill="#34d399"/>
+
+  <text x="24" y="34" fill="#eef5fc" font-family="'Archivo', 'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700">macOS Apple Silicon (M1–M4)</text>
+  <text x="24" y="57" fill="#8499b3" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="12">Single .app Bundle · Menu Bar App + VideoToolbox GPU</text>
+  <text x="24" y="77" fill="#34d399" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="11">ALWAYS LATEST RELEASE · DIRECT GITHUB DOWNLOAD</text>
+
+  <!-- Right Extension Readout -->
+  <line x1="398" y1="16" x2="398" y2="78" stroke="#1e2b3f" stroke-width="1"/>
+  <text x="459" y="52" text-anchor="middle" fill="#34d399" font-family="'Share Tech Mono', 'SFMono-Regular', Consolas, monospace" font-size="14" font-weight="700" letter-spacing="0.8">APP.ZIP</text>
+</svg>

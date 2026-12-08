@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 854 58" width="854" height="58" role="img" aria-label="Buy Lifetime License Key — £20 Once">
+  <defs>
+    <linearGradient id="wideGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="52%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="848" height="52" rx="3" fill="#02050a"/>
+  <rect x="1" y="1" width="848" height="52" rx="3" fill="url(#wideGrad)" stroke="#7dd3fc" stroke-width="1"/>
+  <text x="425" y="32" text-anchor="middle" fill="#040911" font-family="'Archivo', 'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="800" letter-spacing="0.5">BUY LIFETIME LICENSE KEY — £20 ONCE (POLAR.SH INSTANT DELIVERY)</text>
+</svg>

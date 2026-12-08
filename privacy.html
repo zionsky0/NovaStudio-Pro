@@ -4,36 +4,60 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — NovaStudio Pro</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Michroma&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
   <style>
-    body { background:#07090f; color:#cbd5e1; font-family:'Plus Jakarta Sans',system-ui,sans-serif; line-height:1.7; margin:0; padding:48px 20px; }
-    .wrap { max-width:760px; margin:0 auto; }
-    h1 { color:#fff; font-size:32px; margin-bottom:8px; }
-    h2 { color:#fff; font-size:19px; margin:28px 0 8px; }
-    p, li { font-size:14.5px; color:#94a3b8; }
-    a { color:#38bdf8; text-decoration:none; }
-    .back { display:inline-block; margin-bottom:24px; font-size:13px; font-weight:600; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #080c14;
+      background-image:
+        linear-gradient(to right, rgba(125, 211, 252, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(125, 211, 252, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      color: #c2d1e2;
+      font-family: 'Archivo', system-ui, sans-serif;
+      line-height: 1.7;
+    }
+    .smpte-strip { height: 4px; width: 100%; display: grid; grid-template-columns: repeat(7, 1fr); }
+    .smpte-strip span:nth-child(1) { background: #e0f2fe; }
+    .smpte-strip span:nth-child(2) { background: #7dd3fc; }
+    .smpte-strip span:nth-child(3) { background: #38bdf8; }
+    .smpte-strip span:nth-child(4) { background: #22d3ee; }
+    .smpte-strip span:nth-child(5) { background: #34d399; }
+    .smpte-strip span:nth-child(6) { background: #10b981; }
+    .smpte-strip span:nth-child(7) { background: #0284c7; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 56px 24px 80px; }
+    .back { display: inline-block; margin-bottom: 28px; font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #38bdf8; text-decoration: none; }
+    .back:hover { text-decoration: underline; text-underline-offset: 4px; color: #34d399; }
+    h1 { font-family: 'Michroma', sans-serif; color: #eef5fc; font-size: clamp(22px, 3vw, 30px); font-weight: 400; margin-bottom: 10px; }
+    .meta { font-family: 'Share Tech Mono', monospace; font-size: 13px; color: #8499b3; padding-bottom: 24px; border-bottom: 1px solid #1e2b3f; margin-bottom: 28px; }
+    h2 { font-family: 'Michroma', sans-serif; color: #eef5fc; font-size: 15px; font-weight: 400; margin: 30px 0 10px; }
+    p, li { font-size: 15px; color: #c2d1e2; }
+    code { font-family: 'Share Tech Mono', monospace; color: #34d399; font-size: 14px; }
+    strong { color: #eef5fc; }
   </style>
 </head>
 <body>
+  <div class="smpte-strip" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <div class="wrap">
     <a class="back" href="index.html">← Back to NovaStudio Pro</a>
     <h1>Privacy Policy</h1>
-    <p>Last updated: December 2026</p>
+    <p class="meta">Last updated: December 2026</p>
 
-    <h2>1. Local-First Architecture</h2>
+    <h2>01. Local-First Architecture</h2>
     <p>NovaStudio Pro runs locally on your own Windows/macOS/Linux computer. Your video files, rendered clips, local transcripts, session workspaces, and custom API keys (BYOK) are stored directly on your local disk (<code>~/.novastudio</code>) and are never uploaded to NovaStudio servers.</p>
 
-    <h2>2. Licensing &amp; Payments (Polar.sh)</h2>
+    <h2>02. Licensing &amp; Payments (Polar.sh)</h2>
     <p>Purchases and license key activations are processed by <strong>Polar Software, Inc. (Polar.sh)</strong> as our Merchant of Record. When you activate a license key inside NovaStudio Pro, the app sends your license key and a one-way hashed hardware identifier (<code>machine_id</code>) to Polar.sh solely to verify your license and enforce activation limits. We do not collect or store payment card details.</p>
 
-    <h2>3. Optional Google &amp; YouTube Integration</h2>
+    <h2>03. Optional Google &amp; YouTube Integration</h2>
     <p>Signing in with Google is completely optional. If you choose to connect your Google / YouTube account, NovaStudio Pro uses Google OAuth tokens strictly to display your channel videos, sync your optional workspace sessions, and publish or schedule videos you explicitly trigger. NovaStudio Pro's use of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.</p>
 
-    <h2>4. Optional Third-Party AI Providers (BYOK)</h2>
+    <h2>04. Optional Third-Party AI Providers (BYOK)</h2>
     <p>If you enter your own API key (Google Gemini, OpenAI, Anthropic, or OpenRouter), transcript excerpts you choose to analyze are sent directly from your machine to your selected provider under their privacy policy. Local Ollama and offline phrase search send zero data over the internet.</p>
 
-    <h2>5. Contact</h2>
+    <h2>05. Contact</h2>
     <p>For privacy or data requests, contact us via the Polar.sh customer portal associated with your order.</p>
   </div>
 </body>

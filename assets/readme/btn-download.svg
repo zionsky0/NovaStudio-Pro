@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 326 52" width="326" height="52" role="img" aria-label="Download and Try Free (Win / Mac)">
+  <defs>
+    <linearGradient id="ctaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="52%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="320" height="46" rx="3" fill="#02050a"/>
+  <rect x="1" y="1" width="320" height="46" rx="3" fill="url(#ctaGrad)" stroke="#7dd3fc" stroke-width="1"/>
+  <text x="161" y="29" text-anchor="middle" fill="#040911" font-family="'Archivo', 'Helvetica Neue', 'Segoe UI', Arial, sans-serif" font-size="14" font-weight="800" letter-spacing="0.3">DOWNLOAD &amp; TRY FREE (WIN / MAC)</text>
+</svg>
