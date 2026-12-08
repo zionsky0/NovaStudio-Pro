@@ -1,8 +1,8 @@
 {
-  "version": "4.6.7",
-  "tag": "v4.6.7",
+  "version": "4.6.8",
+  "tag": "v4.6.8",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.7/NovaStudio-Pro-Setup.exe",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.7/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "notes": "Fix YouTube transcript fetching on both Windows & macOS (IPv4-first DNS + SOCS consent cookie + yt-dlp IPv4), plus fix audio-only YouTube renders."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.8/NovaStudio-Pro-Setup.exe",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.8/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "notes": "v4.6.8: Fix YouTube 403 Forbidden & audio-only format selector precedence on macOS & Windows (parenthesized audio selector + visionos H.264/4K client + IPv4 FFmpeg proxy)."
 }
