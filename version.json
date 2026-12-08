@@ -1,8 +1,8 @@
 {
-  "version": "4.6.22",
-  "tag": "v4.6.22",
+  "version": "4.6.23",
+  "tag": "v4.6.23",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.22/NovaStudio-Pro-Setup.exe",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.22/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "notes": "v4.6.22: Fixed Batch AI Scout (Checked videos) not displaying its curated clips in the AI feed when finishing in <1.2s, and updated $0.0000 indicator to show 100% money & time saved."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.23/NovaStudio-Pro-Setup.exe",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.23/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "notes": "v4.6.23: Added 1-click All / This Video scope toggle in the AI Clips feed to quickly filter clips by the active video or view all videos in your Queue."
 }
