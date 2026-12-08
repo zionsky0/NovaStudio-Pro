@@ -1,8 +1,8 @@
 {
-  "version": "4.6.18",
-  "tag": "v4.6.18",
+  "version": "4.6.19",
+  "tag": "v4.6.19",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.18/NovaStudio-Pro-Setup.exe",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.18/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "notes": "v4.6.18: Immediate 0ms autosave flush when AI Scout finds clips (prevents losing 100+ AI clips on refresh), restored persistent AI Suggestion Sessions switcher above the suggestions feed, and added same-device newer-local-snapshot protection."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.19/NovaStudio-Pro-Setup.exe",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.19/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "notes": "v4.6.19: Fixed 'Request payload exceeds the 6 MB safety limit' when batch-scanning 6+ long VODs (raised JSON limit to 32 MB, added disk-cache transcript lookup in batch-start, and kept batch payloads lean)."
 }
