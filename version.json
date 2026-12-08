@@ -1,8 +1,8 @@
 {
-  "version": "4.6.9",
-  "tag": "v4.6.9",
+  "version": "4.6.10",
+  "tag": "v4.6.10",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.9/NovaStudio-Pro-Setup.exe",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.9/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "notes": "v4.6.9: Direct IPv4 YouTube preview streaming (no YouTube iframe 'Sign in to confirm you're not a bot' screen, no ads, instant Montage Preview scrubbing, 1-click toggle)."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.10/NovaStudio-Pro-Setup.exe",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.10/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "notes": "v4.6.10: Unified live session sync across desktop & mobile (opening on mobile immediately loads the running PC session) + strict blank-session & 0-clip auto-backup guards."
 }
