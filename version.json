@@ -1,8 +1,8 @@
 {
-  "version": "4.6.10",
-  "tag": "v4.6.10",
+  "version": "4.6.11",
+  "tag": "v4.6.11",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.10/NovaStudio-Pro-Setup.exe",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.10/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "notes": "v4.6.10: Unified live session sync across desktop & mobile (opening on mobile immediately loads the running PC session) + strict blank-session & 0-clip auto-backup guards."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.11/NovaStudio-Pro-Setup.exe",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.11/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "notes": "v4.6.11: Huge page-load speedup (eliminated 20s+ /api/storage/summary transcript-parse freeze + 3s /api/local/tools probe freeze + deferred startup storage scan + non-blocking fonts) and stopped stale cached AI suggestions from loading into blank sessions."
 }
