@@ -1,8 +1,8 @@
 {
-  "version": "4.6.23",
-  "tag": "v4.6.23",
+  "version": "4.6.25",
+  "tag": "v4.6.25",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.23/NovaStudio-Pro-Setup.exe",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.23/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "notes": "v4.6.23: Added 1-click All / This Video scope toggle in the AI Clips feed to quickly filter clips by the active video or view all videos in your Queue."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.25/NovaStudio-Pro-Setup.exe",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.25/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "notes": "v4.6.25: Removed the Batch AI Scout video cap completely (unlimited checked videos) and added a live Queue search bar to filter large playlists by title or channel."
 }
