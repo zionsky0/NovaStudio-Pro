@@ -1,8 +1,8 @@
 {
-  "version": "4.6.21",
-  "tag": "v4.6.21",
+  "version": "4.6.22",
+  "tag": "v4.6.22",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.21/NovaStudio-Pro-Setup.exe",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.21/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "notes": "v4.6.21: Made update notifications discrete in the bottom-left sidebar near Check Updates (no more intrusive bottom-right popup on startup)."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.22/NovaStudio-Pro-Setup.exe",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.22/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "notes": "v4.6.22: Fixed Batch AI Scout (Checked videos) not displaying its curated clips in the AI feed when finishing in <1.2s, and updated $0.0000 indicator to show 100% money & time saved."
 }
