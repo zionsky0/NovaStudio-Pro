@@ -1,8 +1,8 @@
 {
-  "version": "4.5.0",
-  "tag": "v4.5.0",
+  "version": "4.5.1",
+  "tag": "v4.5.1",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.5.0/NovaStudio-Pro-Setup.exe",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.5.0/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "notes": "Upgraded Windows & macOS desktop launchers with custom port selection, 1-click Restart Engine, Output/Data folder shortcuts, LAN/Localhost binding toggle, auto-open browser & tray preferences, and Windows startup toggle."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.5.1/NovaStudio-Pro-Setup.exe",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.5.1/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "notes": "Windows installer now automatically closes any running NovaStudio Pro launcher/engine before updating and relaunches it cleanly afterward (both manual setup and 1-click auto-update)."
 }
