@@ -41,11 +41,6 @@
 
 <p>
   <img src="https://img.shields.io/badge/YouTube_%26_Channels-0d121d?style=flat-square" alt="YouTube" />
-  <img src="https://img.shields.io/badge/Kick_VODs_%26_Clips-0d121d?style=flat-square" alt="Kick" />
-  <img src="https://img.shields.io/badge/Twitch_Streams-0d121d?style=flat-square" alt="Twitch" />
-  <img src="https://img.shields.io/badge/TikTok_%26_Reels-0d121d?style=flat-square" alt="TikTok" />
-  <img src="https://img.shields.io/badge/X_%2F_Twitter-0d121d?style=flat-square" alt="X" />
-  <img src="https://img.shields.io/badge/Rumble_%26_Vimeo-0d121d?style=flat-square" alt="Rumble" />
   <img src="https://img.shields.io/badge/Local_MP4_%2F_MKV_Files-0d121d?style=flat-square" alt="Local Files" />
 </p>
 
@@ -129,8 +124,8 @@
       Hormozi-style word-by-word ASS captions, dead-air breath-padded trimming, custom Intro / Mid-Roll / Outro video bumpers, and embedded MP4 titles &amp; quotes.
     </td>
     <td width="33%" valign="top">
-      <h3>🎬 Premiere / DaVinci &amp; Social Hub</h3>
-      Export frame-accurate <code>.EDL</code> and <code>.FCPXML</code> timelines directly into Premiere Pro or DaVinci Resolve, or schedule uploads across multiple YouTube &amp; social accounts.
+      <h3>🎬 Premiere / DaVinci &amp; YouTube Hub</h3>
+      Export frame-accurate <code>.EDL</code> and <code>.FCPXML</code> timelines directly into Premiere Pro or DaVinci Resolve, or schedule uploads across multiple YouTube channels.
     </td>
   </tr>
 </table>
@@ -205,8 +200,8 @@
       <td>✅ Yes (Pro tier only)</td>
     </tr>
     <tr>
-      <td>Social Media Upload &amp; Release Calendar</td>
-      <td><b>✅ Yes</b> · Multi-Account Social Hub</td>
+      <td>YouTube Upload &amp; Release Calendar</td>
+      <td><b>✅ Yes</b> · Multi-Channel YouTube Hub</td>
       <td>✅ Yes (Pro tier only)</td>
     </tr>
     <tr><td colspan="3"><b>EXCLUSIVE TO NOVASTUDIO PRO (THINGS OPUSCLIP CANNOT DO)</b></td></tr>
@@ -226,18 +221,18 @@
       <td>❌ No (contiguous cuts only)</td>
     </tr>
     <tr>
-      <td>Native Kick, Twitch, X, TikTok, Rumble &amp; MKV <code>EXCLUSIVE</code></td>
-      <td><b>✅ Yes</b> · 1,000+ platforms via yt-dlp</td>
+      <td>Native YouTube &amp; MKV <code>EXCLUSIVE</code></td>
+      <td><b>✅ Yes</b> · YouTube channels and playlists via yt-dlp</td>
       <td>⚠️ Limited (mostly YouTube/uploads)</td>
     </tr>
     <tr>
       <td>360p Ad-Free Local Fast-Scrub Proxy Cache <code>EXCLUSIVE</code></td>
-      <td><b>✅ Yes</b> · Zero buffering or Kick ads</td>
+      <td><b>✅ Yes</b> · Zero buffering or YouTube ads</td>
       <td>❌ No</td>
     </tr>
     <tr>
       <td>Free Local Whisper AI Transcription <code>EXCLUSIVE</code></td>
-      <td><b>✅ £0 Forever</b> · Works on any URL</td>
+      <td><b>✅ £0 Forever</b> · Works on YouTube URLs</td>
       <td>❌ Burns paid credits</td>
     </tr>
     <tr>
@@ -325,7 +320,7 @@
     <td width="50%" valign="top">
       ✅ Unlimited multi-channel &amp; playlist phrase clipping<br />
       ✅ 4K local GPU rendering (NVENC / AMF / QSV)<br />
-      ✅ YouTube, Kick, Twitch, TikTok, X &amp; local files<br />
+      ✅ YouTube channels, playlists &amp; local files<br />
       ✅ AI Streamer Split &amp; Dual-Cam Face Detection
     </td>
     <td width="50%" valign="top">
