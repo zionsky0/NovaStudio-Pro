@@ -1,8 +1,8 @@
 {
-  "version": "4.4.0",
-  "tag": "v4.4.0",
+  "version": "4.5.0",
+  "tag": "v4.5.0",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.4.0/NovaStudio-Pro-Setup.exe",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.4.0/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "notes": "Opus-style Simple Mode 4-step wizard, interactive guided walkthrough (? Tour), decluttered AI 3-tier hierarchy (Free Prompter / Local / API Key), and streamlined Smart Transcript panel."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.5.0/NovaStudio-Pro-Setup.exe",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.5.0/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "notes": "Upgraded Windows & macOS desktop launchers with custom port selection, 1-click Restart Engine, Output/Data folder shortcuts, LAN/Localhost binding toggle, auto-open browser & tray preferences, and Windows startup toggle."
 }
