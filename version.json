@@ -1,8 +1,8 @@
 {
-  "version": "4.5.2",
-  "tag": "v4.5.2",
+  "version": "4.5.3",
+  "tag": "v4.5.3",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.5.2/NovaStudio-Pro-Setup.exe",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.5.2/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "notes": "Upgraded Simple Mode with animated video preview loading, automatic step progression, and a new Step 5 Output & 1-Click Render screen (framing, Hormozi captions, quality, montage)."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.5.3/NovaStudio-Pro-Setup.exe",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.5.3/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "notes": "Fixed Simple Mode Step 4 live clip sync from Local $0 Fast-Scout / Groq / Ollama / Gemini, and upgraded Step 5 Output Options with Video Size/Aspect Ratio, FPS, Format, .SRT export, and a Live Subtitle Previewer (size, position, pop color, presets)."
 }
