@@ -299,6 +299,203 @@
       color: var(--muted);
     }
 
+    /* Simple Mode Horizontal Marquee */
+    .simple-showcase {
+      margin: 48px auto 0;
+      text-align: left;
+    }
+    .showcase-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .showcase-label .tag {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .simple-marquee {
+      position: relative;
+      overflow: hidden;
+      padding: 6px 0 12px;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    }
+    .simple-track {
+      display: flex;
+      gap: 18px;
+      width: max-content;
+      animation: simpleScroll 46s linear infinite;
+      will-change: transform;
+    }
+    .simple-marquee:hover .simple-track {
+      animation-play-state: paused;
+    }
+    @keyframes simpleScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .simple-card {
+      width: 410px;
+      flex-shrink: 0;
+      background: #0a0f1c;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .sc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sc-step {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .sc-badge {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .sc-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.3;
+    }
+    .sc-sub {
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.45;
+    }
+    .sc-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .sc-input {
+      flex: 1;
+      background: #060913;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sc-btn {
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+    .sc-ready {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+    .sc-ready-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+    .sc-ready-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #34d399;
+    }
+    .sc-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .sc-opt {
+      background: #060913;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 7px;
+      padding: 8px 10px;
+    }
+    .sc-opt.active {
+      background: rgba(14, 165, 233, 0.12);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+    .sc-opt-t {
+      font-size: 12px;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-bottom: 2px;
+    }
+    .sc-opt-d {
+      font-size: 10.5px;
+      color: #94a3b8;
+      line-height: 1.35;
+    }
+    .sc-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sc-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: #060913;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: #cbd5e1;
+    }
+    .sc-pill.active {
+      background: rgba(14, 165, 233, 0.16);
+      border-color: rgba(56, 189, 248, 0.6);
+      color: #e0f2fe;
+    }
+    .sc-caption-box {
+      background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.18), #050811 72%);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 8px;
+      padding: 14px 10px 10px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      color: #fff;
+    }
+    .sc-caption-box span {
+      color: #facc15;
+    }
+
     /* 90s Broadcast Edit-Bay Studio Monitor Frame */
     @property --studio-glow-angle {
       syntax: "<angle>";
@@ -1199,18 +1396,249 @@
         </div>
       </div>
 
-      <!-- 90s Broadcast Edit-Bay Studio Preview -->
-      <div class="studio-frame" aria-label="NovaStudio Pro Desktop Studio Preview">
-        <div class="smpte-strip" aria-hidden="true">
-          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      <!-- Simple Mode Horizontal Scrolling Showcase -->
+      <section class="simple-showcase" aria-label="Simple Mode 5-Step Workflow">
+        <div class="showcase-label">
+          <span><span class="tag">Simple Mode</span> — Guided 5-Step Workflow</span>
+          <span>Zero learning curve · Hover to pause</span>
         </div>
-        <div class="studio-topbar">
-          <div class="studio-title-group">
-            <span class="rec-tag">DECK A</span>
-            <span class="studio-addr">http://localhost:5055 — Pro Lifetime</span>
+        <div class="simple-marquee">
+          <div class="simple-track">
+            <!-- Step 1 -->
+            <div class="simple-card">
+              <div class="sc-head">
+                <span class="sc-step">1. VIDEO</span>
+                <span class="sc-badge">YouTube / Local</span>
+              </div>
+              <div class="sc-title">1. Drop a YouTube Link</div>
+              <div class="sc-sub">Paste any YouTube URL (podcast, stream VOD, or tutorial). Transcript loads automatically.</div>
+              <div class="sc-input-row">
+                <div class="sc-input">https://www.youtube.com/watch?v=...</div>
+                <div class="sc-btn">Load Video →</div>
+              </div>
+              <div class="sc-ready">
+                <div>
+                  <div class="sc-ready-title">iShowSpeed's First Time Playing GTA 6!</div>
+                  <div class="sc-ready-meta">✓ Transcript ready (969 lines)</div>
+                </div>
+                <div class="sc-btn" style="background:#10b981;">Continue →</div>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="simple-card">
+              <div class="sc-head">
+                <span class="sc-step">2. STYLE</span>
+                <span class="sc-badge">9:16 &amp; 16:9</span>
+              </div>
+              <div class="sc-title">2. What Kind of Clips Do You Want?</div>
+              <div class="sc-sub">Pick a vibe and format — NovaStudio handles prompting, pacing, and framing.</div>
+              <div class="sc-grid-2">
+                <div class="sc-opt active">
+                  <div class="sc-opt-t">🔥 Viral Shorts (15–45s)</div>
+                  <div class="sc-opt-d">Fast 3s hooks &amp; punchlines</div>
+                </div>
+                <div class="sc-opt">
+                  <div class="sc-opt-t">🧩 Story Arcs (30–75s)</div>
+                  <div class="sc-opt-d">Hook → Setup → Payoff</div>
+                </div>
+                <div class="sc-opt">
+                  <div class="sc-opt-t">💡 Podcast Gold</div>
+                  <div class="sc-opt-d">Standalone insights</div>
+                </div>
+                <div class="sc-opt">
+                  <div class="sc-opt-t">😂 Funny / Reactions</div>
+                  <div class="sc-opt-d">Laughs &amp; wild moments</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="simple-card">
+              <div class="sc-head">
+                <span class="sc-step">3. AI ENGINE</span>
+                <span class="sc-badge">$0 · NO KEY</span>
+              </div>
+              <div class="sc-title">3. Choose How to Find Your Clips</div>
+              <div class="sc-sub">Start 100% free with zero API keys, run locally/Groq, or connect Gemini.</div>
+              <div class="sc-grid-2">
+                <div class="sc-opt active">
+                  <div class="sc-opt-t">🆓 AI Clip Prompter</div>
+                  <div class="sc-opt-d">1-click copy to ChatGPT/Gemini</div>
+                </div>
+                <div class="sc-opt">
+                  <div class="sc-opt-t">⚡ Local / Groq ($0)</div>
+                  <div class="sc-opt-d">Built-in Fast-Scout (&lt;0.2s)</div>
+                </div>
+              </div>
+              <div class="sc-ready" style="background:rgba(56,189,248,0.08);border-color:rgba(56,189,248,0.28);">
+                <div>
+                  <div class="sc-ready-title">Google API · 2-Stage Director</div>
+                  <div class="sc-ready-meta" style="color:#38bdf8;">Best hooks &amp; Story Arcs (~$0.006/hr)</div>
+                </div>
+                <div class="sc-btn">Find Clips →</div>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="simple-card">
+              <div class="sc-head">
+                <span class="sc-step">4. CLIPS</span>
+                <span class="sc-badge">9.8 / 10</span>
+              </div>
+              <div class="sc-title">4. Pick Your Best Moments</div>
+              <div class="sc-sub">Review AI-ranked clips &amp; stitched Story Arcs, loop-preview, and queue favorites.</div>
+              <div class="sc-ready" style="background:#060913;border-color:rgba(56,189,248,0.3);">
+                <div>
+                  <div class="sc-ready-title">🧩 Story Arc · 2 Stitched Clips (-3.2s dead air)</div>
+                  <div class="sc-ready-meta">1. Hook [02:19.1–02:36.9] → 2. Payoff [02:40.1–02:59.7]</div>
+                </div>
+              </div>
+              <div class="sc-pills">
+                <span class="sc-pill active">▶ Play Arc</span>
+                <span class="sc-pill">⚡ Context</span>
+                <span class="sc-pill active">+ Add Story Arc</span>
+              </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="simple-card">
+              <div class="sc-head">
+                <span class="sc-step">5. RENDER</span>
+                <span class="sc-badge">4K GPU · 9.4x</span>
+              </div>
+              <div class="sc-title">5. Output Options &amp; Render</div>
+              <div class="sc-sub">Adjust framing, resolution, and live animated captions before rendering locally.</div>
+              <div class="sc-pills">
+                <span class="sc-pill active">9:16 Shorts</span>
+                <span class="sc-pill active">Smart Fill</span>
+                <span class="sc-pill active">1080p HD</span>
+                <span class="sc-pill">4K UHD</span>
+                <span class="sc-pill active">🔥 Hormozi</span>
+              </div>
+              <div class="sc-caption-box">THIS IS <span>VIRAL</span></div>
+            </div>
+
+            <!-- Duplicate set for seamless infinite loop -->
+            <div class="simple-card" aria-hidden="true">
+              <div class="sc-head">
+                <span class="sc-step">1. VIDEO</span>
+                <span class="sc-badge">YouTube / Local</span>
+              </div>
+              <div class="sc-title">1. Drop a YouTube Link</div>
+              <div class="sc-sub">Paste any YouTube URL (podcast, stream VOD, or tutorial). Transcript loads automatically.</div>
+              <div class="sc-input-row">
+                <div class="sc-input">https://www.youtube.com/watch?v=...</div>
+                <div class="sc-btn">Load Video →</div>
+              </div>
+              <div class="sc-ready">
+                <div>
+                  <div class="sc-ready-title">iShowSpeed's First Time Playing GTA 6!</div>
+                  <div class="sc-ready-meta">✓ Transcript ready (969 lines)</div>
+                </div>
+                <div class="sc-btn" style="background:#10b981;">Continue →</div>
+              </div>
+            </div>
+
+            <div class="simple-card" aria-hidden="true">
+              <div class="sc-head">
+                <span class="sc-step">2. STYLE</span>
+                <span class="sc-badge">9:16 &amp; 16:9</span>
+              </div>
+              <div class="sc-title">2. What Kind of Clips Do You Want?</div>
+              <div class="sc-sub">Pick a vibe and format — NovaStudio handles prompting, pacing, and framing.</div>
+              <div class="sc-grid-2">
+                <div class="sc-opt active">
+                  <div class="sc-opt-t">🔥 Viral Shorts (15–45s)</div>
+                  <div class="sc-opt-d">Fast 3s hooks &amp; punchlines</div>
+                </div>
+                <div class="sc-opt">
+                  <div class="sc-opt-t">🧩 Story Arcs (30–75s)</div>
+                  <div class="sc-opt-d">Hook → Setup → Payoff</div>
+                </div>
+                <div class="sc-opt">
+                  <div class="sc-opt-t">💡 Podcast Gold</div>
+                  <div class="sc-opt-d">Standalone insights</div>
+                </div>
+                <div class="sc-opt">
+                  <div class="sc-opt-t">😂 Funny / Reactions</div>
+                  <div class="sc-opt-d">Laughs &amp; wild moments</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="simple-card" aria-hidden="true">
+              <div class="sc-head">
+                <span class="sc-step">3. AI ENGINE</span>
+                <span class="sc-badge">$0 · NO KEY</span>
+              </div>
+              <div class="sc-title">3. Choose How to Find Your Clips</div>
+              <div class="sc-sub">Start 100% free with zero API keys, run locally/Groq, or connect Gemini.</div>
+              <div class="sc-grid-2">
+                <div class="sc-opt active">
+                  <div class="sc-opt-t">🆓 AI Clip Prompter</div>
+                  <div class="sc-opt-d">1-click copy to ChatGPT/Gemini</div>
+                </div>
+                <div class="sc-opt">
+                  <div class="sc-opt-t">⚡ Local / Groq ($0)</div>
+                  <div class="sc-opt-d">Built-in Fast-Scout (&lt;0.2s)</div>
+                </div>
+              </div>
+              <div class="sc-ready" style="background:rgba(56,189,248,0.08);border-color:rgba(56,189,248,0.28);">
+                <div>
+                  <div class="sc-ready-title">Google API · 2-Stage Director</div>
+                  <div class="sc-ready-meta" style="color:#38bdf8;">Best hooks &amp; Story Arcs (~$0.006/hr)</div>
+                </div>
+                <div class="sc-btn">Find Clips →</div>
+              </div>
+            </div>
+
+            <div class="simple-card" aria-hidden="true">
+              <div class="sc-head">
+                <span class="sc-step">4. CLIPS</span>
+                <span class="sc-badge">9.8 / 10</span>
+              </div>
+              <div class="sc-title">4. Pick Your Best Moments</div>
+              <div class="sc-sub">Review AI-ranked clips &amp; stitched Story Arcs, loop-preview, and queue favorites.</div>
+              <div class="sc-ready" style="background:#060913;border-color:rgba(56,189,248,0.3);">
+                <div>
+                  <div class="sc-ready-title">🧩 Story Arc · 2 Stitched Clips (-3.2s dead air)</div>
+                  <div class="sc-ready-meta">1. Hook [02:19.1–02:36.9] → 2. Payoff [02:40.1–02:59.7]</div>
+                </div>
+              </div>
+              <div class="sc-pills">
+                <span class="sc-pill active">▶ Play Arc</span>
+                <span class="sc-pill">⚡ Context</span>
+                <span class="sc-pill active">+ Add Story Arc</span>
+              </div>
+            </div>
+
+            <div class="simple-card" aria-hidden="true">
+              <div class="sc-head">
+                <span class="sc-step">5. RENDER</span>
+                <span class="sc-badge">4K GPU · 9.4x</span>
+              </div>
+              <div class="sc-title">5. Output Options &amp; Render</div>
+              <div class="sc-sub">Adjust framing, resolution, and live animated captions before rendering locally.</div>
+              <div class="sc-pills">
+                <span class="sc-pill active">9:16 Shorts</span>
+                <span class="sc-pill active">Smart Fill</span>
+                <span class="sc-pill active">1080p HD</span>
+                <span class="sc-pill">4K UHD</span>
+                <span class="sc-pill active">🔥 Hormozi</span>
+              </div>
+              <div class="sc-caption-box">THIS IS <span>VIRAL</span></div>
+            </div>
           </div>
-          <span class="studio-tc">h264_nvenc · 9.4x · TC 01:14:22:08</span>
         </div>
+      </section>
+
+      <!-- Full Suite Mode Preview -->
+      <div class="showcase-label" style="margin-top:34px;margin-bottom:14px;">
+        <span><span class="tag">Full Suite Mode</span> — Multi-VOD NLE, Phrase Scanner &amp; AI Clip Scout</span>
+        <span>100% Local · Pro Lifetime</span>
+      </div>
+      <div class="studio-frame" style="margin-top:0;" aria-label="NovaStudio Pro Desktop Studio Preview">
 
         <div style="background:#05080f;line-height:0;">
           <img src="assets/studio-preview.jpg" alt="NovaStudio Pro Desktop Studio — Live Multi-VOD Clipper, Transcript Search, AI Clip Scout &amp; NLE Sequence" style="width:100%;height:auto;display:block;" />
