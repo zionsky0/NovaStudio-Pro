@@ -1,8 +1,8 @@
 {
-  "version": "4.6.17",
-  "tag": "v4.6.17",
+  "version": "4.6.18",
+  "tag": "v4.6.18",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.17/NovaStudio-Pro-Setup.exe",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.17/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "notes": "v4.6.17: Removed the 20/40 max_clips cap so users can request up to 500 clips (with dynamic window scaling for Built-in Fast-Scout & Groq, and a helpful heads-up warning on Ollama / paid APIs above 25 clips)."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.18/NovaStudio-Pro-Setup.exe",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.18/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "notes": "v4.6.18: Immediate 0ms autosave flush when AI Scout finds clips (prevents losing 100+ AI clips on refresh), restored persistent AI Suggestion Sessions switcher above the suggestions feed, and added same-device newer-local-snapshot protection."
 }
