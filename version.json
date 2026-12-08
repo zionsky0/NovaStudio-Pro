@@ -1,8 +1,8 @@
 {
-  "version": "4.6.15",
-  "tag": "v4.6.15",
+  "version": "4.6.16",
+  "tag": "v4.6.16",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.15/NovaStudio-Pro-Setup.exe",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.15/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "notes": "v4.6.15: Faster GPU Streamer Split rendering (vstack + bilinear scaling + proportional filter thread budgeting), fixed render progress bar stalling below 100% on long batches, and added Save Transcripts toggle to the Output menu so folders can export videos only."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.16/NovaStudio-Pro-Setup.exe",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.16/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "notes": "v4.6.16: Fixed missing os import in localRenderService (os is not defined) and included Ollama local AI Scout speed optimizations (9,000-char context window + num_ctx 8192)."
 }
