@@ -271,16 +271,82 @@
     }
 
     /* 90s Broadcast Edit-Bay Studio Monitor Frame */
+    @property --studio-glow-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+    @keyframes studioBorderOrbit {
+      to { --studio-glow-angle: 360deg; }
+    }
+    @keyframes studioAuraPulse {
+      0%, 100% {
+        opacity: 0.42;
+        transform: scale(0.996);
+      }
+      50% {
+        opacity: 0.78;
+        transform: scale(1.004);
+      }
+    }
     .studio-frame {
+      position: relative;
       margin: 52px auto 0;
       border-radius: var(--radius);
-      border: 1px solid var(--rule-strong);
+      border: 1px solid rgba(56, 189, 248, 0.28);
       background: var(--surface);
-      box-shadow: 6px 6px 0 #03060c;
-      overflow: hidden;
+      box-shadow: 6px 6px 0 #03060c, 0 0 42px -12px rgba(56, 189, 248, 0.18);
       text-align: left;
+      isolation: isolate;
+    }
+    .studio-frame::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--studio-glow-angle),
+        transparent 0deg,
+        rgba(56, 189, 248, 0.72) 48deg,
+        rgba(16, 185, 129, 0.62) 96deg,
+        transparent 160deg,
+        transparent 215deg,
+        rgba(99, 102, 241, 0.55) 265deg,
+        rgba(56, 189, 248, 0.65) 310deg,
+        transparent 360deg
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 3;
+      animation: studioBorderOrbit 9s linear infinite;
+    }
+    .studio-frame::after {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border-radius: calc(var(--radius) + 12px);
+      background: conic-gradient(
+        from var(--studio-glow-angle),
+        transparent 0deg,
+        rgba(56, 189, 248, 0.22) 55deg,
+        rgba(16, 185, 129, 0.16) 110deg,
+        transparent 175deg,
+        transparent 225deg,
+        rgba(99, 102, 241, 0.18) 275deg,
+        rgba(56, 189, 248, 0.2) 320deg,
+        transparent 360deg
+      );
+      filter: blur(22px);
+      pointer-events: none;
+      z-index: -1;
+      animation: studioBorderOrbit 9s linear infinite, studioAuraPulse 5.5s ease-in-out infinite;
     }
     .studio-topbar {
+      border-top-left-radius: calc(var(--radius) - 1px);
+      border-top-right-radius: calc(var(--radius) - 1px);
       height: 44px;
       padding: 0 18px;
       background: var(--surface-recessed);
