@@ -1,8 +1,8 @@
 {
-  "version": "4.6.0",
-  "tag": "v4.6.0",
+  "version": "4.6.1",
+  "tag": "v4.6.1",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.0/NovaStudio-Pro-Setup.exe",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.0/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "notes": "In-app live-progress self-updater (Windows & macOS) + local file uploads now automatically appear in the Video Queue menu with duration & playback support."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.1/NovaStudio-Pro-Setup.exe",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.1/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "notes": "macOS now bundles static FFmpeg + 1-click FFmpeg installer, AI Clips & Phrases stays docked right at any zoom, bottom non-stacking jobs dock, and tunable Local Fast-Scout (>7 clips)."
 }

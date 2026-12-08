@@ -11,7 +11,7 @@
   <a href="#compare"><b>vs OpusClip</b></a> &nbsp;·&nbsp;
   <a href="#requirements"><b>System Specs</b></a> &nbsp;·&nbsp;
   <a href="#pricing"><b>Pricing (£20)</b></a> &nbsp;·&nbsp;
-  <a href="#download"><b>Download v4.6.0</b></a> &nbsp;·&nbsp;
+  <a href="#download"><b>Download v4.6.1</b></a> &nbsp;·&nbsp;
   <a href="#how-it-works"><b>How It Works</b></a> &nbsp;·&nbsp;
   <a href="#faq"><b>FAQ</b></a>
 </p>
@@ -355,7 +355,7 @@
 <a id="download"></a>
 <div align="center">
 
-## ⬇️ Download & Try Free (v4.6.0)
+## ⬇️ Download & Try Free (v4.6.1)
 
 <sub>Install &amp; explore the studio locally first — activate your Polar.sh key anytime inside the app.</sub>
 
@@ -368,22 +368,22 @@
     <td width="50%" align="center" valign="top">
       <h3>🪟 Windows 10 / 11 Installer</h3>
       <sub>1-Click Setup · Desktop &amp; Tray App · FFmpeg &amp; yt-dlp included</sub><br /><br />
-      <a href="https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.0/NovaStudio-Pro-Setup.exe">
-        <img src="https://img.shields.io/badge/⬇_DOWNLOAD_SETUP_.EXE_(v4.6.0)-0ea5e9?style=for-the-badge" alt="Download Windows Installer .exe" height="38" />
+      <a href="https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.1/NovaStudio-Pro-Setup.exe">
+        <img src="https://img.shields.io/badge/⬇_DOWNLOAD_SETUP_.EXE_(v4.6.1)-0ea5e9?style=for-the-badge" alt="Download Windows Installer .exe" height="38" />
       </a>
     </td>
     <td width="50%" align="center" valign="top">
       <h3>🍎 macOS Apple Silicon (M1–M4)</h3>
       <sub>Single .app Bundle · Menu Bar App + VideoToolbox GPU</sub><br /><br />
-      <a href="https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.0/NovaStudio-Pro-macOS-AppleSilicon.zip">
-        <img src="https://img.shields.io/badge/⬇_DOWNLOAD_.APP_.ZIP_(v4.6.0)-10b981?style=for-the-badge" alt="Download macOS Apple Silicon .zip" height="38" />
+      <a href="https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.1/NovaStudio-Pro-macOS-AppleSilicon.zip">
+        <img src="https://img.shields.io/badge/⬇_DOWNLOAD_.APP_.ZIP_(v4.6.1)-10b981?style=for-the-badge" alt="Download macOS Apple Silicon .zip" height="38" />
       </a>
     </td>
   </tr>
 </table>
 
 <div align="center">
-  <sub>Grab all release builds &amp; changelog notes at <a href="https://github.com/zionsky0/NovaStudio-Pro/releases/tag/v4.6.0"><b>GitHub Releases (v4.6.0) →</b></a></sub>
+  <sub>Grab all release builds &amp; changelog notes at <a href="https://github.com/zionsky0/NovaStudio-Pro/releases/tag/v4.6.1"><b>GitHub Releases (v4.6.1) →</b></a></sub>
 </div>
 
 ---
@@ -468,7 +468,7 @@ Once activated, your license is cryptographically sealed to your machine with a 
 
 <br />
 
-**[Official Website](https://novastudiopro.tech)** &nbsp;·&nbsp; **[Privacy Policy](https://novastudiopro.tech/privacy.html)** &nbsp;·&nbsp; **[Terms & License](https://novastudiopro.tech/terms.html)** &nbsp;·&nbsp; **[Downloads (v4.6.0)](https://github.com/zionsky0/NovaStudio-Pro/releases/tag/v4.6.0)** &nbsp;·&nbsp; **[Buy Lifetime (£20)](https://buy.polar.sh/polar_cl_s8cLxZLGMAfxM5zNZONACW07joNk4EiOHCkw840woL0)**
+**[Official Website](https://novastudiopro.tech)** &nbsp;·&nbsp; **[Privacy Policy](https://novastudiopro.tech/privacy.html)** &nbsp;·&nbsp; **[Terms & License](https://novastudiopro.tech/terms.html)** &nbsp;·&nbsp; **[Downloads (v4.6.1)](https://github.com/zionsky0/NovaStudio-Pro/releases/tag/v4.6.1)** &nbsp;·&nbsp; **[Buy Lifetime (£20)](https://buy.polar.sh/polar_cl_s8cLxZLGMAfxM5zNZONACW07joNk4EiOHCkw840woL0)**
 
 <sub>© 2026 NovaStudio Pro. Runs 100% locally.</sub>
 
