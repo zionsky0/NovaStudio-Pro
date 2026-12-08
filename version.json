@@ -1,8 +1,8 @@
 {
-  "version": "4.3.0",
-  "tag": "v4.3.0",
+  "version": "4.4.0",
+  "tag": "v4.4.0",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.3.0/NovaStudio-Pro-Setup.exe",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.3.0/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "notes": "Private Bring-Your-Own Google Cloud YouTube OAuth with a built-in 2-minute setup guide (100% private, zero third-party trust, zero quota limits)."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.4.0/NovaStudio-Pro-Setup.exe",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.4.0/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "notes": "Opus-style Simple Mode 4-step wizard, interactive guided walkthrough (? Tour), decluttered AI 3-tier hierarchy (Free Prompter / Local / API Key), and streamlined Smart Transcript panel."
 }
