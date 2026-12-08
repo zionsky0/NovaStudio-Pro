@@ -1,8 +1,8 @@
 {
-  "version": "4.6.12",
-  "tag": "v4.6.12",
+  "version": "4.6.13",
+  "tag": "v4.6.13",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.12/NovaStudio-Pro-Setup.exe",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.12/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "notes": "v4.6.12: Restored Instant YouTube Player (<250ms load & seek) as default with pre-warmed IFrame API + origin param, while keeping 1-click Direct Stream toggle upgraded with IPv4 keepAlive pooling and Made-for-Kids fallback."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.13/NovaStudio-Pro-Setup.exe",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.13/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "notes": "v4.6.13: Fixed macOS in-app auto-updater shell syntax bug (then; -> newline), added App Translocation & cross-volume ditto replacement + update logging, and restricted YT.Player origin param to HTTPS."
 }
