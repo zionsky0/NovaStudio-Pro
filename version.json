@@ -1,8 +1,8 @@
 {
-  "version": "4.6.14",
-  "tag": "v4.6.14",
+  "version": "4.6.15",
+  "tag": "v4.6.15",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.14/NovaStudio-Pro-Setup.exe",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.14/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "notes": "v4.6.14: Fixed PC-to-mobile live session sync (prevents stale background tabs from overwriting active clips/sequences + auto-syncs on tab resume) and completely reworked Output Vault (clean Folders home, smart readable names, full folder-scoped browsing for 6,000+ files, 1-click Empty & Temp cleanup, folder rename, bulk move/delete, and fast pagination)."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.15/NovaStudio-Pro-Setup.exe",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.15/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "notes": "v4.6.15: Faster GPU Streamer Split rendering (vstack + bilinear scaling + proportional filter thread budgeting), fixed render progress bar stalling below 100% on long batches, and added Save Transcripts toggle to the Output menu so folders can export videos only."
 }
