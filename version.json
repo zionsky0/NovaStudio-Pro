@@ -1,8 +1,10 @@
 {
-  "version": "4.6.25",
-  "tag": "v4.6.25",
+  "version": "5.0.0",
+  "tag": "v5.0.0",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.25/NovaStudio-Pro-Setup.exe",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v4.6.25/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "notes": "v4.6.25: Removed the Batch AI Scout video cap completely (unlimited checked videos) and added a live Queue search bar to filter large playlists by title or channel."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.0.0/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "c40182a18e0ce6c445e22a455cbe9c571a746af75bad9ba63a45ab46e060cf18",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.0.0/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "ddc15fd077533c38eb983154b83fe028567da91ee1a333793dcfa134c1072dd4",
+  "notes": "NovaStudio Pro v3 (v5.0.0): Neural YuNet AI Face & Webcam Auto-Detection 2.0, Fast Single-Pass Cached B-Roll & Smooth Layout-Aware Dynamic Zoom (caption-last + -14 LUFS Studio Audio Master), Output Polish Presets, AI Prompter 2.0 with YouTube Heatmap & Render Engine Directing Guide, Story Arc Beat Editor, and 1-Click Published Google/YouTube Sign-In."
 }
