@@ -17,2074 +17,891 @@
   <meta name="twitter:title" content="NovaStudio Pro — £20 One-Time Local AI Video Studio" />
   <meta name="twitter:description" content="Clip 3-hour VODs into viral Shorts &amp; Montages in seconds. 100% local 4K GPU &amp; CPU rendering." />
   <meta name="twitter:image" content="https://novastudiopro.tech/og-preview.png" />
-  <meta name="theme-color" content="#080c14" />
+  <meta name="theme-color" content="#060709" />
+
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/svg+xml" href="logo.svg" />
   <link rel="apple-touch-icon" href="https://novastudiopro.tech/logo.png" />
+
+  <!-- Preload Hero 3D Parallax Layers for instant above-the-fold paint & zero CLS -->
+  <link rel="preload" as="image" type="image/webp" href="assets/studio/hero-layer-1-backdrop.webp" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="assets/studio/hero-layer-2-midground.webp" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="assets/studio/hero-layer-3-foreground.webp" fetchpriority="high" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Michroma&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #080c14;
-      --surface: #0e1420;
-      --surface-recessed: #060910;
-      --surface-hover: #141d2e;
-      --rule: #1e2b3f;
-      --rule-strong: #2f4361;
-      --ink: #eef5fc;
-      --ink-body: #c2d1e2;
-      --muted: #8499b3;
-      --accent: #38bdf8;
-      --accent-cyan: #22d3ee;
-      --accent-soft: rgba(56, 189, 248, 0.13);
-      --accent-ink: #040911;
-      --emerald: #34d399;
-      --emerald-soft: rgba(52, 211, 153, 0.12);
-      --tally: #f43f5e;
-      --warn: #fbbf24;
-      --font-display: 'Michroma', sans-serif;
-      --font-body: 'Archivo', system-ui, -apple-system, sans-serif;
-      --font-mono: 'Share Tech Mono', ui-monospace, monospace;
-      --radius: 3px;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html {
-      scroll-behavior: smooth;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-body);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    @keyframes ambientAuroraDrift {
-      0% {
-        transform: translate3d(-2%, -1.5%, 0) scale(1);
-        opacity: 0.78;
-      }
-      50% {
-        transform: translate3d(2.5%, 2%, 0) scale(1.06);
-        opacity: 1;
-      }
-      100% {
-        transform: translate3d(-2%, -1.5%, 0) scale(1);
-        opacity: 0.78;
-      }
-    }
-
-    body {
-      position: relative;
-      min-height: 100vh;
-      line-height: 1.6;
-      overflow-x: hidden;
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(to right, rgba(125, 211, 252, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(125, 211, 252, 0.03) 1px, transparent 1px);
-      background-size: 48px 48px, 48px 48px;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: -18%;
-      z-index: -1;
-      pointer-events: none;
-      background:
-        radial-gradient(920px 480px at 50% 8%, rgba(56, 189, 248, 0.14), transparent 68%),
-        radial-gradient(680px 460px at 84% 22%, rgba(16, 185, 129, 0.09), transparent 65%),
-        radial-gradient(720px 520px at 16% 68%, rgba(99, 102, 241, 0.08), transparent 68%),
-        radial-gradient(640px 440px at 78% 82%, rgba(56, 189, 248, 0.07), transparent 66%);
-      animation: ambientAuroraDrift 18s ease-in-out infinite;
-      will-change: transform, opacity;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .mono {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.02em;
-    }
-
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* 90s Broadcast Calibration Strip — Tuned to NovaStudio Sky / Cyan / Emerald Spectrum */
-    .smpte-strip {
-      height: 4px;
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-    }
-    .smpte-strip span:nth-child(1) { background: #e0f2fe; }
-    .smpte-strip span:nth-child(2) { background: #7dd3fc; }
-    .smpte-strip span:nth-child(3) { background: #38bdf8; }
-    .smpte-strip span:nth-child(4) { background: #22d3ee; }
-    .smpte-strip span:nth-child(5) { background: #34d399; }
-    .smpte-strip span:nth-child(6) { background: #10b981; }
-    .smpte-strip span:nth-child(7) { background: #0284c7; }
-
-    /* Top Bar — Strict 3-Zone Contract */
-    nav.topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(8, 12, 20, 0.92);
-      border-bottom: 1px solid var(--rule);
-      backdrop-filter: blur(8px);
-    }
-    .nav-inner {
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 32px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--font-display);
-      font-size: 14px;
-      letter-spacing: 0.04em;
-      color: var(--ink);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .brand-accent { color: var(--accent); }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--muted);
-    }
-    .nav-links a {
-      white-space: nowrap;
-      flex-shrink: 0;
-      padding: 4px 0;
-      border-bottom: 1px solid transparent;
-      transition: color 140ms cubic-bezier(0.16, 1, 0.3, 1), border-color 140ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .nav-links a:hover {
-      color: var(--ink);
-      border-bottom-color: var(--accent);
-    }
-
-    /* Tactile 90s Hardware Keycap Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-family: var(--font-body);
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: 0.01em;
-      border-radius: var(--radius);
-      padding: 12px 24px;
-      min-height: 44px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease, border-color 140ms ease, color 140ms ease;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, #38bdf8, #22d3ee 52%, #34d399);
-      color: var(--accent-ink);
-      border-color: #7dd3fc;
-      box-shadow: 3px 3px 0 #02050a;
-    }
-    .btn-primary:hover {
-      filter: brightness(1.06);
-      transform: translate(-1px, -1px);
-    }
-    .btn-primary:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 #02050a;
-    }
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--ink);
-      border-color: var(--rule-strong);
-      box-shadow: 3px 3px 0 #02050a;
-    }
-    .btn-secondary:hover {
-      background: var(--surface-hover);
-      border-color: var(--accent);
-      transform: translate(-1px, -1px);
-    }
-    .btn-secondary:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 #02050a;
-    }
-    .btn-sm {
-      padding: 8px 18px;
-      min-height: 40px;
-      font-size: 13px;
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 72px 0 64px;
-      border-bottom: 1px solid var(--rule);
-    }
-    .hero-top {
-      max-width: 920px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .hero-meta-line {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--emerald);
-      margin-bottom: 22px;
-      letter-spacing: 0.06em;
-    }
-    .hero-meta-line .sep {
-      color: var(--rule-strong);
-      margin: 0 10px;
-    }
-    h1 {
-      font-family: var(--font-display);
-      font-size: clamp(28px, 3.9vw, 48px);
-      font-weight: 400;
-      line-height: 1.24;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-      text-wrap: balance;
-      margin: 0 auto 24px;
-    }
-    .headline-accent {
-      background: linear-gradient(90deg, #38bdf8, #22d3ee 48%, #34d399);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .hero-sub {
-      font-size: 16.5px;
-      line-height: 1.65;
-      color: var(--ink-body);
-      max-width: 68ch;
-      margin: 0 auto 32px;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-    .hero-specs {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 8px 18px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* Simple Mode Horizontal Marquee */
-    .simple-showcase {
-      margin: 48px auto 0;
-      text-align: left;
-    }
-    .showcase-label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .showcase-label .tag {
-      color: var(--accent);
-      font-weight: 700;
-    }
-    .simple-marquee {
-      position: relative;
-      overflow: hidden;
-      padding: 6px 0 12px;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
-    }
-    .simple-track {
-      display: flex;
-      gap: 18px;
-      width: max-content;
-      animation: simpleScroll 95s linear infinite;
-      will-change: transform;
-    }
-    @keyframes simpleScroll {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(-50%, 0, 0); }
-    }
-    .simple-card {
-      width: 410px;
-      flex-shrink: 0;
-      background: #0a0f1c;
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      border-radius: 10px;
-      padding: 18px;
-      box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.75);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .sc-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .sc-step {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: #38bdf8;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      padding: 3px 8px;
-      border-radius: 999px;
-      letter-spacing: 0.04em;
-    }
-    .sc-badge {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: #34d399;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.28);
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-    .sc-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: #f8fafc;
-      line-height: 1.3;
-    }
-    .sc-sub {
-      font-size: 12px;
-      color: #94a3b8;
-      line-height: 1.45;
-    }
-    .sc-input-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-    .sc-input {
-      flex: 1;
-      background: #060913;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 7px;
-      padding: 8px 10px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: #94a3b8;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .sc-btn {
-      background: linear-gradient(135deg, #0ea5e9, #10b981);
-      color: #fff;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 8px 12px;
-      border-radius: 7px;
-      white-space: nowrap;
-    }
-    .sc-ready {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      border-radius: 8px;
-      padding: 9px 11px;
-    }
-    .sc-ready-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: #f1f5f9;
-    }
-    .sc-ready-meta {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: #34d399;
-    }
-    .sc-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .sc-opt {
-      background: #060913;
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 7px;
-      padding: 8px 10px;
-    }
-    .sc-opt.active {
-      background: rgba(14, 165, 233, 0.12);
-      border-color: rgba(56, 189, 248, 0.55);
-    }
-    .sc-opt-t {
-      font-size: 12px;
-      font-weight: 700;
-      color: #f1f5f9;
-      margin-bottom: 2px;
-    }
-    .sc-opt-d {
-      font-size: 10.5px;
-      color: #94a3b8;
-      line-height: 1.35;
-    }
-    .sc-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .sc-pill {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 9px;
-      border-radius: 6px;
-      background: #060913;
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      color: #cbd5e1;
-    }
-    .sc-pill.active {
-      background: rgba(14, 165, 233, 0.16);
-      border-color: rgba(56, 189, 248, 0.6);
-      color: #e0f2fe;
-    }
-    .sc-caption-box {
-      background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.18), #050811 72%);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 8px;
-      padding: 14px 10px 10px;
-      text-align: center;
-      font-weight: 900;
-      font-size: 14px;
-      letter-spacing: 0.04em;
-      color: #fff;
-    }
-    .sc-caption-box span {
-      color: #facc15;
-    }
-
-    /* 90s Broadcast Edit-Bay Studio Monitor Frame */
-    @property --studio-glow-angle {
-      syntax: "<angle>";
-      initial-value: 0deg;
-      inherits: false;
-    }
-    @keyframes studioBorderOrbit {
-      to { --studio-glow-angle: 360deg; }
-    }
-    @keyframes studioAuraPulse {
-      0%, 100% {
-        opacity: 0.42;
-        transform: scale(0.996);
-      }
-      50% {
-        opacity: 0.78;
-        transform: scale(1.004);
-      }
-    }
-    .studio-frame {
-      position: relative;
-      margin: 52px auto 0;
-      border-radius: var(--radius);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      background: var(--surface);
-      box-shadow: 6px 6px 0 #03060c, 0 0 42px -12px rgba(56, 189, 248, 0.18);
-      text-align: left;
-      isolation: isolate;
-    }
-    .studio-frame::before {
-      content: "";
-      position: absolute;
-      inset: -1px;
-      border-radius: inherit;
-      padding: 1.5px;
-      background: conic-gradient(
-        from var(--studio-glow-angle),
-        transparent 0deg,
-        rgba(56, 189, 248, 0.72) 48deg,
-        rgba(16, 185, 129, 0.62) 96deg,
-        transparent 160deg,
-        transparent 215deg,
-        rgba(99, 102, 241, 0.55) 265deg,
-        rgba(56, 189, 248, 0.65) 310deg,
-        transparent 360deg
-      );
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-      z-index: 3;
-      animation: studioBorderOrbit 9s linear infinite;
-    }
-    .studio-frame::after {
-      content: "";
-      position: absolute;
-      inset: -14px;
-      border-radius: calc(var(--radius) + 12px);
-      background: conic-gradient(
-        from var(--studio-glow-angle),
-        transparent 0deg,
-        rgba(56, 189, 248, 0.22) 55deg,
-        rgba(16, 185, 129, 0.16) 110deg,
-        transparent 175deg,
-        transparent 225deg,
-        rgba(99, 102, 241, 0.18) 275deg,
-        rgba(56, 189, 248, 0.2) 320deg,
-        transparent 360deg
-      );
-      filter: blur(22px);
-      pointer-events: none;
-      z-index: -1;
-      animation: studioBorderOrbit 9s linear infinite, studioAuraPulse 5.5s ease-in-out infinite;
-    }
-    .studio-topbar {
-      border-top-left-radius: calc(var(--radius) - 1px);
-      border-top-right-radius: calc(var(--radius) - 1px);
-      height: 44px;
-      padding: 0 18px;
-      background: var(--surface-recessed);
-      border-bottom: 1px solid var(--rule);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .studio-title-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-    .rec-tag {
-      color: var(--emerald);
-      font-weight: 700;
-      letter-spacing: 0.08em;
-    }
-    .studio-addr {
-      color: var(--ink);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .studio-tc {
-      color: var(--accent);
-      white-space: nowrap;
-    }
-    .studio-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr 0.95fr;
-      gap: 1px;
-      background: var(--rule);
-    }
-    .studio-col {
-      background: var(--surface);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .col-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--rule);
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .col-head strong {
-      color: var(--ink);
-      font-weight: 400;
-    }
-    .col-head .col-val {
-      color: var(--accent);
-      white-space: nowrap;
-    }
-    .monitor-box {
-      aspect-ratio: 16 / 9;
-      background:
-        radial-gradient(circle at 28% 35%, rgba(56, 189, 248, 0.16), transparent 55%),
-        radial-gradient(circle at 75% 70%, rgba(52, 211, 153, 0.14), transparent 55%),
-        repeating-linear-gradient(
-          0deg,
-          rgba(125, 211, 252, 0.03) 0px,
-          rgba(125, 211, 252, 0.03) 1px,
-          transparent 1px,
-          transparent 4px
-        ),
-        var(--surface-recessed);
-      border: 1px solid var(--rule-strong);
-      border-radius: 2px;
-      position: relative;
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-    }
-    .cam-frame {
-      position: absolute;
-      top: 10px;
-      width: 33%;
-      height: 36%;
-      padding: 5px 7px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      border: 1px solid var(--accent);
-      background: rgba(56, 189, 248, 0.1);
-      color: #7dd3fc;
-    }
-    .cam-left { left: 10px; }
-    .cam-right {
-      right: 10px;
-      border-color: var(--emerald);
-      background: rgba(52, 211, 153, 0.09);
-      color: #6ee7b7;
-    }
-    .monitor-center {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-    }
-    .osd-caption {
-      position: absolute;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #040811;
-      border: 1px solid var(--accent-cyan);
-      color: #e0f2fe;
-      padding: 4px 12px;
-      font-family: var(--font-display);
-      font-size: 10px;
-      letter-spacing: 0.06em;
-      white-space: nowrap;
-    }
-    .tl-ruler {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
-      padding: 0 2px;
-    }
-    .tl-track {
-      display: grid;
-      grid-template-columns: 1.2fr 1.5fr 0.9fr;
-      gap: 6px;
-      background: var(--surface-recessed);
-      border: 1px solid var(--rule);
-      padding: 6px;
-    }
-    .tl-clip {
-      padding: 7px 8px;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      border: 1px solid var(--rule-strong);
-      background: var(--surface);
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .tl-clip.is-active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: #7dd3fc;
-    }
-
-    /* Transcript Scanner List */
-    .query-bar {
-      padding: 9px 12px;
-      background: var(--surface-recessed);
-      border: 1px solid var(--accent);
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: #7dd3fc;
-    }
-    .tr-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      border-top: 1px solid var(--rule);
-    }
-    .tr-row {
-      padding: 11px 4px;
-      border-bottom: 1px solid var(--rule);
-      font-size: 13.5px;
-      color: var(--ink-body);
-    }
-    .tr-tc {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--accent);
-      margin-right: 6px;
-    }
-    .tr-row mark {
-      background: var(--accent-soft);
-      color: var(--ink);
-      padding: 1px 4px;
-      border-bottom: 1px solid var(--accent);
-    }
-
-    /* AI Scout Panel */
-    .scout-block {
-      padding: 14px 0;
-      border-bottom: 1px solid var(--rule);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .scout-block:last-child { border-bottom: none; padding-bottom: 0; }
-    .scout-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .scout-title {
-      font-family: var(--font-body);
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .scout-meta {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--emerald);
-      white-space: nowrap;
-    }
-    .scout-desc {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-    .scout-foot {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--accent-cyan);
-      margin-top: 2px;
-    }
-
-    /* Supported Sources Editorial Strip (Zero Pills!) */
-    .sources-strip {
-      margin-top: 32px;
-      padding-top: 22px;
-      border-top: 1px solid var(--rule);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px 22px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .sources-strip .src-label {
-      color: var(--ink);
-      letter-spacing: 0.04em;
-    }
-
-    /* Sections */
-    section {
-      padding: 84px 0;
-      border-bottom: 1px solid var(--rule);
-    }
-    .sec-head {
-      max-width: 740px;
-      margin-bottom: 44px;
-    }
-    .sec-head.is-centered {
-      margin-left: auto;
-      margin-right: auto;
-      text-align: center;
-    }
-    .sec-kicker {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--accent);
-      margin-bottom: 12px;
-      letter-spacing: 0.04em;
-    }
-    h2 {
-      font-family: var(--font-display);
-      font-size: clamp(22px, 2.7vw, 33px);
-      font-weight: 400;
-      line-height: 1.3;
-      color: var(--ink);
-      text-wrap: balance;
-      margin-bottom: 14px;
-    }
-    .sec-sub {
-      color: var(--ink-body);
-      font-size: 15.5px;
-      max-width: 66ch;
-    }
-    .sec-head.is-centered .sec-sub {
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    /* Asymmetric 90s Print Bento Grid for Capabilities */
-    .bento-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 1px;
-      background: var(--rule);
-      border: 1px solid var(--rule-strong);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-    .bento-cell {
-      background: var(--surface);
-      padding: 28px 28px 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      transition: background-color 140ms ease;
-    }
-    .bento-cell:hover {
-      background: var(--surface-hover);
-    }
-    .span-7 { grid-column: span 7; }
-    .span-5 { grid-column: span 5; }
-    .span-6 { grid-column: span 6; }
-    .span-4 { grid-column: span 4; }
-    .cell-num {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--emerald);
-    }
-    .bento-cell h3 {
-      font-family: var(--font-display);
-      font-size: 16px;
-      font-weight: 400;
-      line-height: 1.38;
-      color: var(--ink);
-    }
-    .bento-cell p {
-      font-size: 15px;
-      color: var(--ink-body);
-      line-height: 1.62;
-    }
-    .cell-metric {
-      padding-top: 12px;
-      margin-top: 4px;
-      border-top: 1px solid var(--rule);
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    /* Comparison Table — Hardware Spec Sheet Style */
-    .cmp-wrap {
-      border: 1px solid var(--rule-strong);
-      border-radius: var(--radius);
-      background: var(--surface);
-      overflow: hidden;
-    }
-    .cmp-scroll { overflow-x: auto; }
-    table.cmp-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 720px;
-      text-align: left;
-    }
-    table.cmp-table thead th {
-      padding: 18px 20px;
-      background: var(--surface-recessed);
-      border-bottom: 1px solid var(--rule-strong);
-      font-family: var(--font-display);
-      font-size: 12.5px;
-      font-weight: 400;
-      color: var(--muted);
-    }
-    table.cmp-table thead th.col-nova {
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.14), rgba(52, 211, 153, 0.06));
-      color: var(--ink);
-      border-left: 1px solid var(--rule-strong);
-      border-right: 1px solid var(--rule-strong);
-    }
-    table.cmp-table tbody tr {
-      border-bottom: 1px solid var(--rule);
-    }
-    table.cmp-table tbody tr:last-child { border-bottom: none; }
-    table.cmp-table tbody tr.cmp-cat td {
-      background: #0a101b;
-      padding: 11px 20px;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--accent);
-      letter-spacing: 0.05em;
-    }
-    table.cmp-table tbody td {
-      padding: 14px 20px;
-      font-size: 14.5px;
-      color: var(--ink-body);
-      vertical-align: middle;
-    }
-    table.cmp-table tbody td.col-nova {
-      background: rgba(56, 189, 248, 0.045);
-      border-left: 1px solid var(--rule);
-      border-right: 1px solid var(--rule);
-      color: var(--ink);
-      font-weight: 600;
-    }
-    table.cmp-table tbody td.col-opus {
-      color: var(--muted);
-    }
-    .cmp-yes { color: var(--emerald); font-weight: 700; }
-    .cmp-no { color: var(--tally); font-weight: 700; }
-    .cmp-warn { color: var(--warn); font-weight: 600; }
-    .cmp-note {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--emerald);
-      margin-left: 8px;
-    }
-
-    /* Requirements Split Grid */
-    .req-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-    }
-    .spec-sheet {
-      background: var(--surface);
-      border: 1px solid var(--rule-strong);
-      border-radius: var(--radius);
-      padding: 28px;
-    }
-    .spec-sheet.is-rec {
-      border-color: var(--emerald);
-    }
-    .spec-sheet-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 16px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--rule);
-    }
-    .spec-sheet-head h3 {
-      font-family: var(--font-display);
-      font-size: 15.5px;
-      font-weight: 400;
-      color: var(--ink);
-    }
-    .spec-tag {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--accent);
-      white-space: nowrap;
-    }
-    .spec-sheet.is-rec .spec-tag {
-      color: var(--emerald);
-    }
-    .spec-rows {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      font-size: 14.5px;
-      color: var(--ink-body);
-    }
-    .spec-rows li {
-      display: grid;
-      grid-template-columns: 82px 1fr;
-      gap: 12px;
-    }
-    .spec-k {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* Pricing & Download Software Box Card */
-    .pricing-box {
-      max-width: 860px;
-      margin: 0 auto;
-      border: 1px solid var(--accent);
-      border-radius: var(--radius);
-      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08), var(--surface) 38%);
-      box-shadow: 6px 6px 0 #03060c;
-      padding: 36px;
-    }
-    .price-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 24px;
-      padding-bottom: 26px;
-      border-bottom: 1px solid var(--rule);
-    }
-    .price-top h3 {
-      font-family: var(--font-display);
-      font-size: 20px;
-      font-weight: 400;
-      color: var(--ink);
-      margin-bottom: 8px;
-    }
-    .price-top p {
-      font-size: 15px;
-      color: var(--ink-body);
-      max-width: 46ch;
-    }
-    .price-right { text-align: right; }
-    .price-amount {
-      display: flex;
-      align-items: baseline;
-      justify-content: flex-end;
-      gap: 10px;
-    }
-    .price-num {
-      font-family: var(--font-display);
-      font-size: 46px;
-      line-height: 1;
-      background: linear-gradient(90deg, #38bdf8, #34d399);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .curr-row {
-      margin-top: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 10px;
-    }
-    .curr-select {
-      background: var(--surface-recessed);
-      border: 1px solid var(--rule-strong);
-      color: var(--ink);
-      border-radius: var(--radius);
-      padding: 7px 12px;
-      min-height: 40px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .curr-select:hover { border-color: var(--accent); }
-
-    .price-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 13px 28px;
-      margin: 28px 0 32px;
-      list-style: none;
-      font-size: 14.5px;
-      color: var(--ink-body);
-    }
-    .price-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .price-list .chk {
-      font-family: var(--font-mono);
-      color: var(--emerald);
-      font-weight: 700;
-    }
-    .price-cta-row {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .price-cta-row .btn { width: 100%; font-size: 15px; padding: 14px 24px; }
-    .polar-note {
-      text-align: center;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .polar-note code { color: var(--accent); }
-
-    /* Download Section Inside Pricing Box */
-    .dl-block {
-      margin-top: 32px;
-      padding-top: 28px;
-      border-top: 1px solid var(--rule);
-    }
-    .dl-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px 16px;
-      margin-bottom: 18px;
-    }
-    .dl-head h4 {
-      font-family: var(--font-display);
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--ink);
-    }
-    .dl-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-    .dl-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 18px 20px;
-      border-radius: var(--radius);
-      background: var(--surface-recessed);
-      border: 1px solid var(--rule-strong);
-      transition: border-color 140ms ease, transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .dl-card:hover {
-      border-color: var(--accent);
-      transform: translate(-1px, -1px);
-    }
-    .dl-title {
-      font-weight: 700;
-      font-size: 15px;
-      color: var(--ink);
-    }
-    .dl-sub {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-    .dl-ext {
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--accent);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .dl-card:nth-child(2) .dl-ext {
-      color: var(--emerald);
-    }
-    .dl-all {
-      text-align: center;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 16px;
-    }
-    .dl-all a {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    /* Steps — 3 Column Editorial Strip */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-    .step-card {
-      background: var(--surface);
-      border: 1px solid var(--rule-strong);
-      border-radius: var(--radius);
-      padding: 26px;
-    }
-    .step-num {
-      font-family: var(--font-display);
-      font-size: 20px;
-      color: var(--accent);
-      margin-bottom: 14px;
-    }
-    .step-card:nth-child(3) .step-num {
-      color: var(--emerald);
-    }
-    .step-card h3 {
-      font-family: var(--font-display);
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--ink);
-      margin-bottom: 10px;
-    }
-    .step-card p {
-      font-size: 14.5px;
-      color: var(--ink-body);
-    }
-    .step-card code {
-      font-family: var(--font-mono);
-      color: var(--accent);
-      font-size: 13.5px;
-    }
-
-    /* FAQ Accordions */
-    .faq-list {
-      max-width: 820px;
-      margin: 0 auto;
-      border-top: 1px solid var(--rule-strong);
-    }
-    details.faq {
-      border-bottom: 1px solid var(--rule);
-      padding: 20px 4px;
-    }
-    details.faq summary {
-      cursor: pointer;
-      font-family: var(--font-body);
-      font-weight: 700;
-      font-size: 16px;
-      color: var(--ink);
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 40px;
-    }
-    details.faq summary::-webkit-details-marker { display: none; }
-    details.faq summary::after {
-      content: '+';
-      font-family: var(--font-mono);
-      color: var(--accent);
-      font-size: 20px;
-      flex-shrink: 0;
-    }
-    details.faq[open] summary::after { content: '−'; color: var(--emerald); }
-    details.faq p {
-      margin-top: 12px;
-      font-size: 15px;
-      color: var(--ink-body);
-      max-width: 72ch;
-    }
-
-    /* Footer */
-    footer {
-      padding: 40px 0 48px;
-      color: var(--muted);
-      font-size: 13.5px;
-    }
-    .foot-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .foot-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 22px;
-    }
-    .foot-links a:hover {
-      color: var(--accent);
-    }
-
-    @media (max-width: 960px) {
-      .nav-links { display: none; }
-      .studio-grid, .req-grid, .steps-grid, .price-list, .dl-grid { grid-template-columns: 1fr; }
-      .span-7, .span-5, .span-6, .span-4 { grid-column: span 12; }
-      .pricing-box { padding: 26px 22px; }
-      .price-right { text-align: left; }
-      .price-amount, .curr-row { justify-content: flex-start; }
-    }
-
-    @media (max-width: 640px) {
-      .container { padding: 0 16px; }
-      .nav-inner { height: 58px; gap: 12px; }
-      .brand { font-size: 12.5px; }
-      .hero { padding: 48px 0 44px; }
-      section { padding: 56px 0; }
-      .hero-actions { flex-direction: column; width: 100%; }
-      .hero-actions .btn { width: 100%; }
-      .studio-tc { display: none; }
-      .spec-rows li { grid-template-columns: 70px 1fr; }
-      .price-num { font-size: 38px; }
-      .foot-inner { flex-direction: column; align-items: flex-start; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; animation: none !important; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
 </head>
 <body>
-  <div class="smpte-strip" aria-hidden="true">
-    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-  </div>
-
-  <nav class="topbar" aria-label="Primary">
+  <!-- Floating Smoked-Glass Navigation -->
+  <nav id="topbar" class="topbar" aria-label="Primary">
     <div class="container nav-inner">
-      <a href="#" class="brand">
-        <img src="logo.svg" alt="" width="28" height="28" style="display:block;border-radius:3px" />
+      <a href="#hero" class="brand">
+        <img src="logo.svg" alt="" width="26" height="26" />
         <span>NovaStudio <span class="brand-accent">Pro</span></span>
       </a>
       <div class="nav-links">
-        <a href="#features">Features</a>
+        <a href="#showcase">Studio</a>
+        <a href="#workflow">5-Step Mode</a>
+        <a href="#features">Capabilities</a>
         <a href="#compare">vs OpusClip</a>
-        <a href="#requirements">Specs</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
       </div>
-      <a href="https://buy.polar.sh/polar_cl_s8cLxZLGMAfxM5zNZONACW07joNk4EiOHCkw840woL0" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
-        Buy Lifetime Key
-      </a>
+      <div class="nav-actions">
+        <a href="https://buy.polar.sh/polar_cl_s8cLxZLGMAfxM5zNZONACW07joNk4EiOHCkw840woL0" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+          Buy Lifetime — <span data-price-short>£20</span>
+        </a>
+      </div>
     </div>
   </nav>
 
-  <header class="hero">
-    <div class="container">
-      <div style="text-align:center;">
-        <div style="display:inline-flex;align-items:center;gap:10px;padding:7px 14px;margin-bottom:20px;border-radius:999px;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.32);font-family:var(--font-mono);font-size:12.5px;color:#e0f2fe;">
-          <span style="color:#34d399;font-weight:700;letter-spacing:0.06em;">IN BETA</span>
-          <span style="opacity:0.5;">·</span>
-          <span>Email <a href="mailto:contact@novastudiopro.com" style="color:#38bdf8;text-decoration:underline;font-weight:600;">contact@novastudiopro.com</a> to enquire about access keys</span>
+  <main>
+    <!-- ======================================================================
+         SECTION 1: LAYERED 3D HERO (NANO BANANA 3 LAYER DECOMPOSITION)
+         ====================================================================== -->
+    <header id="hero" class="hero">
+      <div class="hero-stage" aria-hidden="true">
+        <!-- Layer 1: Clean Obsidian Studio Backdrop -->
+        <div class="hero-layer hero-layer--backdrop" data-parallax-depth="0.05" data-pointer-shift="5">
+          <img
+            src="assets/studio/hero-layer-1-backdrop.webp"
+            alt=""
+            width="1344"
+            height="756"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+
+        <!-- Layer 2: Midground Incoming Optical Light Beam & Refracted Floor Glow -->
+        <div class="hero-layer hero-layer--midground" data-parallax-depth="-0.04" data-pointer-shift="-10">
+          <img
+            src="assets/studio/hero-layer-2-midground.webp"
+            alt=""
+            width="1344"
+            height="756"
+            fetchpriority="high"
+            decoding="async"
+          />
         </div>
       </div>
-      <div class="hero-top">
-        <div class="hero-meta-line">
-          <span>£20 Once</span>
+
+      <!-- Sandwiched Typography Layer (Z-Index 3: Between Light Beam & Foreground Quartz Prism) -->
+      <div id="hero-sandwich-type" class="hero-sandwich-type">
+        <div class="hero-beta-bar">
+          <span class="hero-beta-dot" aria-hidden="true"></span>
+          <span class="hero-beta-tag">IN BETA</span>
+          <span aria-hidden="true">·</span>
+          <span>Email <a href="mailto:contact@novastudiopro.tech">contact@novastudiopro.tech</a> to enquire about access keys</span>
+        </div>
+
+        <div class="hero-eyebrow">
+          <span><span data-price-short>£20</span> Once</span>
           <span class="sep" aria-hidden="true">/</span>
           <span>No Subscriptions</span>
           <span class="sep" aria-hidden="true">/</span>
           <span>100% Local GPU &amp; CPU</span>
         </div>
-        <h1>Clip 3-Hour VODs into <span class="headline-accent">Viral Shorts &amp; Montages</span> in Seconds.</h1>
-        <p class="hero-sub">
-          Search thousands of YouTube transcripts instantly, auto-discover multi-clip Story Arcs with AI, track streamer facecams, and render up to 4K locally on your GPU <em>or</em> CPU — no dedicated graphics card required, no monthly fees, no watermarks.
-        </p>
-        <div class="hero-actions">
-          <a href="#download" class="btn btn-primary">Download &amp; Try Free (Win / Mac)</a>
-          <a href="https://buy.polar.sh/polar_cl_s8cLxZLGMAfxM5zNZONACW07joNk4EiOHCkw840woL0" target="_blank" rel="noopener" class="btn btn-secondary">
-            Buy Lifetime Key — £20 Once
-          </a>
-        </div>
-        <div class="hero-specs">
-          <span>Windows 10/11 &amp; macOS (Apple Silicon)</span>
-          <span aria-hidden="true">·</span>
-          <span>NVENC / AMF / QSV / Apple VideoToolbox</span>
-          <span aria-hidden="true">·</span>
-          <span>Instant Polar.sh License Key</span>
-          <span aria-hidden="true">·</span>
-          <span>Works Offline</span>
-        </div>
+
+        <h1 class="hero-headline">
+          Clip 3-Hour VODs into<br />
+          <span class="accent-phrase">Viral Shorts in Seconds.</span>
+        </h1>
+
+        <div class="hero-depth-word" aria-hidden="true">4K LOCAL STUDIO</div>
       </div>
 
-      <!-- Simple Mode Horizontal Scrolling Showcase -->
-      <section class="simple-showcase" aria-label="Simple Mode 5-Step Workflow">
-        <div class="showcase-label">
-          <span><span class="tag">Simple Mode</span> — Guided 5-Step Workflow</span>
-          <span>Zero learning curve · 100% Local</span>
+      <!-- Foreground Dark Quartz Prism & Optical Accent (Z-Index 4 & 5: Overlaps Sandwiched Type) -->
+      <div class="hero-stage" style="z-index: 4; background: transparent;" aria-hidden="true">
+        <!-- Layer 3: Dark Smoked Quartz Beam-Splitting Triangular Prism Cutout -->
+        <div class="hero-layer hero-layer--foreground" data-parallax-depth="-0.07" data-pointer-shift="-16">
+          <img
+            src="assets/studio/hero-layer-3-foreground.webp"
+            alt="Dark smoked quartz beam-splitting architectural prism splitting one beam into three parallel light shafts"
+            width="1344"
+            height="756"
+            fetchpriority="high"
+            decoding="async"
+          />
         </div>
-        <div class="simple-marquee">
-          <div class="simple-track">
-            <!-- Step 1 -->
-            <div class="simple-card">
-              <div class="sc-head">
-                <span class="sc-step">1. VIDEO</span>
-                <span class="sc-badge">YouTube / Local</span>
-              </div>
-              <div class="sc-title">1. Drop a YouTube Link</div>
-              <div class="sc-sub">Paste any YouTube URL (podcast, stream VOD, or tutorial). Transcript loads automatically.</div>
-              <div class="sc-input-row">
-                <div class="sc-input">https://www.youtube.com/watch?v=...</div>
-                <div class="sc-btn">Load Video →</div>
-              </div>
-              <div class="sc-ready">
-                <div>
-                  <div class="sc-ready-title">iShowSpeed's First Time Playing GTA 6!</div>
-                  <div class="sc-ready-meta">✓ Transcript ready (969 lines)</div>
-                </div>
-                <div class="sc-btn" style="background:#10b981;">Continue →</div>
-              </div>
-            </div>
 
-            <!-- Step 2 -->
-            <div class="simple-card">
-              <div class="sc-head">
-                <span class="sc-step">2. STYLE</span>
-                <span class="sc-badge">9:16 &amp; 16:9</span>
-              </div>
-              <div class="sc-title">2. What Kind of Clips Do You Want?</div>
-              <div class="sc-sub">Pick a vibe and format — NovaStudio handles prompting, pacing, and framing.</div>
-              <div class="sc-grid-2">
-                <div class="sc-opt active">
-                  <div class="sc-opt-t">🔥 Viral Shorts (15–45s)</div>
-                  <div class="sc-opt-d">Fast 3s hooks &amp; punchlines</div>
-                </div>
-                <div class="sc-opt">
-                  <div class="sc-opt-t">🧩 Story Arcs (30–75s)</div>
-                  <div class="sc-opt-d">Hook → Setup → Payoff</div>
-                </div>
-                <div class="sc-opt">
-                  <div class="sc-opt-t">💡 Podcast Gold</div>
-                  <div class="sc-opt-d">Standalone insights</div>
-                </div>
-                <div class="sc-opt">
-                  <div class="sc-opt-t">😂 Funny / Reactions</div>
-                  <div class="sc-opt-d">Laughs &amp; wild moments</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Step 3 -->
-            <div class="simple-card">
-              <div class="sc-head">
-                <span class="sc-step">3. AI ENGINE</span>
-                <span class="sc-badge">$0 · NO KEY</span>
-              </div>
-              <div class="sc-title">3. Choose How to Find Your Clips</div>
-              <div class="sc-sub">Start 100% free with zero API keys, run locally/Groq, or connect Gemini.</div>
-              <div class="sc-grid-2">
-                <div class="sc-opt active">
-                  <div class="sc-opt-t">🆓 AI Clip Prompter</div>
-                  <div class="sc-opt-d">1-click copy to ChatGPT/Gemini</div>
-                </div>
-                <div class="sc-opt">
-                  <div class="sc-opt-t">⚡ Local / Groq ($0)</div>
-                  <div class="sc-opt-d">Built-in Fast-Scout (&lt;0.2s)</div>
-                </div>
-              </div>
-              <div class="sc-ready" style="background:rgba(56,189,248,0.08);border-color:rgba(56,189,248,0.28);">
-                <div>
-                  <div class="sc-ready-title">Google API · 2-Stage Director</div>
-                  <div class="sc-ready-meta" style="color:#38bdf8;">Best hooks &amp; Story Arcs (~$0.006/hr)</div>
-                </div>
-                <div class="sc-btn">Find Clips →</div>
-              </div>
-            </div>
-
-            <!-- Step 4 -->
-            <div class="simple-card">
-              <div class="sc-head">
-                <span class="sc-step">4. CLIPS</span>
-                <span class="sc-badge">9.8 / 10</span>
-              </div>
-              <div class="sc-title">4. Pick Your Best Moments</div>
-              <div class="sc-sub">Review AI-ranked clips &amp; stitched Story Arcs, loop-preview, and queue favorites.</div>
-              <div class="sc-ready" style="background:#060913;border-color:rgba(56,189,248,0.3);">
-                <div>
-                  <div class="sc-ready-title">🧩 Story Arc · 2 Stitched Clips (-3.2s dead air)</div>
-                  <div class="sc-ready-meta">1. Hook [02:19.1–02:36.9] → 2. Payoff [02:40.1–02:59.7]</div>
-                </div>
-              </div>
-              <div class="sc-pills">
-                <span class="sc-pill active">▶ Play Arc</span>
-                <span class="sc-pill">⚡ Context</span>
-                <span class="sc-pill active">+ Add Story Arc</span>
-              </div>
-            </div>
-
-            <!-- Step 5 -->
-            <div class="simple-card">
-              <div class="sc-head">
-                <span class="sc-step">5. RENDER</span>
-                <span class="sc-badge">4K GPU · 9.4x</span>
-              </div>
-              <div class="sc-title">5. Output Options &amp; Render</div>
-              <div class="sc-sub">Adjust framing, resolution, and live animated captions before rendering locally.</div>
-              <div class="sc-pills">
-                <span class="sc-pill active">9:16 Shorts</span>
-                <span class="sc-pill active">Smart Fill</span>
-                <span class="sc-pill active">1080p HD</span>
-                <span class="sc-pill">4K UHD</span>
-                <span class="sc-pill active">🔥 Hormozi</span>
-              </div>
-              <div class="sc-caption-box">THIS IS <span>VIRAL</span></div>
-            </div>
-
-            <!-- Duplicate set for seamless infinite loop -->
-            <div class="simple-card" aria-hidden="true">
-              <div class="sc-head">
-                <span class="sc-step">1. VIDEO</span>
-                <span class="sc-badge">YouTube / Local</span>
-              </div>
-              <div class="sc-title">1. Drop a YouTube Link</div>
-              <div class="sc-sub">Paste any YouTube URL (podcast, stream VOD, or tutorial). Transcript loads automatically.</div>
-              <div class="sc-input-row">
-                <div class="sc-input">https://www.youtube.com/watch?v=...</div>
-                <div class="sc-btn">Load Video →</div>
-              </div>
-              <div class="sc-ready">
-                <div>
-                  <div class="sc-ready-title">iShowSpeed's First Time Playing GTA 6!</div>
-                  <div class="sc-ready-meta">✓ Transcript ready (969 lines)</div>
-                </div>
-                <div class="sc-btn" style="background:#10b981;">Continue →</div>
-              </div>
-            </div>
-
-            <div class="simple-card" aria-hidden="true">
-              <div class="sc-head">
-                <span class="sc-step">2. STYLE</span>
-                <span class="sc-badge">9:16 &amp; 16:9</span>
-              </div>
-              <div class="sc-title">2. What Kind of Clips Do You Want?</div>
-              <div class="sc-sub">Pick a vibe and format — NovaStudio handles prompting, pacing, and framing.</div>
-              <div class="sc-grid-2">
-                <div class="sc-opt active">
-                  <div class="sc-opt-t">🔥 Viral Shorts (15–45s)</div>
-                  <div class="sc-opt-d">Fast 3s hooks &amp; punchlines</div>
-                </div>
-                <div class="sc-opt">
-                  <div class="sc-opt-t">🧩 Story Arcs (30–75s)</div>
-                  <div class="sc-opt-d">Hook → Setup → Payoff</div>
-                </div>
-                <div class="sc-opt">
-                  <div class="sc-opt-t">💡 Podcast Gold</div>
-                  <div class="sc-opt-d">Standalone insights</div>
-                </div>
-                <div class="sc-opt">
-                  <div class="sc-opt-t">😂 Funny / Reactions</div>
-                  <div class="sc-opt-d">Laughs &amp; wild moments</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="simple-card" aria-hidden="true">
-              <div class="sc-head">
-                <span class="sc-step">3. AI ENGINE</span>
-                <span class="sc-badge">$0 · NO KEY</span>
-              </div>
-              <div class="sc-title">3. Choose How to Find Your Clips</div>
-              <div class="sc-sub">Start 100% free with zero API keys, run locally/Groq, or connect Gemini.</div>
-              <div class="sc-grid-2">
-                <div class="sc-opt active">
-                  <div class="sc-opt-t">🆓 AI Clip Prompter</div>
-                  <div class="sc-opt-d">1-click copy to ChatGPT/Gemini</div>
-                </div>
-                <div class="sc-opt">
-                  <div class="sc-opt-t">⚡ Local / Groq ($0)</div>
-                  <div class="sc-opt-d">Built-in Fast-Scout (&lt;0.2s)</div>
-                </div>
-              </div>
-              <div class="sc-ready" style="background:rgba(56,189,248,0.08);border-color:rgba(56,189,248,0.28);">
-                <div>
-                  <div class="sc-ready-title">Google API · 2-Stage Director</div>
-                  <div class="sc-ready-meta" style="color:#38bdf8;">Best hooks &amp; Story Arcs (~$0.006/hr)</div>
-                </div>
-                <div class="sc-btn">Find Clips →</div>
-              </div>
-            </div>
-
-            <div class="simple-card" aria-hidden="true">
-              <div class="sc-head">
-                <span class="sc-step">4. CLIPS</span>
-                <span class="sc-badge">9.8 / 10</span>
-              </div>
-              <div class="sc-title">4. Pick Your Best Moments</div>
-              <div class="sc-sub">Review AI-ranked clips &amp; stitched Story Arcs, loop-preview, and queue favorites.</div>
-              <div class="sc-ready" style="background:#060913;border-color:rgba(56,189,248,0.3);">
-                <div>
-                  <div class="sc-ready-title">🧩 Story Arc · 2 Stitched Clips (-3.2s dead air)</div>
-                  <div class="sc-ready-meta">1. Hook [02:19.1–02:36.9] → 2. Payoff [02:40.1–02:59.7]</div>
-                </div>
-              </div>
-              <div class="sc-pills">
-                <span class="sc-pill active">▶ Play Arc</span>
-                <span class="sc-pill">⚡ Context</span>
-                <span class="sc-pill active">+ Add Story Arc</span>
-              </div>
-            </div>
-
-            <div class="simple-card" aria-hidden="true">
-              <div class="sc-head">
-                <span class="sc-step">5. RENDER</span>
-                <span class="sc-badge">4K GPU · 9.4x</span>
-              </div>
-              <div class="sc-title">5. Output Options &amp; Render</div>
-              <div class="sc-sub">Adjust framing, resolution, and live animated captions before rendering locally.</div>
-              <div class="sc-pills">
-                <span class="sc-pill active">9:16 Shorts</span>
-                <span class="sc-pill active">Smart Fill</span>
-                <span class="sc-pill active">1080p HD</span>
-                <span class="sc-pill">4K UHD</span>
-                <span class="sc-pill active">🔥 Hormozi</span>
-              </div>
-              <div class="sc-caption-box">THIS IS <span>VIRAL</span></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Full Suite Mode Preview -->
-      <div class="showcase-label" style="margin-top:34px;margin-bottom:14px;">
-        <span><span class="tag">Full Suite Mode</span> — Multi-VOD NLE, Phrase Scanner &amp; AI Clip Scout</span>
-        <span>100% Local · Pro Lifetime</span>
-      </div>
-      <div class="studio-frame" style="margin-top:0;" aria-label="NovaStudio Pro Desktop Studio Preview">
-
-        <div style="background:#05080f;line-height:0;">
-          <img src="assets/studio-preview.jpg" alt="NovaStudio Pro Desktop Studio — Live Multi-VOD Clipper, Transcript Search, AI Clip Scout &amp; NLE Sequence" style="width:100%;height:auto;display:block;" />
+        <!-- Layer 4: Shallow Depth-of-Field Monochrome Silver-White Optical Wisp Accent -->
+        <div class="hero-layer hero-layer--accent" data-parallax-depth="-0.18" data-pointer-shift="-24">
+          <img
+            src="assets/studio/hero-layer-4-accent.webp"
+            alt=""
+            width="1344"
+            height="756"
+            decoding="async"
+          />
         </div>
       </div>
 
-      <div class="sources-strip">
-        <span class="src-label">Supported Inputs:</span>
-        <span>YouTube Videos</span>
-        <span aria-hidden="true">·</span>
-        <span>Full YouTube Channels</span>
-        <span aria-hidden="true">·</span>
-        <span>Playlists &amp; VODs</span>
-        <span aria-hidden="true">·</span>
-        <span>9:16 YouTube Shorts</span>
-        <span aria-hidden="true">·</span>
-        <span>Local MP4 / MKV Files</span>
-      </div>
-    </div>
-  </header>
+      <div class="hero-vignette" aria-hidden="true"></div>
 
-  <section id="features">
-    <div class="container">
-      <div class="sec-head">
-        <div class="sec-kicker">Built for high-volume clippers &amp; creators</div>
-        <h2>Everything OpusClip &amp; Premiere Charge Monthly For — Running Locally on Your PC.</h2>
-        <p class="sec-sub">No cloud upload queues, no per-minute credit burn, no artificial watermarks. Your hardware, your files, your speed.</p>
-      </div>
-
-      <div class="bento-grid">
-        <article class="bento-cell span-7">
-          <div>
-            <div class="cell-num">01</div>
-            <h3>Instant Multi-VOD Phrase Search</h3>
-            <p>Load entire channels (up to 10,000 videos) and search across hundreds of 3-hour transcripts in seconds with exact word-level timestamps and smart sentence snapping.</p>
+      <!-- Always-Visible, High-Contrast Foreground CTA Dock (Z-Index 10) -->
+      <div class="hero-dock">
+        <div class="hero-dock-inner">
+          <p class="hero-sub">
+            Search thousands of YouTube transcripts instantly, stitch AI Story Arcs, track dual streamer facecams, and render <strong>4K locally on your GPU or CPU</strong> — no subscriptions, no watermarks.
+          </p>
+          <div class="hero-actions">
+            <a href="https://buy.polar.sh/polar_cl_s8cLxZLGMAfxM5zNZONACW07joNk4EiOHCkw840woL0" target="_blank" rel="noopener" class="btn btn-primary">
+              Buy Lifetime — <span data-price-short>£20</span>
+            </a>
+            <a href="#download" class="btn btn-secondary">
+              Download Free Trial
+            </a>
           </div>
-          <div class="cell-metric">Up to 10,000 indexed VODs · Word-level timecode snapping</div>
-        </article>
-
-        <article class="bento-cell span-5">
-          <div>
-            <div class="cell-num">02</div>
-            <h3>Hardware-Accelerated 4K Rendering</h3>
-            <p>Direct stream-seeking + NVIDIA NVENC, AMD AMF, Intel QSV, and Apple VideoToolbox encoding renders clips at 8–15x realtime. Choose anywhere from instant 240p drafts up to crisp 4K.</p>
-          </div>
-          <div class="cell-metric">8–15x realtime export · CPU fallback on any laptop</div>
-        </article>
-
-        <article class="bento-cell span-5">
-          <div>
-            <div class="cell-num">03</div>
-            <h3>AI Streamer Split &amp; Face Tracking</h3>
-            <p>Auto-detect 1 or 2+ streamer facecams with OpenCV, place dual cams side-by-side above gameplay in 9:16, and auto-switch fullscreen when a reaction goes full-frame.</p>
-          </div>
-          <div class="cell-metric">Dual-cam 3-pane layout · Automatic full-frame switch</div>
-        </article>
-
-        <article class="bento-cell span-7">
-          <div>
-            <div class="cell-num">04</div>
-            <h3>AI Story Arcs, B-Roll &amp; SFX</h3>
-            <p>Bring your own API key (Gemini, OpenAI, Claude, OpenRouter) or run 100% free with Ollama or the built-in External LLM Prompter. Auto-stitched arcs, B-Roll overlays, and SFX cues.</p>
-          </div>
-          <div class="cell-metric">20+ BYOK models · £0 local Ollama &amp; External Prompter</div>
-        </article>
-
-        <article class="bento-cell span-6">
-          <div>
-            <div class="cell-num">05</div>
-            <h3>Styled Kinetic Subtitles &amp; Bumpers</h3>
-            <p>Hormozi-style word-by-word ASS captions, dead-air breath-padded trimming, custom Intro / Mid-Roll / Outro video bumpers, and embedded MP4 titles &amp; quotes.</p>
-          </div>
-          <div class="cell-metric">Custom ASS typography · Auto-prepended channel bumpers</div>
-        </article>
-
-        <article class="bento-cell span-6">
-          <div>
-            <div class="cell-num">06</div>
-            <h3>Premiere / DaVinci &amp; YouTube Hub</h3>
-            <p>Export frame-accurate .EDL and .FCPXML timelines directly into Premiere Pro or DaVinci Resolve, or manage &amp; schedule uploads across multiple YouTube channels.</p>
-          </div>
-          <div class="cell-metric">Frame-accurate .EDL &amp; .FCPXML · Multi-channel YouTube Hub</div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="compare">
-    <div class="container">
-      <div class="sec-head">
-        <div class="sec-kicker">Side-by-side specification sheet</div>
-        <h2>NovaStudio Pro vs. OpusClip</h2>
-        <p class="sec-sub">Everything OpusClip charges you $19–$29 every single month for — plus an entire suite of local power-creator tools OpusClip doesn't even offer.</p>
-      </div>
-
-      <div class="cmp-wrap">
-        <div class="cmp-scroll">
-          <table class="cmp-table">
-            <thead>
-              <tr>
-                <th style="width:44%">Feature / Capability</th>
-                <th class="col-nova" style="width:28%">NovaStudio Pro (£20 Once)</th>
-                <th style="width:28%">OpusClip ($19–$29+/mo)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="cmp-cat"><td colspan="3">01. Pricing, Speed &amp; Ownership</td></tr>
-              <tr>
-                <td>Pricing Model</td>
-                <td class="col-nova"><span class="cmp-yes">£20 one-time</span> · Own forever</td>
-                <td class="col-opus"><span class="cmp-no">$180–$348+ / year</span> subscription</td>
-              </tr>
-              <tr>
-                <td>Monthly Clip / Minute Limits</td>
-                <td class="col-nova"><span class="cmp-yes">Unlimited</span> (runs on your hardware)</td>
-                <td class="col-opus"><span class="cmp-warn">Capped monthly credits</span> (150–300 min)</td>
-              </tr>
-              <tr>
-                <td>Max Export Quality &amp; Speed</td>
-                <td class="col-nova"><span class="cmp-yes">4K UHD (240p → 2160p)</span> · 8–15x GPU</td>
-                <td class="col-opus">1080p cloud queue (upload wait times)</td>
-              </tr>
-              <tr>
-                <td>Works Offline &amp; Private (Zero Cloud Uploads)</td>
-                <td class="col-nova"><span class="cmp-yes">Yes</span> · 100% local files</td>
-                <td class="col-opus"><span class="cmp-no">No</span> · Cloud servers required</td>
-              </tr>
-
-              <tr class="cmp-cat"><td colspan="3">02. Core AI Clipping (Everything Opus Has — Matched Locally)</td></tr>
-              <tr>
-                <td>AI Viral Clip Detection &amp; Virality Scoring</td>
-                <td class="col-nova"><span class="cmp-yes">Yes</span> · Multi-Stage Cascade AI</td>
-                <td class="col-opus"><span class="cmp-yes">Yes</span></td>
-              </tr>
-              <tr>
-                <td>Hormozi-Style Kinetic Word-by-Word Captions</td>
-                <td class="col-nova"><span class="cmp-yes">Yes</span> · Custom ASS styles &amp; fonts</td>
-                <td class="col-opus"><span class="cmp-yes">Yes</span></td>
-              </tr>
-              <tr>
-                <td>Smart 9:16 Auto-Reframe &amp; Face Tracking</td>
-                <td class="col-nova"><span class="cmp-yes">Yes</span> · OpenCV + Custom Crop</td>
-                <td class="col-opus"><span class="cmp-yes">Yes</span></td>
-              </tr>
-              <tr>
-                <td>AI B-Roll Overlays &amp; Sound Effects</td>
-                <td class="col-nova"><span class="cmp-yes">Yes</span> · 5 GPU treatments + SFX</td>
-                <td class="col-opus"><span class="cmp-yes">Yes</span> (Pro tier)</td>
-              </tr>
-              <tr>
-                <td>Premiere Pro / DaVinci Resolve Timeline Export</td>
-                <td class="col-nova"><span class="cmp-yes">Yes</span> · .EDL &amp; .FCPXML</td>
-                <td class="col-opus"><span class="cmp-yes">Yes</span> (Pro tier only)</td>
-              </tr>
-              <tr>
-                <td>YouTube Upload &amp; Release Calendar</td>
-                <td class="col-nova"><span class="cmp-yes">Yes</span> · Multi-Channel YouTube Hub</td>
-                <td class="col-opus"><span class="cmp-yes">Yes</span> (Pro tier only)</td>
-              </tr>
-
-              <tr class="cmp-cat"><td colspan="3">03. Exclusive to NovaStudio Pro (Things OpusClip Cannot Do)</td></tr>
-              <tr>
-                <td>Search Across Entire Channels (up to 10,000 VODs)</td>
-                <td class="col-nova"><span class="cmp-yes">Instant</span> · Exact word-level phrase cuts</td>
-                <td class="col-opus"><span class="cmp-no">No</span> (single video at a time)</td>
-              </tr>
-              <tr>
-                <td>AI Dual-Cam Streamer Split (3-Pane + Auto Fullscreen)</td>
-                <td class="col-nova"><span class="cmp-yes">Yes</span> · Dual facecams + gameplay</td>
-                <td class="col-opus"><span class="cmp-no">No</span></td>
-              </tr>
-              <tr>
-                <td>Multi-Clip Macro Story Arcs (Stitches Distant Beats)</td>
-                <td class="col-nova"><span class="cmp-yes">Yes</span> · Auto-stitched 3–6 beat arcs</td>
-                <td class="col-opus"><span class="cmp-no">No</span> (contiguous cuts only)</td>
-              </tr>
-              <tr>
-                <td>Full YouTube Channel &amp; Local MP4/MKV Support</td>
-                <td class="col-nova"><span class="cmp-yes">Yes</span> · Any YouTube video, playlist &amp; local file</td>
-                <td class="col-opus"><span class="cmp-warn">Limited</span> (single video / cloud upload)</td>
-              </tr>
-              <tr>
-                <td>360p Ad-Free Local Fast-Scrub Proxy Cache</td>
-                <td class="col-nova"><span class="cmp-yes">Yes</span> · Zero buffering or ad interruptions</td>
-                <td class="col-opus"><span class="cmp-no">No</span></td>
-              </tr>
-              <tr>
-                <td>Free Local Whisper AI Transcription</td>
-                <td class="col-nova"><span class="cmp-yes">£0 Forever</span> · Works on any URL</td>
-                <td class="col-opus"><span class="cmp-no">Burns paid credits</span></td>
-              </tr>
-              <tr>
-                <td>Bring Your Own AI (Gemini, GPT, Claude, Free Ollama)</td>
-                <td class="col-nova"><span class="cmp-yes">20+ Models</span> + Free External Prompter</td>
-                <td class="col-opus"><span class="cmp-no">Locked to Opus's AI</span></td>
-              </tr>
-              <tr>
-                <td>Custom Intro / Mid-Roll / Outro Channel Bumpers</td>
-                <td class="col-nova"><span class="cmp-yes">Yes</span> · Auto-prepended/appended</td>
-                <td class="col-opus"><span class="cmp-no">No</span></td>
-              </tr>
-              <tr>
-                <td>Embedded MP4 Quotes, Ad-Safe Descriptions &amp; Batch Index</td>
-                <td class="col-nova"><span class="cmp-yes">Yes</span> · Auto-saved per clip</td>
-                <td class="col-opus"><span class="cmp-no">No</span></td>
-              </tr>
-              <tr>
-                <td>Full Multi-Track NLE Timeline (Razor Split, V2 Overlays)</td>
-                <td class="col-nova"><span class="cmp-yes">Yes</span> · Built-in non-linear editor</td>
-                <td class="col-opus"><span class="cmp-warn">Basic text trimmer only</span></td>
-              </tr>
-              <tr>
-                <td>LAN &amp; Tailscale Remote Mobile Studio (Phone Anywhere)</td>
-                <td class="col-nova"><span class="cmp-yes">Yes</span> · Control your PC GPU from iPhone/Android</td>
-                <td class="col-opus"><span class="cmp-no">No</span> (no local GPU server)</td>
-              </tr>
-
-              <tr class="cmp-cat"><td colspan="3">04. Included 100% Free — Even Without a License Key (Still Beats OpusClip)</td></tr>
-              <tr>
-                <td>Built-in Local Fast-Scout AI</td>
-                <td class="col-nova"><span class="cmp-yes">$0 · &lt;0.2s</span> · 1 video at a time (Unlimited in Pro)</td>
-                <td class="col-opus"><span class="cmp-no">Paid credits only</span></td>
-              </tr>
-              <tr>
-                <td>Free External AI Clip Prompter (ChatGPT / Gemini / Claude)</td>
-                <td class="col-nova"><span class="cmp-yes">1-Click Copy &amp; Paste</span> · Zero API cost</td>
-                <td class="col-opus"><span class="cmp-no">No</span></td>
-              </tr>
-              <tr>
-                <td>Free Local Whisper Transcription &amp; 360p Fast-Scrub Cache</td>
-                <td class="col-nova"><span class="cmp-yes">100% Free &amp; Offline</span> · Ad-free proxy</td>
-                <td class="col-opus"><span class="cmp-no">No</span></td>
-              </tr>
-              <tr>
-                <td>Playlist / Channel Queue &amp; Queue Search</td>
-                <td class="col-nova"><span class="cmp-yes">Capped batch in Free</span> · Unlimited in Pro</td>
-                <td class="col-opus"><span class="cmp-warn">Single video / capped</span></td>
-              </tr>
-              <tr>
-                <td>Local GPU &amp; CPU Rendering + NLE Export</td>
-                <td class="col-nova"><span class="cmp-yes">Up to 1080p in Free</span> · 4K UHD &amp; batch in Pro</td>
-                <td class="col-opus"><span class="cmp-warn">Watermarked / capped</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="requirements">
-    <div class="container">
-      <div class="sec-head">
-        <div class="sec-kicker">Hardware &amp; compatibility</div>
-        <h2>System Requirements</h2>
-        <p class="sec-sub">Runs smoothly on everyday laptops — and flies at 8–15x realtime on dedicated GPUs or Apple Silicon.</p>
-      </div>
-      <div class="req-grid">
-        <div class="spec-sheet">
-          <div class="spec-sheet-head">
-            <h3>Minimum Requirements</h3>
-            <span class="spec-tag">Runs Great</span>
-          </div>
-          <ul class="spec-rows">
-            <li><span class="spec-k">OS</span><span>Windows 10/11 (64-bit) or macOS 13+ (Apple Silicon M1+)</span></li>
-            <li><span class="spec-k">CPU</span><span>4-core modern processor (Intel i5 / Ryzen 5 / Apple M1)</span></li>
-            <li><span class="spec-k">RAM</span><span>8 GB system memory</span></li>
-            <li><span class="spec-k">GPU</span><span><strong>None required.</strong> Works on any CPU (slower than GPU, but runs on any laptop/PC)</span></li>
-            <li><span class="spec-k">Storage</span><span>2 GB free disk space (for app + FFmpeg + yt-dlp)</span></li>
-          </ul>
-        </div>
-        <div class="spec-sheet is-rec">
-          <div class="spec-sheet-head">
-            <h3>Recommended (4K &amp; Multi-VOD)</h3>
-            <span class="spec-tag">8–15x GPU Speed</span>
-          </div>
-          <ul class="spec-rows">
-            <li><span class="spec-k">OS</span><span>Windows 11 (64-bit) or macOS 14+ (Apple Silicon M2/M3/M4)</span></li>
-            <li><span class="spec-k">CPU</span><span>8-core+ processor (for fast local Whisper &amp; phrase scanning)</span></li>
-            <li><span class="spec-k">RAM</span><span>16 GB+ system memory (great for 3,000+ VOD queues)</span></li>
-            <li><span class="spec-k">GPU</span><span>NVIDIA RTX (NVENC), AMD RX (AMF), or Apple Silicon (VideoToolbox)</span></li>
-            <li><span class="spec-k">Storage</span><span>NVMe SSD with 20 GB+ free (Vault renders &amp; 360p scrub cache)</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="pricing">
-    <div class="container">
-      <div class="sec-head is-centered">
-        <div class="sec-kicker">Simple perpetual pricing</div>
-        <h2>Pay £20 Once. Own It Forever.</h2>
-        <p class="sec-sub">No recurring monthly fees. No credit anxiety. Unlock the full local studio permanently with instant Polar.sh multi-currency licensing.</p>
-      </div>
-
-      <div class="pricing-box">
-        <div class="price-top">
-          <div>
-            <h3>NovaStudio Pro Lifetime</h3>
-            <p>Full desktop studio for Windows &amp; macOS with free updates and offline grace.</p>
-          </div>
-          <div class="price-right">
-            <div class="price-amount" style="display:flex;align-items:baseline;gap:10px;">
-              <span class="price-num" style="font-size:48px;font-weight:800;background:linear-gradient(135deg,#34d399 0%,#38bdf8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 18px rgba(52,211,153,0.35));">£20</span>
-              <span class="mono" style="color:var(--emerald);font-size:13px;font-weight:700;letter-spacing:0.06em;">ONCE · LIFETIME</span>
-            </div>
+          <div class="hero-specs">
+            <span>Windows 10/11 &amp; macOS Apple Silicon</span>
+            <span class="dot" aria-hidden="true">·</span>
+            <span>NVENC / AMF / QSV / VideoToolbox</span>
+            <span class="dot" aria-hidden="true">·</span>
+            <span>Instant Polar.sh Key</span>
+            <span class="dot" aria-hidden="true">·</span>
+            <span>Works Offline</span>
           </div>
         </div>
+      </div>
+    </header>
 
-        <ul class="price-list">
-          <li><span class="chk">+</span><span>Unlimited multi-channel &amp; playlist phrase clipping</span></li>
-          <li><span class="chk">+</span><span>4K local GPU rendering (NVENC / AMF / QSV)</span></li>
-          <li><span class="chk">+</span><span>YouTube videos, playlists, channels &amp; local MP4/MKV files</span></li>
-          <li><span class="chk">+</span><span>AI Streamer Split &amp; Dual-Cam Face Detection</span></li>
-          <li><span class="chk">+</span><span>Free Local Whisper Transcription + 360p Fast Scrub Cache</span></li>
-          <li><span class="chk">+</span><span>BYOK AI (Gemini / OpenAI / Claude / Free Ollama)</span></li>
-          <li><span class="chk">+</span><span>Premiere Pro (.EDL) &amp; DaVinci Resolve (.FCPXML) exports</span></li>
-          <li><span class="chk">+</span><span>Activate &amp; move license between your machines anytime</span></li>
-        </ul>
-
-        <div class="price-cta-row">
-          <a href="https://buy.polar.sh/polar_cl_s8cLxZLGMAfxM5zNZONACW07joNk4EiOHCkw840woL0" target="_blank" rel="noopener" class="btn btn-primary">
-            Buy Lifetime License Key — £20
-          </a>
-          <p class="polar-note">
-            Instant <code>NOVA-...</code> license key delivery powered by Polar.sh (Card &amp; Apple Pay)
+    <!-- ======================================================================
+         SECTION 2: REAL PRODUCT SHOWCASE (APPLE-STYLE 3D PERSPECTIVE REVEAL)
+         ====================================================================== -->
+    <section id="showcase" class="section showcase-section section-divider">
+      <div class="container">
+        <div class="sec-head is-centered" data-reveal>
+          <div class="sec-kicker">Full Suite Desktop Interface</div>
+          <h2>One Local Studio. Zero Cloud Queues.</h2>
+          <p class="sec-sub">
+            Multi-VOD phrase search, Neural YuNet face tracking, AI Clip Scout, and a full non-linear timeline — running natively at full disk speed on Windows and macOS.
           </p>
         </div>
 
-        <div id="download" class="dl-block">
-          <div class="dl-head">
+        <div id="showcase-stage" class="perspective-stage">
+          <div id="hardware-frame" class="hardware-frame">
+            <div class="hardware-frame-inner">
+              <div class="hardware-bezel-bar">
+                <div class="bezel-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="bezel-title">NovaStudio Pro — Local 4K Desktop Studio (<span data-latest-version>v5.0.0</span>)</div>
+                <div class="bezel-badge">100% Local GPU</div>
+              </div>
+              <div class="hardware-screen">
+                <img
+                  src="assets/studio-preview.jpg"
+                  alt="NovaStudio Pro Desktop Studio — Live Multi-VOD Clipper, Transcript Search, AI Clip Scout &amp; NLE Sequence"
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sources-strip" data-reveal>
+          <span class="src-label">Supported Inputs:</span>
+          <span>YouTube Videos</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span>Full YouTube Channels</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span>Playlists &amp; VODs</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span>9:16 YouTube Shorts</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span>Local MP4 / MKV Files</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: 5-STEP GUIDED SIMPLE MODE (PINNED SCROLL STORYBOARD)
+         ====================================================================== -->
+    <section id="workflow" class="section workflow-section section-divider">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <div class="sec-kicker">Guided Simple Mode</div>
+          <h2>From 3-Hour VOD to 4K Viral Short in Five Steps.</h2>
+          <p class="sec-sub">
+            Zero learning curve. Switch between Guided Simple Mode for instant clips and Full Suite NLE whenever you want surgical timeline control.
+          </p>
+        </div>
+
+        <div class="storyboard-grid">
+          <!-- Left: Pinned 3D Studio Prop Stage -->
+          <div class="storyboard-stage-col">
+            <div class="prop-stage-card">
+              <div class="prop-stage-header">
+                <span id="stage-step-num">STEP 01 / 05</span>
+                <span id="stage-step-badge" class="prop-stage-badge">YOUTUBE / LOCAL</span>
+              </div>
+
+              <div class="prop-viewport">
+                <div class="prop-reticle" aria-hidden="true"></div>
+
+                <div class="prop-item is-active" data-prop-index="0">
+                  <img
+                    src="assets/studio/step-1-ingest.webp"
+                    alt="Dark smoked quartz ingest cube with refracted silver-white light beam"
+                    width="820"
+                    height="820"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="prop-item" data-prop-index="1">
+                  <img
+                    src="assets/studio/step-2-framing.webp"
+                    alt="Two parallel vertical 9:16 dark smoked quartz glass slabs in matte titanium bracket"
+                    width="820"
+                    height="820"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="prop-item" data-prop-index="2">
+                  <img
+                    src="assets/studio/step-3-engine.webp"
+                    alt="Brushed matte-black titanium acoustic waveform crest with silver-white peak highlights"
+                    width="820"
+                    height="820"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="prop-item" data-prop-index="3">
+                  <img
+                    src="assets/studio/step-4-story-arc.webp"
+                    alt="Three faceted smoked quartz prism blocks bridged by a silver-white light thread"
+                    width="820"
+                    height="820"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="prop-item" data-prop-index="4">
+                  <img
+                    src="assets/studio/step-5-gpu-render.webp"
+                    alt="Matte-black anodized titanium and smoked quartz desktop GPU compute monolith slab"
+                    width="820"
+                    height="820"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+
+              <div class="prop-stage-footer">
+                <span id="stage-step-telemetry" class="prop-telemetry-label">Auto-Transcript Ingest · Zero Cloud Queue</span>
+                <div class="prop-progress-dots" role="group" aria-label="Workflow steps">
+                  <button type="button" class="prop-dot is-active" aria-label="Step 1" aria-pressed="true"></button>
+                  <button type="button" class="prop-dot" aria-label="Step 2" aria-pressed="false"></button>
+                  <button type="button" class="prop-dot" aria-label="Step 3" aria-pressed="false"></button>
+                  <button type="button" class="prop-dot" aria-label="Step 4" aria-pressed="false"></button>
+                  <button type="button" class="prop-dot" aria-label="Step 5" aria-pressed="false"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Non-duplicated 5-Step Storyboard Chapters -->
+          <div class="storyboard-steps" role="list">
+            <article class="story-step is-active" tabindex="0" role="listitem" aria-current="step">
+              <div class="story-step-meta">
+                <span class="story-step-num">01 / INGEST</span>
+                <span class="story-step-tag">YouTube &amp; Local Files</span>
+              </div>
+              <h3>Drop YouTube Link or Local VODs</h3>
+              <p>
+                Paste any YouTube URL, full playlist, entire creator channel, or local MP4/MKV file. Word-level transcripts and ad-free 360p fast-scrub proxies load directly on your disk.
+              </p>
+              <div class="story-step-pills">
+                <span class="story-pill">Single VODs</span>
+                <span class="story-pill">Full Channels</span>
+                <span class="story-pill">Local MP4 / MKV</span>
+              </div>
+            </article>
+
+            <article class="story-step" tabindex="0" role="listitem" aria-current="false">
+              <div class="story-step-meta">
+                <span class="story-step-num">02 / STYLE &amp; FRAMING</span>
+                <span class="story-step-tag">9:16 &amp; 16:9</span>
+              </div>
+              <h3>Pick Style &amp; Dual-Cam Streamer Split</h3>
+              <p>
+                Choose Viral Shorts (15–45s), Story Arcs (30–75s), Podcast Gold, or Funny Reactions. Neural YuNet + OpenCV face tracking automatically splits dual streamer facecams above gameplay and switches fullscreen on reactions.
+              </p>
+              <div class="story-step-pills">
+                <span class="story-pill">Viral Shorts</span>
+                <span class="story-pill">3-Pane Dual Cam</span>
+                <span class="story-pill">Auto Fullscreen Switch</span>
+              </div>
+            </article>
+
+            <article class="story-step" tabindex="0" role="listitem" aria-current="false">
+              <div class="story-step-meta">
+                <span class="story-step-num">03 / LOCAL AI ENGINE</span>
+                <span class="story-step-tag">£0 Local or BYOK</span>
+              </div>
+              <h3>Run Local AI Engine (Whisper + Viral Scoring)</h3>
+              <p>
+                Transcribe offline with free local Whisper, scout hooks in under 0.2 seconds with built-in Fast-Scout, copy 1-click into ChatGPT/Gemini with the AI Clip Prompter, or connect your own Gemini, Claude, OpenAI, or Ollama model.
+              </p>
+              <div class="story-step-pills">
+                <span class="story-pill">Offline Whisper</span>
+                <span class="story-pill">Fast-Scout &lt;0.2s</span>
+                <span class="story-pill">20+ BYOK &amp; Ollama</span>
+              </div>
+            </article>
+
+            <article class="story-step" tabindex="0" role="listitem" aria-current="false">
+              <div class="story-step-meta">
+                <span class="story-step-num">04 / STORY ARCS</span>
+                <span class="story-step-tag">Hook → Setup → Payoff</span>
+              </div>
+              <h3>Pick Clips or Stitch Story Arcs</h3>
+              <p>
+                Preview AI-scored standalone hits or auto-stitched multi-clip Story Arcs that pull distant moments together across a 3-hour stream while automatically trimming dead air and breath pauses.
+              </p>
+              <div class="story-step-pills">
+                <span class="story-pill">Multi-Beat Stitching</span>
+                <span class="story-pill">Dead-Air Removal</span>
+                <span class="story-pill">Instant Loop Preview</span>
+              </div>
+            </article>
+
+            <article class="story-step" tabindex="0" role="listitem" aria-current="false">
+              <div class="story-step-meta">
+                <span class="story-step-num">05 / HARDWARE RENDER</span>
+                <span class="story-step-tag">4K UHD · 8–15x Speed</span>
+              </div>
+              <h3>Render in 4K on Your Local GPU (8–15x Speed)</h3>
+              <p>
+                Encode up to crisp 4K UHD locally via NVENC, AMF, QSV, or Apple VideoToolbox (with full CPU fallback on any laptop), complete with Hormozi kinetic captions, B-Roll overlays, channel bumpers, and -14 LUFS mastered audio.
+              </p>
+              <div class="story-step-pills">
+                <span class="story-pill">240p Draft → 4K UHD</span>
+                <span class="story-pill">Kinetic ASS Captions</span>
+                <span class="story-pill">-14 LUFS Master</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4A: LOCAL GPU POWER BENTO GRID
+         ====================================================================== -->
+    <section id="features" class="section section-divider">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <div class="sec-kicker">Full Suite Capabilities</div>
+          <h2>Everything OpusClip &amp; Premiere Charge Monthly For — Running Locally.</h2>
+          <p class="sec-sub">
+            No cloud upload queues, no per-minute credit anxiety, no artificial watermarks. Your hardware, your files, your speed.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card span-7" data-reveal>
+            <div class="bento-card-inner">
+              <div>
+                <div class="bento-index">01 / PHRASE ENGINE</div>
+                <h3>10,000-Video Local Phrase Scanner</h3>
+                <p>
+                  Load entire YouTube channels (up to 10,000 videos) and search across hundreds of 3-hour transcripts in milliseconds with exact word-level timestamps and smart sentence snapping.
+                </p>
+              </div>
+              <div class="bento-metric">Up to 10,000 indexed VODs · Exact word-level timecode snapping</div>
+            </div>
+          </article>
+
+          <article class="bento-card span-5" data-reveal>
+            <div class="bento-card-inner">
+              <div>
+                <div class="bento-index">02 / 4K HARDWARE</div>
+                <h3>8–15x Local GPU Rendering</h3>
+                <p>
+                  Direct stream-seeking + NVIDIA NVENC, AMD AMF, Intel QSV, and Apple VideoToolbox encoding renders clips at 8–15x realtime — from instant 240p drafts up to crisp 4K UHD.
+                </p>
+              </div>
+              <div class="bento-metric">NVENC / AMF / QSV / VideoToolbox · Full CPU fallback</div>
+            </div>
+          </article>
+
+          <article class="bento-card span-5" data-reveal>
+            <div class="bento-card-inner">
+              <div>
+                <div class="bento-index">03 / NEURAL VISION</div>
+                <h3>AI Dual-Cam Streamer Split &amp; Face Tracking</h3>
+                <p>
+                  Neural YuNet + OpenCV auto-detects 1 or 2+ streamer facecams, places dual cams side-by-side above gameplay in 9:16, and auto-switches fullscreen when a reaction takes over.
+                </p>
+              </div>
+              <div class="bento-metric">Dual-cam 3-pane layout · Automatic full-frame switch</div>
+            </div>
+          </article>
+
+          <article class="bento-card span-7" data-reveal>
+            <div class="bento-card-inner">
+              <div>
+                <div class="bento-index">04 / POLISH &amp; ARCS</div>
+                <h3>Styled Kinetic Captions, Story Arcs &amp; B-Roll</h3>
+                <p>
+                  Hormozi-style word-by-word ASS captions, dead-air breath-padded trimming, single-pass cached B-Roll &amp; SFX cues, smooth dynamic zoom, and custom Intro / Mid-Roll / Outro channel bumpers.
+                </p>
+              </div>
+              <div class="bento-metric">Custom ASS typography · Auto-stitched 3–6 beat arcs · -14 LUFS</div>
+            </div>
+          </article>
+
+          <article class="bento-card span-6" data-reveal>
+            <div class="bento-card-inner">
+              <div>
+                <div class="bento-index">05 / PRO NLE HANDOFF</div>
+                <h3>Premiere <code>.EDL</code> &amp; DaVinci <code>.FCPXML</code> Export</h3>
+                <p>
+                  Export frame-accurate timelines directly into Adobe Premiere Pro or DaVinci Resolve, edit on the built-in multi-track NLE, or schedule uploads across multiple channels via the YouTube Hub.
+                </p>
+              </div>
+              <div class="bento-metric">Frame-accurate .EDL &amp; .FCPXML · Multi-channel YouTube Hub</div>
+            </div>
+          </article>
+
+          <article class="bento-card span-6" data-reveal>
+            <div class="bento-card-inner">
+              <div>
+                <div class="bento-index">06 / REMOTE CONTROL</div>
+                <h3>LAN &amp; Tailscale Remote Mobile Studio</h3>
+                <p>
+                  Control your home workstation's GPU directly from your iPhone or Android over LAN or Tailscale — queue VODs, review Story Arcs, and fire 4K renders from anywhere.
+                </p>
+              </div>
+              <div class="bento-metric">Zero cloud middleman · Remote GPU control from any phone</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4B: NOVASTUDIO PRO VS OPUSCLIP COMPARISON
+         ====================================================================== -->
+    <section id="compare" class="section section-divider">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <div class="sec-kicker">Side-by-Side Specification Sheet</div>
+          <h2>NovaStudio Pro vs. OpusClip</h2>
+          <p class="sec-sub">
+            Everything OpusClip charges you $19–$29 every single month for — plus an entire suite of local power-creator tools OpusClip cannot do.
+          </p>
+        </div>
+
+        <div class="cmp-wrap" data-reveal>
+          <div class="cmp-scroll">
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th style="width:44%">Feature / Capability</th>
+                  <th class="col-nova" style="width:28%">NovaStudio Pro (<span data-price-short>£20</span> Once)</th>
+                  <th style="width:28%">OpusClip ($19–$29+/mo)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="cmp-cat"><td colspan="3">01. Pricing, Speed &amp; Ownership</td></tr>
+                <tr>
+                  <td>Pricing Model</td>
+                  <td class="col-nova"><span class="cmp-yes"><span data-price-short>£20</span> one-time</span> · Own forever</td>
+                  <td><span class="cmp-no">$180–$348+ / year</span> subscription</td>
+                </tr>
+                <tr>
+                  <td>Monthly Clip / Minute Limits</td>
+                  <td class="col-nova"><span class="cmp-yes">Unlimited</span> (runs on your hardware)</td>
+                  <td><span class="cmp-warn">Capped monthly credits</span> (150–300 min)</td>
+                </tr>
+                <tr>
+                  <td>Max Export Quality &amp; Speed</td>
+                  <td class="col-nova"><span class="cmp-yes">4K UHD (240p → 2160p)</span> · 8–15x GPU</td>
+                  <td>1080p cloud queue (upload wait times)</td>
+                </tr>
+                <tr>
+                  <td>Works Offline &amp; Private (Zero Cloud Uploads)</td>
+                  <td class="col-nova"><span class="cmp-yes">Yes</span> · 100% local files</td>
+                  <td><span class="cmp-no">No</span> · Cloud servers required</td>
+                </tr>
+
+                <tr class="cmp-cat"><td colspan="3">02. Core AI Clipping (Everything Opus Has — Matched Locally)</td></tr>
+                <tr>
+                  <td>AI Viral Clip Detection &amp; Virality Scoring</td>
+                  <td class="col-nova"><span class="cmp-yes">Yes</span> · Multi-Stage Cascade AI</td>
+                  <td><span class="cmp-yes">Yes</span></td>
+                </tr>
+                <tr>
+                  <td>Hormozi-Style Kinetic Word-by-Word Captions</td>
+                  <td class="col-nova"><span class="cmp-yes">Yes</span> · Custom ASS styles &amp; fonts</td>
+                  <td><span class="cmp-yes">Yes</span></td>
+                </tr>
+                <tr>
+                  <td>Smart 9:16 Auto-Reframe &amp; Face Tracking</td>
+                  <td class="col-nova"><span class="cmp-yes">Yes</span> · Neural YuNet + OpenCV</td>
+                  <td><span class="cmp-yes">Yes</span></td>
+                </tr>
+                <tr>
+                  <td>AI B-Roll Overlays &amp; Sound Effects</td>
+                  <td class="col-nova"><span class="cmp-yes">Yes</span> · 5 GPU treatments + SFX</td>
+                  <td><span class="cmp-yes">Yes</span> (Pro tier)</td>
+                </tr>
+                <tr>
+                  <td>Premiere Pro / DaVinci Resolve Timeline Export</td>
+                  <td class="col-nova"><span class="cmp-yes">Yes</span> · .EDL &amp; .FCPXML</td>
+                  <td><span class="cmp-yes">Yes</span> (Pro tier only)</td>
+                </tr>
+                <tr>
+                  <td>YouTube Upload &amp; Release Calendar</td>
+                  <td class="col-nova"><span class="cmp-yes">Yes</span> · Multi-Channel YouTube Hub</td>
+                  <td><span class="cmp-yes">Yes</span> (Pro tier only)</td>
+                </tr>
+
+                <tr class="cmp-cat"><td colspan="3">03. Exclusive to NovaStudio Pro (Things OpusClip Cannot Do)</td></tr>
+                <tr>
+                  <td>Search Across Entire Channels (up to 10,000 VODs)</td>
+                  <td class="col-nova"><span class="cmp-yes">Instant</span> · Exact word-level phrase cuts</td>
+                  <td><span class="cmp-no">No</span> (single video at a time)</td>
+                </tr>
+                <tr>
+                  <td>AI Dual-Cam Streamer Split (3-Pane + Auto Fullscreen)</td>
+                  <td class="col-nova"><span class="cmp-yes">Yes</span> · Dual facecams + gameplay</td>
+                  <td><span class="cmp-no">No</span></td>
+                </tr>
+                <tr>
+                  <td>Multi-Clip Macro Story Arcs (Stitches Distant Beats)</td>
+                  <td class="col-nova"><span class="cmp-yes">Yes</span> · Auto-stitched 3–6 beat arcs</td>
+                  <td><span class="cmp-no">No</span> (contiguous cuts only)</td>
+                </tr>
+                <tr>
+                  <td>Full YouTube Channel &amp; Local MP4/MKV Support</td>
+                  <td class="col-nova"><span class="cmp-yes">Yes</span> · Any YouTube video, playlist &amp; local file</td>
+                  <td><span class="cmp-warn">Limited</span> (single video / cloud upload)</td>
+                </tr>
+                <tr>
+                  <td>360p Ad-Free Local Fast-Scrub Proxy Cache</td>
+                  <td class="col-nova"><span class="cmp-yes">Yes</span> · Zero buffering or ad interruptions</td>
+                  <td><span class="cmp-no">No</span></td>
+                </tr>
+                <tr>
+                  <td>Free Local Whisper AI Transcription</td>
+                  <td class="col-nova"><span class="cmp-yes">£0 Forever</span> · Works on any URL</td>
+                  <td><span class="cmp-no">Burns paid credits</span></td>
+                </tr>
+                <tr>
+                  <td>Bring Your Own AI (Gemini, GPT, Claude, Free Ollama)</td>
+                  <td class="col-nova"><span class="cmp-yes">20+ Models</span> + Free External Prompter</td>
+                  <td><span class="cmp-no">Locked to Opus's AI</span></td>
+                </tr>
+                <tr>
+                  <td>Custom Intro / Mid-Roll / Outro Channel Bumpers</td>
+                  <td class="col-nova"><span class="cmp-yes">Yes</span> · Auto-prepended/appended</td>
+                  <td><span class="cmp-no">No</span></td>
+                </tr>
+                <tr>
+                  <td>Embedded MP4 Quotes, Ad-Safe Descriptions &amp; Batch Index</td>
+                  <td class="col-nova"><span class="cmp-yes">Yes</span> · Auto-saved per clip</td>
+                  <td><span class="cmp-no">No</span></td>
+                </tr>
+                <tr>
+                  <td>Full Multi-Track NLE Timeline (Razor Split, V2 Overlays)</td>
+                  <td class="col-nova"><span class="cmp-yes">Yes</span> · Built-in non-linear editor</td>
+                  <td><span class="cmp-warn">Basic text trimmer only</span></td>
+                </tr>
+                <tr>
+                  <td>LAN &amp; Tailscale Remote Mobile Studio (Phone Anywhere)</td>
+                  <td class="col-nova"><span class="cmp-yes">Yes</span> · Control your PC GPU from iPhone/Android</td>
+                  <td><span class="cmp-no">No</span> (no local GPU server)</td>
+                </tr>
+
+                <tr class="cmp-cat"><td colspan="3">04. Included 100% Free — Even Without a License Key</td></tr>
+                <tr>
+                  <td>Built-in Local Fast-Scout AI</td>
+                  <td class="col-nova"><span class="cmp-yes">$0 · &lt;0.2s</span> · 1 video at a time (Unlimited in Pro)</td>
+                  <td><span class="cmp-no">Paid credits only</span></td>
+                </tr>
+                <tr>
+                  <td>Free External AI Clip Prompter (ChatGPT / Gemini / Claude)</td>
+                  <td class="col-nova"><span class="cmp-yes">1-Click Copy &amp; Paste</span> · Zero API cost</td>
+                  <td><span class="cmp-no">No</span></td>
+                </tr>
+                <tr>
+                  <td>Free Local Whisper Transcription &amp; 360p Fast-Scrub Cache</td>
+                  <td class="col-nova"><span class="cmp-yes">100% Free &amp; Offline</span> · Ad-free proxy</td>
+                  <td><span class="cmp-no">No</span></td>
+                </tr>
+                <tr>
+                  <td>Playlist / Channel Queue &amp; Queue Search</td>
+                  <td class="col-nova"><span class="cmp-yes">Capped batch in Free</span> · Unlimited in Pro</td>
+                  <td><span class="cmp-warn">Single video / capped</span></td>
+                </tr>
+                <tr>
+                  <td>Local GPU &amp; CPU Rendering + NLE Export</td>
+                  <td class="col-nova"><span class="cmp-yes">Up to 1080p in Free</span> · 4K UHD &amp; batch in Pro</td>
+                  <td><span class="cmp-warn">Watermarked / capped</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SYSTEM REQUIREMENTS
+         ====================================================================== -->
+    <section id="requirements" class="section section-divider">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <div class="sec-kicker">Hardware &amp; Compatibility</div>
+          <h2>System Requirements</h2>
+          <p class="sec-sub">
+            Runs smoothly on everyday laptops — and flies at 8–15x realtime on dedicated GPUs or Apple Silicon.
+          </p>
+        </div>
+
+        <div class="req-grid">
+          <div class="spec-sheet" data-reveal>
+            <div class="spec-sheet-head">
+              <h3>Minimum Requirements</h3>
+              <span class="spec-tag">Runs Great</span>
+            </div>
+            <ul class="spec-rows">
+              <li><span class="spec-k">OS</span><span>Windows 10/11 (64-bit) or macOS 13+ (Apple Silicon M1+)</span></li>
+              <li><span class="spec-k">CPU</span><span>4-core modern processor (Intel i5 / Ryzen 5 / Apple M1)</span></li>
+              <li><span class="spec-k">RAM</span><span>8 GB system memory</span></li>
+              <li><span class="spec-k">GPU</span><span><strong>None required.</strong> Works on any CPU (slower than GPU, but runs on any laptop/PC)</span></li>
+              <li><span class="spec-k">Storage</span><span>2 GB free disk space (for app + FFmpeg + yt-dlp)</span></li>
+            </ul>
+          </div>
+
+          <div class="spec-sheet is-rec" data-reveal>
+            <div class="spec-sheet-head">
+              <h3>Recommended (4K &amp; Multi-VOD)</h3>
+              <span class="spec-tag">8–15x GPU Speed</span>
+            </div>
+            <ul class="spec-rows">
+              <li><span class="spec-k">OS</span><span>Windows 11 (64-bit) or macOS 14+ (Apple Silicon M2/M3/M4)</span></li>
+              <li><span class="spec-k">CPU</span><span>8-core+ processor (for fast local Whisper &amp; phrase scanning)</span></li>
+              <li><span class="spec-k">RAM</span><span>16 GB+ system memory (great for 3,000+ VOD queues)</span></li>
+              <li><span class="spec-k">GPU</span><span>NVIDIA RTX (NVENC), AMD RX (AMF), or Apple Silicon (VideoToolbox)</span></li>
+              <li><span class="spec-k">Storage</span><span>NVMe SSD with 20 GB+ free (Vault renders &amp; 360p scrub cache)</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: PRICING, DOWNLOADS, SETUP, CREATOR NOTE & FAQ
+         ====================================================================== -->
+    <section id="pricing" class="section section-divider">
+      <div class="container">
+        <div class="sec-head is-centered" data-reveal>
+          <div class="sec-kicker">Simple Perpetual Pricing</div>
+          <h2>Pay <span data-price-short>£20</span> Once. Own It Forever.</h2>
+          <p class="sec-sub">
+            No recurring monthly fees. No credit anxiety. Unlock the full local studio permanently with instant Polar.sh multi-currency licensing.
+          </p>
+        </div>
+
+        <div class="pricing-box" data-reveal>
+          <div class="price-top">
             <div>
-              <div class="mono" style="font-size:12px;color:var(--accent);margin-bottom:4px">Latest Build · <span data-latest-version>v5.0.0</span></div>
-              <h4>Download &amp; Try for Free Yourself</h4>
+              <h3>NovaStudio Pro Lifetime</h3>
+              <p>Full desktop studio for Windows &amp; macOS with free updates and offline grace.</p>
             </div>
-            <span class="mono" style="font-size:12.5px;color:var(--muted)">Install &amp; explore the studio first — activate your Polar key anytime inside the app.</span>
-          </div>
-          <div class="dl-grid">
-            <a href="https://github.com/zionsky0/NovaStudio-Pro/releases/latest/download/NovaStudio-Pro-Setup.exe" class="dl-card">
-              <div>
-                <div class="dl-title">Windows 10 / 11 Installer (.exe)</div>
-                <div class="dl-sub">1-Click Setup · Desktop &amp; Tray App · FFmpeg &amp; yt-dlp included</div>
+            <div class="price-right">
+              <div class="price-amount">
+                <span class="price-num" data-price-short>£20</span>
+                <span class="price-period">ONCE · LIFETIME</span>
               </div>
-              <span class="dl-ext">SETUP.EXE</span>
-            </a>
-            <a href="https://github.com/zionsky0/NovaStudio-Pro/releases/latest/download/NovaStudio-Pro-macOS-AppleSilicon.zip" class="dl-card">
-              <div>
-                <div class="dl-title">macOS Apple Silicon (M1–M4)</div>
-                <div class="dl-sub">Single .app Bundle · Menu Bar App + VideoToolbox GPU</div>
-              </div>
-              <span class="dl-ext">APP.ZIP</span>
-            </a>
+              <label class="currency-picker" for="currency-select">
+                <span>Est. Currency:</span>
+                <select id="currency-select" aria-label="Display currency">
+                  <option value="GBP">GBP (£20)</option>
+                  <option value="USD">USD ($25)</option>
+                  <option value="EUR">EUR (€23)</option>
+                  <option value="CAD">CAD (CA$35)</option>
+                  <option value="AUD">AUD (A$39)</option>
+                  <option value="JPY">JPY (¥3,800)</option>
+                  <option value="INR">INR (₹2,100)</option>
+                  <option value="BRL">BRL (R$149)</option>
+                </select>
+              </label>
+            </div>
           </div>
-          <p class="dl-all">
-            Download &amp; try the studio free — or grab all release builds &amp; notes at
-            <a href="https://github.com/zionsky0/NovaStudio-Pro/releases/latest" target="_blank" rel="noopener">GitHub Releases (<span data-latest-version>v5.0.0</span>) →</a>
+
+          <ul class="price-list">
+            <li><span class="chk">+</span><span>Unlimited multi-channel &amp; playlist phrase clipping</span></li>
+            <li><span class="chk">+</span><span>4K local GPU rendering (NVENC / AMF / QSV / VideoToolbox)</span></li>
+            <li><span class="chk">+</span><span>YouTube videos, playlists, channels &amp; local MP4/MKV files</span></li>
+            <li><span class="chk">+</span><span>AI Streamer Split &amp; Dual-Cam Face Detection</span></li>
+            <li><span class="chk">+</span><span>Free Local Whisper Transcription + 360p Fast Scrub Cache</span></li>
+            <li><span class="chk">+</span><span>BYOK AI (Gemini / OpenAI / Claude / Free Ollama)</span></li>
+            <li><span class="chk">+</span><span>Premiere Pro (.EDL) &amp; DaVinci Resolve (.FCPXML) exports</span></li>
+            <li><span class="chk">+</span><span>Activate &amp; move license between your machines anytime</span></li>
+          </ul>
+
+          <div class="price-cta-row">
+            <a href="https://buy.polar.sh/polar_cl_s8cLxZLGMAfxM5zNZONACW07joNk4EiOHCkw840woL0" target="_blank" rel="noopener" class="btn btn-primary">
+              Buy Lifetime License Key — <span data-price-short>£20</span>
+            </a>
+            <p class="polar-note">
+              Instant <code>NOVA-...</code> license key delivery powered by Polar.sh (Card &amp; Apple Pay · approx. <span data-price-short>£20</span> <span data-price-code>GBP</span>)
+            </p>
+          </div>
+
+          <div id="download" class="dl-block">
+            <div class="dl-head">
+              <div>
+                <div class="dl-version">Latest Build · <span data-latest-version>v5.0.0</span></div>
+                <h4>Download &amp; Try for Free Yourself</h4>
+              </div>
+              <span class="dl-note">Install &amp; explore the studio first — activate your Polar key anytime inside the app.</span>
+            </div>
+
+            <div class="dl-grid">
+              <a href="https://github.com/zionsky0/NovaStudio-Pro/releases/latest/download/NovaStudio-Pro-Setup.exe" class="dl-card">
+                <div>
+                  <div class="dl-title">Windows 10 / 11 Installer (.exe)</div>
+                  <div class="dl-sub">1-Click Setup · Desktop &amp; Tray App · FFmpeg &amp; yt-dlp included</div>
+                </div>
+                <span class="dl-ext">SETUP.EXE</span>
+              </a>
+
+              <a href="https://github.com/zionsky0/NovaStudio-Pro/releases/latest/download/NovaStudio-Pro-macOS-AppleSilicon.zip" class="dl-card">
+                <div>
+                  <div class="dl-title">macOS Apple Silicon (M1–M4)</div>
+                  <div class="dl-sub">Single .app Bundle · Menu Bar App + VideoToolbox GPU</div>
+                </div>
+                <span class="dl-ext">APP.ZIP</span>
+              </a>
+            </div>
+
+            <p class="dl-all">
+              Download &amp; try the studio free — or inspect release notes and SHA-256 checksums at
+              <a href="https://github.com/zionsky0/NovaStudio-Pro/releases/latest" target="_blank" rel="noopener">GitHub Releases (<span data-latest-version>v5.0.0</span>) →</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section section-divider">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <div class="sec-kicker">Up &amp; Running in 60 Seconds</div>
+          <h2>How It Works</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card" data-reveal>
+            <div class="step-num">01 / INSTALL</div>
+            <h3>Download &amp; Try Free</h3>
+            <p>
+              Run <code>NovaStudio-Pro-Setup.exe</code> on Windows (or drag <code>NovaStudio Pro.app</code> to Applications on Mac) to explore the full studio UI locally. <em>Note:</em> We're still completing code-signing verification, so Windows/macOS may flag it as unverified — it's 100% clean (feel free to scan it yourself). Click <strong>More info → Run anyway</strong> on Windows, or <strong>Right-click → Open</strong> once on macOS.
+            </p>
+          </div>
+
+          <div class="step-card" data-reveal>
+            <div class="step-num">02 / UNLOCK</div>
+            <h3>Get Your Lifetime Key</h3>
+            <p>
+              Ready to render 4K &amp; unlimited batch exports? Complete the one-time £20 checkout on Polar.sh. Your personal <code>NOVA-...</code> license key appears immediately on screen and in your email.
+            </p>
+          </div>
+
+          <div class="step-card" data-reveal>
+            <div class="step-num">03 / RENDER</div>
+            <h3>Paste Key &amp; Start Clipping</h3>
+            <p>
+              Paste your Polar license key inside the app to unlock Pro Lifetime permanently — and get automatic in-app notifications whenever a new build drops on this website.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section section-divider">
+      <div class="container">
+        <div class="sec-head is-centered" data-reveal>
+          <div class="sec-kicker">About the Creator</div>
+          <h2>Built by Zion Sky</h2>
+        </div>
+
+        <div class="creator-card" data-reveal>
+          <p class="creator-lead">
+            Hi, I'm <strong>Zion Sky</strong>, a Mathematics and Computer Science student at the <strong>University of Liverpool</strong>.
+          </p>
+          <p>
+            I built NovaStudio Pro from the ground up with one goal: to give my daughter life-changing wealth by building something genuinely better, faster, and fairer than expensive monthly cloud clippers. I only need 1% of OpusClip's users to change our lives.
+          </p>
+          <p>
+            A huge thank you to <strong>Google</strong> and the <strong>Antigravity</strong> team — building a full-scale desktop studio of this scope as a solo developer would normally require an entire engineering team and massive backing. With Antigravity and only around £200+ in tokens, I was able to bring NovaStudio Pro from idea to reality on a student budget.
           </p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="how-it-works">
-    <div class="container">
-      <div class="sec-head">
-        <div class="sec-kicker">Up &amp; running in 60 seconds</div>
-        <h2>How It Works</h2>
-      </div>
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-num">01</div>
-          <h3>Download &amp; Try Free</h3>
-          <p>Run <code>NovaStudio-Pro-Setup.exe</code> on Windows (or drag <code>NovaStudio Pro.app</code> to Applications on Mac) to explore the full studio UI locally. <em>Note:</em> We're still in the process of getting code-signing verification, so Windows/macOS may flag it as unverified or a potential virus — it's 100% clean (feel free to scan it yourself). I'm here to build a real business and reputation, not risk it. Click <strong>More info → Run anyway</strong> on Windows, or <strong>Right-click → Open</strong> once on macOS.</p>
+    <section id="faq" class="section section-divider">
+      <div class="container">
+        <div class="sec-head is-centered" data-reveal>
+          <div class="sec-kicker">Questions</div>
+          <h2>Frequently Asked Questions</h2>
         </div>
-        <div class="step-card">
-          <div class="step-num">02</div>
-          <h3>Get Your Lifetime Key</h3>
-          <p>Ready to render &amp; export? Complete the one-time £20 checkout on Polar.sh. Your personal <code>NOVA-...</code> license key appears immediately on screen and in your email.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">03</div>
-          <h3>Paste Key &amp; Start Clipping</h3>
-          <p>Paste your Polar license key inside the app to unlock Pro Lifetime permanently — and get automatic in-app notifications whenever a new build drops on this website.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section id="about" style="padding: 56px 0;">
-    <div class="container">
-      <div class="sec-head is-centered">
-        <div class="sec-kicker">About the Creator</div>
-        <h2>Built by Zion Sky</h2>
-      </div>
-      <div style="max-width:740px;margin:0 auto;background:var(--surface);border:1px solid var(--rule-strong);border-radius:var(--radius);padding:28px 32px;box-shadow:6px 6px 0 #03060c;text-align:center;">
-        <p style="font-size:16px;line-height:1.75;color:#e2e8f0;margin-bottom:14px;">
-          Hi, I'm <strong>Zion Sky</strong>, a Mathematics and Computer Science student at the <strong>University of Liverpool</strong>.
-        </p>
-        <p style="font-size:15.5px;line-height:1.75;color:var(--muted);margin-bottom:14px;">
-          I built NovaStudio Pro from the ground up with one goal: to give my daughter life-changing wealth by building something genuinely better, faster, and fairer than expensive monthly cloud clippers. I only need 1% of OpusClip's users to change our lives.
-        </p>
-        <p style="font-size:15px;line-height:1.75;color:var(--muted);">
-          A huge thank you to <strong>Google</strong> and the <strong>Antigravity</strong> team — building a full-scale desktop studio of this scope as a solo developer would normally require an entire engineering team and massive backing. With Antigravity and only around £200+ in tokens, I was able to bring NovaStudio Pro from idea to reality on a student budget.
-        </p>
-      </div>
-    </div>
-  </section>
+        <div class="faq-list" data-reveal>
+          <details class="faq" open>
+            <summary>Is this really a one-time £20 payment with no monthly subscription?</summary>
+            <p>
+              Yes. You pay £20 once via Polar.sh and receive a perpetual license key for NovaStudio Pro. Because all rendering, captioning, and phrase searching run locally on your own computer, we don't have to charge you recurring cloud rendering fees.
+            </p>
+          </details>
 
-  <section id="faq">
-    <div class="container">
-      <div class="sec-head is-centered">
-        <div class="sec-kicker">Questions</div>
-        <h2>Frequently Asked Questions</h2>
+          <details class="faq">
+            <summary>Do I need to pay extra for AI features?</summary>
+            <p>
+              No — phrase clipping, local Whisper transcription, Streamer Split, 4K GPU rendering, and the External LLM Prompter (copy/paste with ChatGPT, Claude, or Gemini web) are all £0. If you want 1-click built-in AI Scout, you can plug in your own API key (Gemini, OpenAI, Anthropic, OpenRouter) or run Ollama 100% locally for free.
+            </p>
+          </details>
+
+          <details class="faq">
+            <summary>Can I move my license if I upgrade or switch PCs?</summary>
+            <p>
+              Yes. Just click <strong>Deactivate PC</strong> inside the License menu on your old machine, and you can immediately activate the same key on your new PC.
+            </p>
+          </details>
+
+          <details class="faq">
+            <summary>Does it work offline?</summary>
+            <p>
+              Once activated, your license is cryptographically sealed to your machine with a 14-day offline grace window, so you can edit and render local files even without an internet connection.
+            </p>
+          </details>
+        </div>
       </div>
-      <div class="faq-list">
-        <details class="faq" open>
-          <summary>Is this really a one-time £20 payment with no monthly subscription?</summary>
-          <p>Yes. You pay £20 once via Polar.sh and receive a perpetual license key for NovaStudio Pro. Because all rendering, captioning, and phrase searching run locally on your own computer, we don't have to charge you recurring cloud rendering fees.</p>
-        </details>
-        <details class="faq">
-          <summary>Do I need to pay extra for AI features?</summary>
-          <p>No — phrase clipping, local Whisper transcription, Streamer Split, 4K GPU rendering, and the External LLM Prompter (copy/paste with ChatGPT, Claude, or Gemini web) are all £0. If you want 1-click built-in AI Scout, you can plug in your own API key (Gemini, OpenAI, Anthropic, OpenRouter) or run Ollama 100% locally for free.</p>
-        </details>
-        <details class="faq">
-          <summary>Can I move my license if I upgrade or switch PCs?</summary>
-          <p>Yes. Just click <strong>Deactivate PC</strong> inside the License menu on your old machine, and you can immediately activate the same key on your new PC.</p>
-        </details>
-        <details class="faq">
-          <summary>Does it work offline?</summary>
-          <p>Once activated, your license is cryptographically sealed to your machine with a 14-day offline grace window, so you can edit and render local files even without an internet connection.</p>
-        </details>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer>
     <div class="container foot-inner">
-      <div class="brand" style="font-size:13px">
-        <img src="logo.svg" alt="" width="24" height="24" style="display:block;border-radius:3px" />
+      <a href="#hero" class="brand" style="font-size:14px">
+        <img src="logo.svg" alt="" width="22" height="22" />
         <span>NovaStudio <span class="brand-accent">Pro</span></span>
-      </div>
+      </a>
       <div class="foot-links">
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms &amp; License</a>
@@ -2093,96 +910,10 @@
         <a href="mailto:contact@novastudiopro.tech">contact@novastudiopro.tech</a>
         <a href="mailto:feedback@novastudiopro.tech">feedback@novastudiopro.tech</a>
       </div>
-      <div class="mono" style="font-size:12.5px">© 2026 NovaStudio Pro. Runs 100% locally.</div>
+      <div class="foot-copy">© 2026 NovaStudio Pro. Runs 100% locally.</div>
     </div>
   </footer>
 
-  <script>
-    (function () {
-      var RATES = {
-        GBP: { symbol: '£20', code: 'GBP' },
-        USD: { symbol: '$25', code: 'USD' },
-        EUR: { symbol: '€23', code: 'EUR' },
-        CAD: { symbol: 'CA$35', code: 'CAD' },
-        AUD: { symbol: 'A$39', code: 'AUD' },
-        JPY: { symbol: '¥3,800', code: 'JPY' },
-        INR: { symbol: '₹2,100', code: 'INR' },
-        BRL: { symbol: 'R$149', code: 'BRL' }
-      };
-
-      function detectCurrency() {
-        try {
-          var saved = localStorage.getItem('nova_site_currency');
-          if (saved && RATES[saved]) return saved;
-        } catch (e) {}
-
-        var tz = '';
-        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-        var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''])
-          .map(function (l) { return String(l).toUpperCase(); });
-
-        if (tz.indexOf('Europe/London') === 0 || langs.some(function (l) { return l.indexOf('-GB') !== -1; })) return 'GBP';
-        if (tz.indexOf('Asia/Tokyo') === 0 || langs.some(function (l) { return l.indexOf('JA') === 0; })) return 'JPY';
-        if (tz.indexOf('Asia/Kolkata') === 0 || tz.indexOf('Asia/Calcutta') === 0 || langs.some(function (l) { return l.indexOf('-IN') !== -1; })) return 'INR';
-        if (tz.indexOf('America/Sao_Paulo') === 0 || langs.some(function (l) { return l.indexOf('-BR') !== -1; })) return 'BRL';
-        if (tz.indexOf('Australia/') === 0 || langs.some(function (l) { return l.indexOf('-AU') !== -1; })) return 'AUD';
-        if (tz.indexOf('America/Toronto') === 0 || tz.indexOf('America/Vancouver') === 0 || tz.indexOf('America/Edmonton') === 0 || langs.some(function (l) { return l.indexOf('-CA') !== -1; })) return 'CAD';
-        if (tz.indexOf('Europe/') === 0) return 'EUR';
-        if (tz.indexOf('America/') === 0 || langs.some(function (l) { return l.indexOf('-US') !== -1; })) return 'USD';
-        return 'GBP';
-      }
-
-      function applyCurrency(curr) {
-        var cfg = RATES[curr] || RATES.GBP;
-        document.querySelectorAll('[data-price-short]').forEach(function (el) {
-          el.textContent = cfg.symbol;
-        });
-        document.querySelectorAll('[data-price-code]').forEach(function (el) {
-          el.textContent = cfg.code;
-        });
-        var sel = document.getElementById('currency-select');
-        if (sel) sel.value = cfg.code;
-      }
-
-      applyCurrency(detectCurrency());
-
-      var sel = document.getElementById('currency-select');
-      if (sel) {
-        sel.addEventListener('change', function () {
-          var next = sel.value;
-          try { localStorage.setItem('nova_site_currency', next); } catch (e) {}
-          applyCurrency(next);
-        });
-      }
-
-      function applyLatestVersion(rawTag) {
-        if (!rawTag) return;
-        var tag = String(rawTag).trim();
-        if (!tag) return;
-        if (tag.charAt(0).toLowerCase() !== 'v') tag = 'v' + tag;
-        document.querySelectorAll('[data-latest-version]').forEach(function (el) {
-          el.textContent = tag;
-        });
-      }
-
-      if (typeof fetch === 'function') {
-        fetch('https://api.github.com/repos/zionsky0/NovaStudio-Pro/releases/latest', {
-          headers: { Accept: 'application/vnd.github+json' }
-        })
-          .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-          .then(function (data) {
-            if (data && data.tag_name) applyLatestVersion(data.tag_name);
-          })
-          .catch(function () {
-            fetch('version.json')
-              .then(function (r) { return r.ok ? r.json() : null; })
-              .then(function (data) {
-                if (data && data.version) applyLatestVersion(data.version);
-              })
-              .catch(function () {});
-          });
-      }
-    })();
-  </script>
+  <script src="scripts/app.js" defer></script>
 </body>
 </html>
