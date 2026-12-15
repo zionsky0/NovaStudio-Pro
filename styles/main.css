@@ -335,6 +335,12 @@ summary:focus-visible {
   color: var(--ink-secondary);
 }
 
+.hero-beta-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .hero-beta-dot {
   width: 6px;
   height: 6px;
@@ -1051,6 +1057,15 @@ summary:focus-visible {
    Comparison Table (NovaStudio Pro vs OpusClip)
    ========================================================================== */
 
+.cmp-mobile-hint {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
 .cmp-wrap {
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
@@ -1703,60 +1718,339 @@ footer {
   }
 }
 
-@media (max-width: 640px) {
-  .hero {
-    height: auto;
-    min-height: 92svh;
+@media (max-width: 768px) {
+  :root {
+    --nav-h: 56px;
   }
 
-  .hero-layer {
-    width: 195%;
-    bottom: 6%;
+  .container {
+    padding: 0 18px;
+  }
+
+  .brand {
+    font-size: 14px;
+    gap: 8px;
+  }
+
+  .brand img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .nav-actions .btn-sm {
+    font-size: 12px;
+    padding: 7px 12px;
+  }
+
+  /* Clean 3-Row Mobile Hero: Typography -> Unobstructed Prism Stage -> Conversion Dock */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 235px auto;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    align-content: start;
+    padding-top: var(--nav-h);
+    padding-bottom: 32px;
   }
 
   .hero-sandwich-type {
-    padding-top: 20px;
+    grid-column: 1;
+    grid-row: 1;
+    position: relative;
+    inset: auto;
+    min-width: 0;
+    width: 100%;
+    padding: 18px 18px 8px;
+    transform: none !important;
+    opacity: 1 !important;
   }
 
   .hero-beta-bar {
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 14px;
+    margin-bottom: 16px;
     font-size: 10.5px;
-    padding: 6px 11px;
+    line-height: 1.45;
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .beta-sep {
+    display: none;
+  }
+
+  .hero-beta-msg {
+    text-wrap: balance;
+  }
+
+  .hero-eyebrow {
+    font-size: 9.5px;
+    letter-spacing: 0.05em;
+    gap: 4px 6px;
+    margin-bottom: 12px;
     flex-wrap: wrap;
     justify-content: center;
+    max-width: 100%;
+  }
+
+  .hero-eyebrow > span {
+    white-space: nowrap;
   }
 
   .hero-headline {
-    font-size: clamp(32px, 9.2vw, 44px);
+    font-size: clamp(29px, 8.2vw, 40px);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    max-width: 100%;
+    text-wrap: balance;
   }
 
   .hero-depth-word {
-    font-size: clamp(36px, 12vw, 54px);
-    opacity: 0.55;
+    display: none;
   }
 
+  /* Row 2: Dedicated unobstructed 3D Dark Quartz Prism showcase band */
+  .hero-stage {
+    grid-column: 1;
+    grid-row: 2;
+    position: relative;
+    inset: auto;
+    min-width: 0;
+    width: 100%;
+    height: 235px;
+    overflow: hidden;
+  }
+
+  .hero-stage::before,
+  .hero-stage::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 8;
+    pointer-events: none;
+  }
+
+  .hero-stage::before {
+    top: 0;
+    height: 36px;
+    background: linear-gradient(to bottom, #060709 0%, transparent 100%);
+  }
+
+  .hero-stage::after {
+    bottom: 0;
+    height: 44px;
+    background: linear-gradient(to top, #060709 0%, transparent 100%);
+  }
+
+  .hero-layer {
+    width: 132%;
+    bottom: -10%;
+    transform: translate3d(-50%, 0, 0) !important;
+  }
+
+  .hero-layer--accent {
+    opacity: 0.25;
+  }
+
+  .hero-vignette {
+    display: none;
+  }
+
+  /* Row 3: Clean high-contrast CTA dock below the prism (zero text overlap) */
   .hero-dock {
-    padding-top: 220px;
+    grid-column: 1;
+    grid-row: 3;
+    min-width: 0;
+    width: 100%;
+    margin-top: 0;
+    padding: 8px 18px 0;
+  }
+
+  .hero-dock-inner {
+    width: 100%;
+    gap: 15px;
+  }
+
+  .hero-sub {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink-secondary);
+    text-shadow: none;
+    text-wrap: balance;
   }
 
   .hero-actions {
     width: 100%;
     flex-direction: column;
+    gap: 10px;
   }
 
   .hero-actions .btn {
     width: 100%;
+    padding: 13px 20px;
+  }
+
+  /* Replace orphan wrapping dots with neat architectural micro-chips */
+  .hero-specs {
+    gap: 6px;
+    font-size: 10.5px;
+    margin-top: 2px;
+  }
+
+  .hero-specs .dot,
+  .sources-strip .sep {
+    display: none;
+  }
+
+  .hero-specs span:not(.dot) {
+    padding: 4px 8px;
+    border-radius: var(--radius-xs);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    color: var(--ink-muted);
+  }
+
+  /* Mobile Section Polish */
+  .section {
+    padding: 58px 0;
+  }
+
+  .sec-head {
+    margin-bottom: 30px;
+  }
+
+  .sec-head h2 {
+    font-size: clamp(24px, 7vw, 32px);
+  }
+
+  .sec-sub {
+    font-size: 14.5px;
   }
 
   .hardware-frame {
-    transform: none;
+    transform: none !important;
   }
 
   .hardware-bezel-bar {
-    padding: 10px 14px;
+    padding: 9px 12px;
+    gap: 10px;
+  }
+
+  .bezel-title {
+    font-size: 10.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .bezel-badge {
     display: none;
+  }
+
+  .sources-strip {
+    gap: 6px;
+    margin-top: 18px;
+    font-size: 11px;
+  }
+
+  .sources-strip .src-label {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 2px;
+  }
+
+  .sources-strip span:not(.sep):not(.src-label) {
+    padding: 4px 8px;
+    border-radius: var(--radius-xs);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .prop-stage-card {
+    padding: 18px;
+  }
+
+  .prop-viewport {
+    max-height: 220px;
+  }
+
+  .prop-stage-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .story-step {
+    padding: 20px 18px;
+    opacity: 0.82;
+  }
+
+  .bento-card-inner {
+    padding: 22px 18px;
+    gap: 16px;
+  }
+
+  .cmp-mobile-hint {
+    display: block;
+  }
+
+  .cmp-table thead th,
+  .cmp-table td {
+    padding: 11px 14px;
+    font-size: 13px;
+  }
+
+  .spec-sheet,
+  .step-card {
+    padding: 20px 18px;
+  }
+
+  .spec-rows li {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 10px;
+    font-size: 13.5px;
+  }
+
+  .pricing-box {
+    padding: 22px 18px;
+  }
+
+  .price-cta-row .btn {
+    width: 100%;
+  }
+
+  .dl-card {
+    padding: 16px;
+  }
+
+  .creator-card {
+    padding: 24px 18px;
+    text-align: left;
+  }
+
+  .faq summary {
+    padding: 16px 18px;
+    font-size: 15px;
+  }
+
+  .faq p {
+    padding: 0 18px 18px;
+    font-size: 14px;
+  }
+
+  .foot-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .foot-links {
+    gap: 10px 16px;
   }
 }
 

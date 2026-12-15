@@ -143,9 +143,11 @@
      ------------------------------------------------------------------------ */
   var smoothScrollY = window.scrollY || 0;
   var isMobileViewport = window.innerWidth < 960;
+  var isCompactHero = window.innerWidth <= 768;
 
   window.addEventListener('resize', function () {
     isMobileViewport = window.innerWidth < 960;
+    isCompactHero = window.innerWidth <= 768;
   }, { passive: true });
 
   function clamp(v, min, max) {
@@ -168,8 +170,8 @@
     if (!prefersReducedMotion) {
       var motionScale = isMobileViewport || isCoarsePointer ? 0.35 : 1;
 
-      // A) Hero 4-layer 3D depth parallax + sandwiched typography descent behind lens
-      if (heroEl) {
+      // A) Hero 4-layer 3D depth parallax + sandwiched typography descent behind prism (desktop/tablet)
+      if (heroEl && !isCompactHero) {
         var heroHeight = heroEl.offsetHeight || 860;
         var heroProgress = clamp(smoothScrollY / heroHeight, 0, 1.25);
 
