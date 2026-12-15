@@ -1,10 +1,10 @@
 {
-  "version": "5.1.0",
-  "tag": "v5.1.0",
+  "version": "5.1.1",
+  "tag": "v5.1.1",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.0/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "d20f543c7c528a1fa9fd188af831045e8d58beabb2d0babc46fa0cd81c8eab2e",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.0/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "8349f0d7eee46e9056fd8e921b80eb0d800dcc4224fd4f61daf0843e3ceb943a",
-  "notes": "NovaStudio Pro v5.1.0: Wi-Fi + Tailscale Mobile Companion PWA (/mobile + offline QR pairing), 2027 Dark Quartz Studio & Collapsible Left Rail, Pure-JS YuNet ONNX + Cinema Gimbal & 2-Speaker Podcast Active-Speaker Tracker, GIF/MP3 Archive B-Roll Engine, V2/V3 Overlay Modes, Premiere XMEML Export, Autosaves Separation, and Prompter Find New."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.1/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "0a88ac52f26cf25b8d23caac01b993bff96bb6e1b176b4de6c58d332f5bea83c",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.1/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "98e4ae0e2f2cbe5dd698a4ec8e3e9e72b923157dd5b785c8000f847af11598a7",
+  "notes": "NovaStudio Pro v5.1.1: Pre-populated 250 Trending GIFs + 191 Viral SFX MP3 Library out of the box (with AI mood/role/SFX sidecars), Wi-Fi + Tailscale Mobile Companion PWA (/mobile + offline QR pairing), 2027 Dark Quartz Studio & Collapsible Left Rail, and Pure-JS YuNet ONNX + Cinema Gimbal & 2-Speaker Podcast Tracker."
 }
