@@ -1,10 +1,10 @@
 {
-  "version": "5.0.0",
-  "tag": "v5.0.0",
+  "version": "5.1.0",
+  "tag": "v5.1.0",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.0.0/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "c40182a18e0ce6c445e22a455cbe9c571a746af75bad9ba63a45ab46e060cf18",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.0.0/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "ddc15fd077533c38eb983154b83fe028567da91ee1a333793dcfa134c1072dd4",
-  "notes": "NovaStudio Pro v3 (v5.0.0): Neural YuNet AI Face & Webcam Auto-Detection 2.0, Fast Single-Pass Cached B-Roll & Smooth Layout-Aware Dynamic Zoom (caption-last + -14 LUFS Studio Audio Master), Output Polish Presets, AI Prompter 2.0 with YouTube Heatmap & Render Engine Directing Guide, Story Arc Beat Editor, and 1-Click Published Google/YouTube Sign-In."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.0/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "d20f543c7c528a1fa9fd188af831045e8d58beabb2d0babc46fa0cd81c8eab2e",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.0/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "8349f0d7eee46e9056fd8e921b80eb0d800dcc4224fd4f61daf0843e3ceb943a",
+  "notes": "NovaStudio Pro v5.1.0: Wi-Fi + Tailscale Mobile Companion PWA (/mobile + offline QR pairing), 2027 Dark Quartz Studio & Collapsible Left Rail, Pure-JS YuNet ONNX + Cinema Gimbal & 2-Speaker Podcast Active-Speaker Tracker, GIF/MP3 Archive B-Roll Engine, V2/V3 Overlay Modes, Premiere XMEML Export, Autosaves Separation, and Prompter Find New."
 }
