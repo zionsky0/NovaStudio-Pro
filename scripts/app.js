@@ -13,6 +13,8 @@
      ------------------------------------------------------------------------ */
   var topbar = document.getElementById('topbar');
   var scrollProgressEl = document.getElementById('scroll-progress');
+  var lastScrollY = window.scrollY || 0;
+  var navHidden = false;
 
   /* ------------------------------------------------------------------------
      2. Hero 5-Layer 3D Parallax Showcase Engine (rAF, translate3d only)
@@ -295,9 +297,23 @@
 
     updateCinematic(dt);
 
-    // Topbar glass elevation & prism scroll progress bar
+    // Topbar glass elevation + auto-hide on scroll down / reveal on scroll up
     if (topbar) {
       topbar.classList.toggle('is-scrolled', scrollY > 24);
+      var delta = scrollY - lastScrollY;
+      if (scrollY <= 64) {
+        if (navHidden) {
+          navHidden = false;
+          topbar.classList.remove('is-hidden');
+        }
+      } else if (delta > 6 && !navHidden) {
+        navHidden = true;
+        topbar.classList.add('is-hidden');
+      } else if (delta < -6 && navHidden) {
+        navHidden = false;
+        topbar.classList.remove('is-hidden');
+      }
+      lastScrollY = scrollY;
     }
     if (scrollProgressEl) {
       var docH = Math.max(document.documentElement.scrollHeight - (window.innerHeight || 900), 1);
