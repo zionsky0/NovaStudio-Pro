@@ -1,10 +1,10 @@
 {
-  "version": "5.1.9",
-  "tag": "v5.1.9",
+  "version": "5.1.10",
+  "tag": "v5.1.10",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.9/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "a5d88b245c06fcffa80b040e5bc54b2f7a135153c09dfbb024b49b10021e28a9",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.9/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "9689cfb6b8a96494273cd3a900130a0e26eefb54232975e50f7174a42ae6f504",
-  "notes": "NovaStudio Pro v5.1.9: Full-parity Google Colab GPU rendering (real OpenCV Neural YuNet face detection, Dual-Cam 3-pane, Auto Fullscreen switch, hydrated kinetic ASS captions + Linux fonts, Story Arc stitching, -14 LUFS mastering) and live Google Drive videos inside Vault with HTTP Range streaming & direct Drive -> YouTube uploads."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.10/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "99c22e26a39e41d3693803f0f9234453edb88e6ce53a624b53456cdbc58ff5db",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.10/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "262808d49350ba443494a7f5d0c9b7eb6c5c3665d48dd320212ac3b7a34b8361",
+  "notes": "NovaStudio Pro v5.1.10: Live clip-by-clip Google Drive saving + automatic resume-skip on Colab GPU, plus 1-click zero-browser Google Colab CLI GPU launcher & VM Stop controls."
 }
