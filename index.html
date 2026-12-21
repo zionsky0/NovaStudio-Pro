@@ -23,15 +23,14 @@
   <link rel="icon" type="image/svg+xml" href="logo.svg" />
   <link rel="apple-touch-icon" href="https://novastudiopro.tech/logo.png" />
 
-  <!-- Preload Hero 5-Layer 3D Parallax Assets for instant above-the-fold paint & zero CLS -->
-  <link rel="preload" as="image" type="image/webp" href="assets/studio/hero-z0-backdrop.webp" fetchpriority="high" />
+  <!-- Preload Hero 3D Parallax Assets for instant above-the-fold paint & zero CLS -->
   <link rel="preload" as="image" type="image/webp" href="assets/studio/hero-z2-studio.webp" fetchpriority="high" />
   <link rel="preload" as="image" type="image/webp" href="assets/studio/hero-z4-prism.webp" fetchpriority="high" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles/main.css?v=20261221b" />
+  <link rel="stylesheet" href="styles/main.css?v=20261221c" />
 </head>
 <body>
   <!-- Floating Smoked-Glass Navigation -->
@@ -109,14 +108,10 @@
         </div>
       </div>
 
-      <!-- 5-Layer Pixel-Aligned 3D Parallax Stage (1606x608) -->
+      <!-- 4-Layer Pixel-Aligned 3D Parallax Stage over pure CSS architectural studio backdrop -->
       <div id="hero-parallax-stage" class="hero-parallax-stage" aria-label="NovaStudio Pro 3D layered studio showcase">
+        <div class="hero-stage-floor" aria-hidden="true"></div>
         <div class="hero-parallax-rig" id="hero-parallax-rig">
-          <!-- Z0: Dark Studio Grid & Surface Reflection Backdrop -->
-          <div class="hero-z-layer hero-z0" data-scroll-y="12" data-pointer-x="4" data-pointer-y="3">
-            <img src="assets/studio/hero-z0-backdrop.webp" alt="" width="1606" height="608" fetchpriority="high" decoding="async" />
-          </div>
-
           <!-- Z1: Floating Glass Audio Waveform & Geometric Crystals -->
           <div class="hero-z-layer hero-z1" data-scroll-y="-18" data-pointer-x="-14" data-pointer-y="-9">
             <img src="assets/studio/hero-z1-waveform.webp" alt="Floating glass audio waveform and geometric crystals" width="1606" height="608" fetchpriority="high" decoding="async" />
@@ -888,6 +883,6 @@
     </div>
   </footer>
 
-  <script src="scripts/app.js?v=20261221b" defer></script>
+  <script src="scripts/app.js?v=20261221c" defer></script>
 </body>
 </html>

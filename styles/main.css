@@ -263,6 +263,36 @@ summary:focus-visible {
   isolation: isolate;
 }
 
+/* Pure CSS architectural studio backdrop (inspired by z0: crisp grid + volumetric teal-slate glow) */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(148, 200, 224, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 200, 224, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 76% 68% at 50% 62%, #000 0%, rgba(0, 0, 0, 0.65) 45%, transparent 82%);
+  mask-image: radial-gradient(ellipse 76% 68% at 50% 62%, #000 0%, rgba(0, 0, 0, 0.65) 45%, transparent 82%);
+}
+
+/* Soft volumetric ambient studio lighting across full viewport width */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 58% 42% at 50% 72%, rgba(56, 130, 170, 0.14) 0%, rgba(18, 42, 62, 0.08) 45%, transparent 78%),
+    radial-gradient(ellipse 36% 26% at 24% 68%, rgba(120, 175, 210, 0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 34% 26% at 78% 78%, rgba(160, 195, 235, 0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 52% 28% at 50% 18%, rgba(255, 255, 255, 0.03) 0%, transparent 72%);
+}
+
 .hero-copy {
   position: relative;
   z-index: 10;
@@ -402,7 +432,7 @@ summary:focus-visible {
   opacity: 0.35;
 }
 
-/* 5-Layer Pixel-Aligned 3D Parallax Showcase Stage (Ultrawide, Desktop & Mobile Safe) */
+/* 4-Layer Pixel-Aligned 3D Parallax Showcase Stage over CSS Studio Backdrop */
 .hero-parallax-stage {
   position: relative;
   z-index: 5;
@@ -412,11 +442,36 @@ summary:focus-visible {
   aspect-ratio: 1606 / 608;
   perspective: 1600px;
   overflow: hidden;
-  background: var(--bg);
+  background: transparent;
+}
+
+/* Reflective dark studio floor sheen & subtle hairline horizon beneath the floating app */
+.hero-stage-floor {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: 0;
+  height: 30%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 42% 88% at 50% 100%, rgba(130, 185, 220, 0.14) 0%, rgba(24, 40, 56, 0.08) 42%, transparent 74%),
+    linear-gradient(to top, rgba(16, 26, 38, 0.34) 0%, rgba(10, 16, 24, 0.12) 48%, transparent 100%);
+}
+
+.hero-stage-floor::before {
+  content: "";
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  top: 22%;
+  height: 1px;
+  background: linear-gradient(to right, transparent 0%, rgba(186, 230, 253, 0.14) 35%, rgba(255, 255, 255, 0.18) 50%, rgba(186, 230, 253, 0.14) 65%, transparent 100%);
 }
 
 .hero-parallax-rig {
   position: relative;
+  z-index: 2;
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
@@ -440,21 +495,21 @@ summary:focus-visible {
   display: block;
 }
 
-.hero-z0 { z-index: 1; }
 .hero-z1 { z-index: 2; }
 .hero-z2 { z-index: 3; }
 .hero-z3 { z-index: 4; }
 .hero-z4 { z-index: 5; }
 
-/* Seamless obsidian edge feather on all 4 sides so the 5-layer stage melts invisibly into #060709 */
+/* Soft bottom fade only — keeps the pure CSS grid & glow seamlessly visible at left/right/top */
 .hero-stage-fade {
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16%;
   z-index: 8;
   pointer-events: none;
-  background:
-    linear-gradient(to bottom, #060709 0%, transparent 11%, transparent 86%, #060709 100%),
-    linear-gradient(to right, #060709 0%, transparent 7%, transparent 93%, #060709 100%);
+  background: linear-gradient(to top, #060709 0%, transparent 100%);
 }
 
 /* ==========================================================================
