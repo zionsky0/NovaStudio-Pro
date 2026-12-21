@@ -10,6 +10,7 @@ const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
 const clamp = (v, min, max) => (v < min ? min : v > max ? max : v);
 const lerp = (a, b, t) => a + (b - a) * t;
+const damp = (a, b, lambda, dt) => lerp(a, b, 1 - Math.exp(-lambda * dt));
 const smoothstep = (e0, e1, x) => {
   const t = clamp((x - e0) / (e1 - e0), 0, 1);
   return t * t * (3 - 2 * t);
@@ -693,19 +694,29 @@ function initHero3D() {
   io.observe(heroEl);
 
   const clock = new THREE.Clock();
+  let smoothP = 0;
+  let elapsed = 0;
 
   function renderHero() {
     requestAnimationFrame(renderHero);
-    if (!isVisible) return;
+    if (!isVisible) {
+      clock.getDelta();
+      return;
+    }
 
-    const t = prefersReducedMotion ? 0 : clock.getElapsedTime();
-    mx = lerp(mx, targetMX, 0.06);
-    my = lerp(my, targetMY, 0.06);
+    const dt = Math.min(clock.getDelta(), 0.05);
+    elapsed += prefersReducedMotion ? 0 : dt;
+    const t = elapsed;
+
+    mx = damp(mx, targetMX, 6.5, dt);
+    my = damp(my, targetMY, 6.5, dt);
 
     const vh = window.innerHeight || 900;
     const rect = heroEl.getBoundingClientRect();
     const total = Math.max(heroEl.offsetHeight - vh, 1);
-    const p = prefersReducedMotion ? 0 : clamp(-rect.top / total, 0, 1);
+    const rawP = prefersReducedMotion ? 0 : clamp(-rect.top / total, 0, 1);
+    smoothP = prefersReducedMotion ? rawP : damp(smoothP, rawP, 9.0, dt);
+    const p = smoothP;
 
     // Smooth camera dolly-in on scroll + subtle mouse orbit
     const baseZ = (window.innerWidth < 768) ? 10.6 : 8.9;
@@ -947,20 +958,27 @@ function initStory3D() {
   io.observe(storyEl);
 
   const clock = new THREE.Clock();
+  let elapsed = 0;
 
   function renderStory() {
     requestAnimationFrame(renderStory);
-    if (!isVisible) return;
+    if (!isVisible) {
+      clock.getDelta();
+      return;
+    }
 
-    const t = prefersReducedMotion ? 0 : clock.getElapsedTime();
-    mx = lerp(mx, targetMX, 0.05);
-    my = lerp(my, targetMY, 0.05);
+    const dt = Math.min(clock.getDelta(), 0.05);
+    elapsed += prefersReducedMotion ? 0 : dt;
+    const t = elapsed;
+
+    mx = damp(mx, targetMX, 5.5, dt);
+    my = damp(my, targetMY, 5.5, dt);
 
     const vh = window.innerHeight || 900;
     const rect = storyEl.getBoundingClientRect();
     const total = Math.max(storyEl.offsetHeight - vh, 1);
     const rawSP = clamp(-rect.top / total, 0, 1);
-    smoothSP = prefersReducedMotion ? rawSP : lerp(smoothSP, rawSP, 0.12);
+    smoothSP = prefersReducedMotion ? rawSP : damp(smoothSP, rawSP, 7.5, dt);
 
     // Smooth camera pan across Act 01 (x=-7.6) -> Act 02 (x=0.3) -> Act 03 (x=9.6)
     const camX = lerp(-7.6, 9.6, smoothSP) + mx * 0.45;

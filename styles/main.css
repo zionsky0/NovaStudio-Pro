@@ -2446,8 +2446,9 @@ footer {
 
 [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
-  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
 }
 
 [data-reveal].is-visible {
@@ -2616,9 +2617,11 @@ footer {
   }
 
   .hero-parallax-stage {
-    margin: 22px 0 0;
-    width: 124vw;
+    margin: 18px 0 0;
+    width: 100%;
+    max-width: 100%;
     aspect-ratio: 1606 / 608;
+    overflow: hidden;
   }
 
   .hero-parallax-rig {
@@ -3565,5 +3568,135 @@ footer {
 
   .finale-section {
     min-height: 440px;
+  }
+}
+
+/* ==========================================================================
+   STREAMLINED BUYER LANDING PAGE — Head-to-Head VS Cards & Zero Mobile Overflow
+   ========================================================================== */
+
+html,
+body,
+main {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.sec-cta-link {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+}
+
+.vs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.vs-card {
+  position: relative;
+  padding: 28px 26px;
+  border-radius: var(--radius-md);
+  background: rgba(10, 13, 19, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow: hidden;
+}
+
+.vs-card.is-nova {
+  border-color: rgba(186, 230, 253, 0.24);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 28px 70px -32px rgba(0, 0, 0, 0.92);
+}
+
+.vs-card.is-nova::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, #38bdf8 25%, #34d399 55%, #c4b5fd 85%, transparent 100%);
+}
+
+.vs-card.is-cloud {
+  opacity: 0.78;
+}
+
+.vs-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.vs-head h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.vs-price {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--emerald);
+}
+
+.vs-card.is-cloud .vs-price {
+  color: var(--danger);
+}
+
+.vs-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.vs-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.vs-list strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.vs-ok {
+  color: var(--emerald);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.vs-no {
+  color: var(--danger);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .vs-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .vs-card {
+    padding: 20px 18px;
+  }
+
+  .vs-list li {
+    font-size: 13.5px;
   }
 }

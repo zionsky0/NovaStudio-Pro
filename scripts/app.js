@@ -226,8 +226,10 @@
   var storyChaps = story ? Array.prototype.slice.call(story.querySelectorAll('[data-chap]')) : [];
   var storyBars = story ? Array.prototype.slice.call(story.querySelectorAll('.story-progress span')) : [];
   var storyIdx = 0;
+  var smoothHeroP = 0;
+  var lastFrameTime = performance.now();
 
-  function updateCinematic() {
+  function updateCinematic(dt) {
     var vh = window.innerHeight || 900;
     var vw = window.innerWidth || 1440;
     var motion = prefersReducedMotion ? 0 : 1;
@@ -236,7 +238,9 @@
       var cr = cine.getBoundingClientRect();
       if (cr.bottom > 0) {
         var total = Math.max(cine.offsetHeight - vh, 1);
-        var p = clamp(-cr.top / total, 0, 1) * motion;
+        var rawP = clamp(-cr.top / total, 0, 1) * motion;
+        smoothHeroP = prefersReducedMotion ? rawP : smoothHeroP + (rawP - smoothHeroP) * (1 - Math.exp(-9.0 * dt));
+        var p = smoothHeroP;
         for (var i = 0; i < cineLayers.length; i++) {
           var L = cineLayers[i];
           var mx = parseFloat(L.getAttribute('data-mx')) || 0;
@@ -276,14 +280,20 @@
   }
 
   function updateFrame() {
+    var now = performance.now();
+    var dt = Math.min((now - lastFrameTime) / 1000, 0.05);
+    lastFrameTime = now;
+
     var scrollY = window.scrollY || 0;
-    smoothScrollY += (scrollY - smoothScrollY) * 0.14;
+    var dampFast = 1 - Math.exp(-10 * dt);
+    var dampPtr = 1 - Math.exp(-6.5 * dt);
+    smoothScrollY += (scrollY - smoothScrollY) * dampFast;
     if (Math.abs(scrollY - smoothScrollY) < 0.2) smoothScrollY = scrollY;
 
-    pointerX += (targetPointerX - pointerX) * 0.08;
-    pointerY += (targetPointerY - pointerY) * 0.08;
+    pointerX += (targetPointerX - pointerX) * dampPtr;
+    pointerY += (targetPointerY - pointerY) * dampPtr;
 
-    updateCinematic();
+    updateCinematic(dt);
 
     // Topbar glass elevation & prism scroll progress bar
     if (topbar) {

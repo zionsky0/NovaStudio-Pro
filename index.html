@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles/main.css?v=20261221k" />
+  <link rel="stylesheet" href="styles/main.css?v=20261221l" />
 </head>
 <body>
   <!-- Floating Smoked-Glass Navigation -->
@@ -38,11 +38,11 @@
         <span>NovaStudio <span class="brand-accent">Pro</span></span>
       </a>
       <div class="nav-links">
-        <a href="#workflow">5-Step Mode</a>
-        <a href="#features">Capabilities</a>
+        <a href="#studio">Studio</a>
+        <a href="#features">Features</a>
         <a href="#compare">vs OpusClip</a>
         <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQ</a>
+        <a href="specs.html">All Specs</a>
       </div>
       <div class="nav-actions">
         <a href="https://buy.polar.sh/polar_cl_s8cLxZLGMAfxM5zNZONACW07joNk4EiOHCkw840woL0" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
@@ -55,8 +55,7 @@
 
   <main>
     <!-- ======================================================================
-         SECTION 1: REAL-TIME 3D WEBGL HERO (scroll + mouse parallax)
-         Layers: obsidian studio backdrop → headline → 3D glass prism & light
+         SECTION 1: REAL-TIME 3D WEBGL HERO
          ====================================================================== -->
     <header id="hero" class="cine">
       <div class="cine-sticky">
@@ -73,7 +72,7 @@
 
         <div class="cine-copy" id="cine-copy">
           <p class="cine-sub">
-            Search thousands of YouTube transcripts, stitch AI Story Arcs, track dual facecams and render <strong>4K on your own GPU</strong> — no cloud, no watermarks.
+            AI viral clipping, dual-cam split, kinetic captions &amp; <strong>4K local GPU rendering</strong> — pay once, own forever.
           </p>
           <div class="hero-actions">
             <a href="https://buy.polar.sh/polar_cl_s8cLxZLGMAfxM5zNZONACW07joNk4EiOHCkw840woL0" target="_blank" rel="noopener" class="btn btn-primary">
@@ -96,7 +95,7 @@
     </header>
 
     <!-- ======================================================================
-         SECTION 2: 3D SCROLL STORY — real-time 3D camera pans across 3 acts
+         SECTION 2: 3D SCROLL STORY — 3 visual acts
          ====================================================================== -->
     <section id="story" class="story" aria-label="How NovaStudio Pro works">
       <div class="story-sticky">
@@ -105,19 +104,19 @@
 
         <div class="story-chapters">
           <div class="story-chap is-active" data-chap="0">
-            <span class="story-k">01 — The stream</span>
+            <span class="story-k">01 — Drop anything</span>
             <h2>One 3-hour VOD.</h2>
-            <p>Drop a YouTube link, a whole channel, or a local MP4/MKV. Every word gets indexed with timestamps — straight to your disk.</p>
+            <p>YouTube link, full channel, or local MP4/MKV. Indexed straight to your disk.</p>
           </div>
           <div class="story-chap" data-chap="1">
-            <span class="story-k">02 — The engine</span>
-            <h2>Split by local AI.</h2>
-            <p>Offline Whisper, viral scoring and dual-cam face tracking run on your own GPU or CPU. Nothing is ever uploaded.</p>
+            <span class="story-k">02 — Local AI</span>
+            <h2>Split on your GPU.</h2>
+            <p>Offline Whisper, viral scoring &amp; dual-cam face tracking. Zero cloud uploads.</p>
           </div>
           <div class="story-chap" data-chap="2">
-            <span class="story-k">03 — The output</span>
-            <h2>Dozens of viral shorts.</h2>
-            <p>Story Arcs, kinetic captions and 9:16 reframing, exported in 4K at 8–15× realtime. Ready to post.</p>
+            <span class="story-k">03 — Instant output</span>
+            <h2>Dozens of shorts.</h2>
+            <p>9:16 reframing, captions &amp; Story Arcs — exported in 4K at 8–15× realtime.</p>
           </div>
         </div>
 
@@ -126,41 +125,33 @@
     </section>
 
     <!-- ======================================================================
-         SECTION 3: THE STUDIO — layered product showcase
+         SECTION 3: THE STUDIO — Real 4-Layer Desktop Showcase
          ====================================================================== -->
     <section id="studio" class="hero studio-band">
       <div class="container">
         <div class="sec-head is-centered" data-reveal>
           <div class="sec-kicker">The Studio</div>
-          <h2>Everything happens on your machine.</h2>
-          <p class="sec-sub">Transcript search, AI clip scouting, 9:16 reframing and a full timeline — in one desktop app for Windows and macOS.</p>
+          <h2>Everything runs on your machine.</h2>
+          <p class="sec-sub">One native desktop app for Windows &amp; Apple Silicon.</p>
         </div>
       </div>
 
       <div id="hero-parallax-stage" class="hero-parallax-stage" aria-label="NovaStudio Pro 3D layered studio showcase">
         <div class="hero-stage-floor" aria-hidden="true"></div>
         <div class="hero-parallax-rig" id="hero-parallax-rig">
-          <!-- Z1: Floating Glass Audio Waveform & Geometric Crystals -->
           <div class="hero-z-layer hero-z1" data-scroll-y="-18" data-pointer-x="-14" data-pointer-y="-9">
-            <img src="assets/studio/hero-z1-waveform.webp" alt="Floating glass audio waveform and geometric crystals" width="1606" height="608" fetchpriority="high" decoding="async" />
+            <img src="assets/studio/hero-z1-waveform.webp" alt="Floating glass audio waveform" width="1606" height="608" loading="lazy" decoding="async" />
           </div>
-
-          <!-- Z2: Central NovaStudio Pro Desktop Application Window -->
           <div class="hero-z-layer hero-z2" data-scroll-y="-6" data-pointer-x="-6" data-pointer-y="-4">
-            <img src="assets/studio/hero-z2-studio.webp" alt="NovaStudio Pro desktop application window showing multi-VOD clipper, transcript search and AI clips" width="1606" height="608" fetchpriority="high" decoding="async" />
+            <img src="assets/studio/hero-z2-studio.webp" alt="NovaStudio Pro desktop application window" width="1606" height="608" loading="lazy" decoding="async" />
           </div>
-
-          <!-- Z3: Floating 9:16 Vertical Smartphone Shorts Output -->
           <div class="hero-z-layer hero-z3" data-scroll-y="-24" data-pointer-x="-22" data-pointer-y="-12">
-            <img src="assets/studio/hero-z3-phone.webp" alt="Vertical 9:16 smartphone preview displaying reframed streamer short" width="1606" height="608" fetchpriority="high" decoding="async" />
+            <img src="assets/studio/hero-z3-phone.webp" alt="Vertical 9:16 smartphone short preview" width="1606" height="608" loading="lazy" decoding="async" />
           </div>
-
-          <!-- Z4: Foreground Refractive Glass Prism & Spectrum Beam -->
           <div class="hero-z-layer hero-z4" data-scroll-y="-36" data-pointer-x="-32" data-pointer-y="-16">
-            <img src="assets/studio/hero-z4-prism.webp" alt="Foreground refractive glass prism splitting studio light" width="1606" height="608" fetchpriority="high" decoding="async" />
+            <img src="assets/studio/hero-z4-prism.webp" alt="Foreground refractive glass prism" width="1606" height="608" loading="lazy" decoding="async" />
           </div>
         </div>
-
         <div class="hero-stage-fade" aria-hidden="true"></div>
       </div>
 
@@ -168,338 +159,92 @@
         <div class="studio-telemetry" data-reveal>
           <div class="tele-cell">
             <span class="tele-val">100% Local</span>
-            <span class="tele-lbl">Zero cloud uploads or queues</span>
+            <span class="tele-lbl">Zero uploads or queues</span>
           </div>
           <div class="tele-cell">
             <span class="tele-val">4K · 8–15×</span>
-            <span class="tele-lbl">NVENC / AMF / QSV / VideoToolbox</span>
+            <span class="tele-lbl">NVENC / AMF / VideoToolbox</span>
           </div>
           <div class="tele-cell">
             <span class="tele-val">10,000+ VODs</span>
-            <span class="tele-lbl">Instant word-level phrase index</span>
+            <span class="tele-lbl">Instant phrase search</span>
           </div>
           <div class="tele-cell">
             <span class="tele-val">Win &amp; macOS</span>
-            <span class="tele-lbl">Native desktop + LAN mobile remote</span>
+            <span class="tele-lbl">Desktop + LAN phone remote</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         SECTION 2: 5-STEP GUIDED SIMPLE MODE (INTERACTIVE PRODUCT SHOWCASE)
-         ====================================================================== -->
-    <section id="workflow" class="section workflow-section section-divider">
-      <div class="container">
-        <div class="sec-head is-centered" data-reveal>
-          <div class="sec-kicker">Guided Simple Mode</div>
-          <h2>From 3-Hour VOD to 4K Viral Short in Five Steps.</h2>
-          <p class="sec-sub">
-            Zero learning curve. Click through each step to see how NovaStudio Pro turns raw streams into ready-to-post 9:16 shorts — 100% locally.
-          </p>
-        </div>
-
-        <div class="wf-shell" data-reveal>
-          <!-- Horizontal 5-Step Interactive Tab Bar -->
-          <div class="wf-tabs" role="tablist" aria-label="NovaStudio Pro 5-step workflow">
-            <button type="button" class="wf-tab is-active" role="tab" aria-selected="true" data-wf-tab="0">
-              <span class="wf-tab-num">01</span>
-              <span class="wf-tab-label">Drop Link</span>
-            </button>
-            <button type="button" class="wf-tab" role="tab" aria-selected="false" data-wf-tab="1">
-              <span class="wf-tab-num">02</span>
-              <span class="wf-tab-label">Dual-Cam Split</span>
-            </button>
-            <button type="button" class="wf-tab" role="tab" aria-selected="false" data-wf-tab="2">
-              <span class="wf-tab-num">03</span>
-              <span class="wf-tab-label">Local AI Engine</span>
-            </button>
-            <button type="button" class="wf-tab" role="tab" aria-selected="false" data-wf-tab="3">
-              <span class="wf-tab-num">04</span>
-              <span class="wf-tab-label">Story Arcs</span>
-            </button>
-            <button type="button" class="wf-tab" role="tab" aria-selected="false" data-wf-tab="4">
-              <span class="wf-tab-num">05</span>
-              <span class="wf-tab-label">4K Render</span>
-            </button>
-          </div>
-
-          <!-- Interactive Studio Preview Stage -->
-          <div class="wf-stage">
-            <!-- Panel 01: Drop YouTube Link or Local VODs -->
-            <div class="wf-panel is-active" role="tabpanel" data-wf-panel="0">
-              <div class="wf-info">
-                <div class="wf-kicker">01 / INGEST</div>
-                <h3>Drop a YouTube Link or Local VOD</h3>
-                <p>Paste any single video, full playlist, entire creator channel, or local MP4/MKV file. Word-level transcripts and ad-free 360p fast-scrub proxies index directly on your disk.</p>
-                <div class="wf-tags">
-                  <span>Single VODs</span>
-                  <span>Full Channels (10,000+)</span>
-                  <span>Local MP4 / MKV</span>
-                </div>
-              </div>
-              <div class="wf-ui">
-                <div class="wf-ui-bar">
-                  <span class="wf-ui-dot"></span>
-                  <span>NOVA INGEST · LOCAL DISK</span>
-                  <span class="wf-ui-badge is-live">0.0 MB UPLOADED</span>
-                </div>
-                <div class="wf-input-row">
-                  <span class="wf-input-text">https://youtube.com/watch?v=streamer-vod-3h14m</span>
-                  <span class="wf-input-btn">Loaded ✓</span>
-                </div>
-                <div class="wf-vod-card">
-                  <div class="wf-vod-meta">
-                    <strong>3-Hour Live Stream VOD</strong>
-                    <span>969 transcript lines · 360p scrub cache ready</span>
-                  </div>
-                  <span class="wf-vod-dur">03:14:22</span>
-                </div>
-                <div class="wf-progress-row">
-                  <div class="wf-progress-label"><span>Word-level timestamps indexed</span><strong class="wf-em">100%</strong></div>
-                  <div class="wf-progress-track"><div class="wf-progress-fill" style="width:100%"></div></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Panel 02: Dual-Cam Split -->
-            <div class="wf-panel" role="tabpanel" data-wf-panel="1" hidden>
-              <div class="wf-info">
-                <div class="wf-kicker">02 / STYLE &amp; FRAMING</div>
-                <h3>Pick Style &amp; Dual-Cam Streamer Split</h3>
-                <p>Choose Viral Shorts, Story Arcs, Podcast Gold, or Funny Reactions. Neural YuNet + OpenCV face tracking automatically splits dual streamer facecams above gameplay and switches fullscreen on reactions.</p>
-                <div class="wf-tags">
-                  <span>9:16 &amp; 16:9</span>
-                  <span>3-Pane Dual Cam</span>
-                  <span>Auto Fullscreen Switch</span>
-                </div>
-              </div>
-              <div class="wf-ui">
-                <div class="wf-ui-bar">
-                  <span class="wf-ui-dot"></span>
-                  <span>AUTO-REFRAME · NEURAL YUNET</span>
-                  <span class="wf-ui-badge">9:16 VERTICAL</span>
-                </div>
-                <div class="wf-split-demo">
-                  <div class="wf-phone-mock">
-                    <div class="wf-phone-top">
-                      <div class="wf-cam-box">CAM 1 · TRACKED</div>
-                      <div class="wf-cam-box">CAM 2 · TRACKED</div>
-                    </div>
-                    <div class="wf-phone-game">GAMEPLAY / MAIN FEED (9:16 CROP)</div>
-                  </div>
-                  <div class="wf-mode-list">
-                    <div class="wf-mode is-active"><strong>Viral Shorts</strong><span>15–45s · Fast 3s hooks</span></div>
-                    <div class="wf-mode"><strong>Story Arcs</strong><span>30–75s · Hook → Payoff</span></div>
-                    <div class="wf-mode"><strong>Podcast Gold</strong><span>Standalone insights</span></div>
-                    <div class="wf-mode"><strong>Reactions</strong><span>Auto fullscreen switch</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Panel 03: Local AI Engine -->
-            <div class="wf-panel" role="tabpanel" data-wf-panel="2" hidden>
-              <div class="wf-info">
-                <div class="wf-kicker">03 / LOCAL AI ENGINE</div>
-                <h3>Whisper + Viral Scoring at Zero Credit Cost</h3>
-                <p>Transcribe offline with free local Whisper, scout hooks in under 0.2 seconds with built-in Fast-Scout, copy 1-click into ChatGPT/Gemini, or plug in your own Gemini, Claude, OpenAI, or Ollama model.</p>
-                <div class="wf-tags">
-                  <span>Offline Whisper</span>
-                  <span>Fast-Scout &lt;0.2s</span>
-                  <span>20+ BYOK &amp; Ollama</span>
-                </div>
-              </div>
-              <div class="wf-ui">
-                <div class="wf-ui-bar">
-                  <span class="wf-ui-dot"></span>
-                  <span>VIRAL SCOUT · AUDIO &amp; TRANSCRIPT</span>
-                  <span class="wf-ui-badge is-live">&lt; 0.2s LOCAL</span>
-                </div>
-                <div class="wf-wave-bars" aria-hidden="true">
-                  <span style="height:24%"></span><span style="height:38%"></span><span style="height:28%"></span><span style="height:64%"></span>
-                  <span style="height:92%" class="is-peak"></span><span style="height:78%" class="is-peak"></span><span style="height:46%"></span><span style="height:32%"></span>
-                  <span style="height:22%"></span><span style="height:42%"></span><span style="height:72%" class="is-peak"></span><span style="height:98%" class="is-peak"></span>
-                  <span style="height:84%" class="is-peak"></span><span style="height:50%"></span><span style="height:30%"></span><span style="height:26%"></span>
-                  <span style="height:58%"></span><span style="height:88%" class="is-peak"></span><span style="height:62%"></span><span style="height:36%"></span>
-                </div>
-                <div class="wf-score-rows">
-                  <div class="wf-score-row"><span>02:19 — Insane reaction hook</span><strong class="wf-em">9.7 / 10</strong></div>
-                  <div class="wf-score-row"><span>08:44 — Plot twist comeback</span><strong class="wf-em">9.4 / 10</strong></div>
-                  <div class="wf-score-row"><span>14:12 — Mic-drop punchline</span><strong class="wf-em">9.1 / 10</strong></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Panel 04: Story Arcs -->
-            <div class="wf-panel" role="tabpanel" data-wf-panel="3" hidden>
-              <div class="wf-info">
-                <div class="wf-kicker">04 / STORY ARCS</div>
-                <h3>Stitch Distant Moments into Cohesive Arcs</h3>
-                <p>Unlike single-cut cloud clippers, NovaStudio pulls distant beats together across a 3-hour VOD into a tight Hook → Setup → Payoff narrative while automatically trimming dead air and breath pauses.</p>
-                <div class="wf-tags">
-                  <span>Multi-Beat Stitching</span>
-                  <span>Dead-Air Removal</span>
-                  <span>Instant Loop Preview</span>
-                </div>
-              </div>
-              <div class="wf-ui">
-                <div class="wf-ui-bar">
-                  <span class="wf-ui-dot"></span>
-                  <span>STORY ARC BUILDER · 3 BEATS</span>
-                  <span class="wf-ui-badge is-live">-3.2s DEAD AIR</span>
-                </div>
-                <div class="wf-arc-track">
-                  <div class="wf-arc-beat">
-                    <span class="wf-beat-tag">1. HOOK</span>
-                    <strong>02:19 – 02:36</strong>
-                    <span>Opening tension</span>
-                  </div>
-                  <div class="wf-arc-arrow">→</div>
-                  <div class="wf-arc-beat">
-                    <span class="wf-beat-tag">2. SETUP</span>
-                    <strong>08:44 – 09:01</strong>
-                    <span>Context &amp; stakes</span>
-                  </div>
-                  <div class="wf-arc-arrow">→</div>
-                  <div class="wf-arc-beat is-payoff">
-                    <span class="wf-beat-tag">3. PAYOFF</span>
-                    <strong>14:12 – 14:31</strong>
-                    <span>Viral climax</span>
-                  </div>
-                </div>
-                <div class="wf-vod-card" style="margin-top:14px">
-                  <div class="wf-vod-meta">
-                    <strong>Total Stitched Runtime: 00:53</strong>
-                    <span>Cross-dissolve audio padding · Ready for captions</span>
-                  </div>
-                  <span class="wf-input-btn">+ Queue Arc</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Panel 05: 4K Render -->
-            <div class="wf-panel" role="tabpanel" data-wf-panel="4" hidden>
-              <div class="wf-info">
-                <div class="wf-kicker">05 / HARDWARE RENDER</div>
-                <h3>Render in 4K at 8–15x Speed on Your GPU</h3>
-                <p>Export up to crisp 4K UHD locally via NVENC, AMF, QSV, or Apple VideoToolbox (with full CPU fallback on any laptop), complete with Hormozi kinetic captions, B-Roll overlays, bumpers, and -14 LUFS audio.</p>
-                <div class="wf-tags">
-                  <span>240p Draft → 4K UHD</span>
-                  <span>Kinetic ASS Captions</span>
-                  <span>-14 LUFS Master</span>
-                </div>
-              </div>
-              <div class="wf-ui">
-                <div class="wf-ui-bar">
-                  <span class="wf-ui-dot"></span>
-                  <span>LOCAL GPU EXPORT · 4K UHD</span>
-                  <span class="wf-ui-badge is-live" id="wf-enc-speed">9.4x REALTIME</span>
-                </div>
-                <div class="wf-caption-preview">
-                  THIS CLIP IS <span>VIRAL</span>
-                </div>
-                <div class="wf-encoder-row" role="group" aria-label="Hardware encoder preview">
-                  <button type="button" class="wf-enc-btn is-active" data-enc-speed="9.4x REALTIME">NVENC</button>
-                  <button type="button" class="wf-enc-btn" data-enc-speed="8.2x REALTIME">AMF</button>
-                  <button type="button" class="wf-enc-btn" data-enc-speed="7.6x REALTIME">QSV</button>
-                  <button type="button" class="wf-enc-btn" data-enc-speed="12.6x REALTIME">VideoToolbox</button>
-                  <button type="button" class="wf-enc-btn" data-enc-speed="2.1x CPU FALLBACK">CPU</button>
-                </div>
-                <div class="wf-progress-row" style="margin-top:14px">
-                  <div class="wf-progress-label"><span>24 clips exported · -14 LUFS normalized</span><strong class="wf-em">DONE</strong></div>
-                  <div class="wf-progress-track"><div class="wf-progress-fill" style="width:100%"></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SECTION 4A: LOCAL GPU POWER BENTO GRID
+         SECTION 4: PUNCHY 6-CARD CAPABILITY GRID (Zero walls of text)
          ====================================================================== -->
     <section id="features" class="section section-divider">
       <div class="container">
-        <div class="sec-head" data-reveal>
-          <div class="sec-kicker">Full Suite Capabilities</div>
-          <h2>Everything OpusClip &amp; Premiere Charge Monthly For — Running Locally.</h2>
-          <p class="sec-sub">
-            No cloud upload queues, no per-minute credit anxiety, no artificial watermarks. Your hardware, your files, your speed.
-          </p>
+        <div class="sec-head is-centered" data-reveal>
+          <div class="sec-kicker">Why Creators Switch</div>
+          <h2>Built for speed. Zero monthly limits.</h2>
         </div>
 
         <div class="bento-grid">
-          <article class="bento-card span-7" data-reveal>
+          <article class="bento-card span-6" data-reveal>
             <div class="bento-card-inner">
               <div>
                 <div class="bento-head">
                   <div class="bento-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6M8 8.5h4M8 13.5h3"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
                   </div>
-                  <div class="bento-index">01 / PHRASE ENGINE</div>
+                  <div class="bento-index">01 / SEARCH</div>
                 </div>
-                <h3>10,000-Video Local Phrase Scanner</h3>
-                <p>
-                  Load entire YouTube channels (up to 10,000 videos) and search across hundreds of 3-hour transcripts in milliseconds with exact word-level timestamps and smart sentence snapping.
-                </p>
+                <h3>10,000-VOD Phrase Scanner</h3>
+                <p>Search entire YouTube channels in milliseconds and jump straight to exact word-level cuts.</p>
               </div>
-              <div class="bento-metric">Up to 10,000 indexed VODs · Exact word-level timecode snapping</div>
             </div>
           </article>
 
-          <article class="bento-card span-5" data-reveal>
+          <article class="bento-card span-6" data-reveal>
             <div class="bento-card-inner">
               <div>
                 <div class="bento-head">
                   <div class="bento-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
                   </div>
-                  <div class="bento-index">02 / 4K HARDWARE</div>
+                  <div class="bento-index">02 / 4K GPU</div>
                 </div>
-                <h3>8–15x Local GPU Rendering</h3>
-                <p>
-                  Direct stream-seeking + NVIDIA NVENC, AMD AMF, Intel QSV, and Apple VideoToolbox encoding renders clips at 8–15x realtime — from instant 240p drafts up to crisp 4K UHD.
-                </p>
+                <h3>8–15× Local 4K Rendering</h3>
+                <p>Hardware-accelerated NVENC, AMF, QSV &amp; VideoToolbox exports with full CPU fallback.</p>
               </div>
-              <div class="bento-metric">NVENC / AMF / QSV / VideoToolbox · Full CPU fallback</div>
             </div>
           </article>
 
-          <article class="bento-card span-5" data-reveal>
+          <article class="bento-card span-6" data-reveal>
             <div class="bento-card-inner">
               <div>
                 <div class="bento-head">
                   <div class="bento-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="18" height="7" rx="1"/></svg>
                   </div>
-                  <div class="bento-index">03 / NEURAL VISION</div>
+                  <div class="bento-index">03 / DUAL-CAM</div>
                 </div>
-                <h3>AI Dual-Cam Streamer Split &amp; Face Tracking</h3>
-                <p>
-                  Neural YuNet + OpenCV auto-detects 1 or 2+ streamer facecams, places dual cams side-by-side above gameplay in 9:16, and auto-switches fullscreen when a reaction takes over.
-                </p>
+                <h3>AI Streamer Split &amp; Face Track</h3>
+                <p>Auto-frames dual facecams above gameplay in 9:16 and switches fullscreen on reactions.</p>
               </div>
-              <div class="bento-metric">Dual-cam 3-pane layout · Automatic full-frame switch</div>
             </div>
           </article>
 
-          <article class="bento-card span-7" data-reveal>
+          <article class="bento-card span-6" data-reveal>
             <div class="bento-card-inner">
               <div>
                 <div class="bento-head">
                   <div class="bento-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6M4 12h16M4 17h10"/><circle cx="17" cy="7" r="2"/><circle cx="19" cy="17" r="2"/></svg>
                   </div>
-                  <div class="bento-index">04 / POLISH &amp; ARCS</div>
+                  <div class="bento-index">04 / STORY ARCS</div>
                 </div>
-                <h3>Styled Kinetic Captions, Story Arcs &amp; B-Roll</h3>
-                <p>
-                  Hormozi-style word-by-word ASS captions, dead-air breath-padded trimming, single-pass cached B-Roll &amp; SFX cues, smooth dynamic zoom, and custom Intro / Mid-Roll / Outro channel bumpers.
-                </p>
+                <h3>Story Arcs &amp; Kinetic Captions</h3>
+                <p>Stitches distant Hook → Payoff beats, trims dead air, and burns Hormozi-style captions.</p>
               </div>
-              <div class="bento-metric">Custom ASS typography · Auto-stitched 3–6 beat arcs · -14 LUFS</div>
             </div>
           </article>
 
@@ -508,16 +253,13 @@
               <div>
                 <div class="bento-head">
                   <div class="bento-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H4z"/><path d="M8 20h8M12 16v4"/><path d="m10 9 5 2-5 2V9z"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H4z"/><path d="M8 20h8M12 16v4"/></svg>
                   </div>
-                  <div class="bento-index">05 / PRO NLE HANDOFF</div>
+                  <div class="bento-index">05 / PRO EXPORT</div>
                 </div>
-                <h3>Premiere <code>.EDL</code> &amp; DaVinci <code>.FCPXML</code> Export</h3>
-                <p>
-                  Export frame-accurate timelines directly into Adobe Premiere Pro or DaVinci Resolve, edit on the built-in multi-track NLE, or schedule uploads across multiple channels via the YouTube Hub.
-                </p>
+                <h3>Premiere .EDL &amp; DaVinci .FCPXML</h3>
+                <p>Export frame-accurate timelines directly to your NLE or edit on the built-in timeline.</p>
               </div>
-              <div class="bento-metric">Frame-accurate .EDL &amp; .FCPXML · Multi-channel YouTube Hub</div>
             </div>
           </article>
 
@@ -526,36 +268,36 @@
               <div>
                 <div class="bento-head">
                   <div class="bento-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="1.5"/><path d="M11 17h2"/><path d="M4 9a8 8 0 0 1 0 6M20 9a8 8 0 0 0 0 6"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="1.5"/><path d="M11 17h2"/></svg>
                   </div>
-                  <div class="bento-index">06 / REMOTE CONTROL</div>
+                  <div class="bento-index">06 / REMOTE</div>
                 </div>
-                <h3>LAN &amp; Tailscale Remote Mobile Studio</h3>
-                <p>
-                  Control your home workstation's GPU directly from your iPhone or Android over LAN or Tailscale — queue VODs, review Story Arcs, and fire 4K renders from anywhere.
-                </p>
+                <h3>Phone Remote Over LAN</h3>
+                <p>Queue VODs and fire 4K renders on your home GPU right from your iPhone or Android.</p>
               </div>
-              <div class="bento-metric">Zero cloud middleman · Remote GPU control from any phone</div>
             </div>
           </article>
+        </div>
+
+        <div class="sec-cta-link" data-reveal>
+          <a href="specs.html" class="btn btn-secondary">
+            Explore 5-Step Mode &amp; Full Specs →
+          </a>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         SECTION 4B: NOVASTUDIO PRO VS OPUSCLIP COMPARISON
+         SECTION 5: HEAD-TO-HEAD VS OPUSCLIP (Zero horizontal scroll on mobile)
          ====================================================================== -->
     <section id="compare" class="section section-divider">
       <div class="container">
-        <div class="sec-head" data-reveal>
-          <div class="sec-kicker">Side-by-Side Specification Sheet</div>
+        <div class="sec-head is-centered" data-reveal>
+          <div class="sec-kicker">Stop Paying Every Month</div>
           <h2>NovaStudio Pro vs. OpusClip</h2>
-          <p class="sec-sub">
-            Everything OpusClip charges you $19–$29 every single month for — plus an entire suite of local power-creator tools OpusClip cannot do.
-          </p>
         </div>
 
-        <!-- Optical 3-Year Cost Comparison Strip -->
+        <!-- Visual 3-Year Cost Comparison Strip -->
         <div class="cost-strip" data-reveal>
           <div class="cost-row is-nova">
             <div class="cost-meta">
@@ -577,234 +319,60 @@
           </div>
         </div>
 
-        <!-- Category Filter Bar -->
-        <div class="cmp-filters" role="tablist" aria-label="Filter specification categories" data-reveal>
-          <button type="button" class="cmp-filter is-active" data-cmp-filter="all" role="tab" aria-selected="true">All Specs</button>
-          <button type="button" class="cmp-filter" data-cmp-filter="1" role="tab" aria-selected="false">01 Pricing &amp; Speed</button>
-          <button type="button" class="cmp-filter" data-cmp-filter="2" role="tab" aria-selected="false">02 Core AI</button>
-          <button type="button" class="cmp-filter" data-cmp-filter="3" role="tab" aria-selected="false">03 NovaStudio Exclusives</button>
-          <button type="button" class="cmp-filter" data-cmp-filter="4" role="tab" aria-selected="false">04 Free Tier</button>
+        <!-- Clean 2-Column Knockout Cards (Stacks cleanly on mobile, zero horizontal scroll) -->
+        <div class="vs-grid" data-reveal>
+          <div class="vs-card is-nova">
+            <div class="vs-head">
+              <h3>NovaStudio Pro</h3>
+              <span class="vs-price"><span data-price-short>£20</span> once</span>
+            </div>
+            <ul class="vs-list">
+              <li><span class="vs-ok">✓</span><span><strong>Unlimited clips &amp; minutes</strong> on your own GPU</span></li>
+              <li><span class="vs-ok">✓</span><span><strong>4K UHD exports</strong> at 8–15× realtime</span></li>
+              <li><span class="vs-ok">✓</span><span><strong>10,000-VOD search</strong>, Dual-Cam Split &amp; Story Arcs</span></li>
+              <li><span class="vs-ok">✓</span><span><strong>100% private &amp; offline</strong> — free local Whisper</span></li>
+              <li><span class="vs-ok">✓</span><span><strong>.EDL &amp; .FCPXML</strong> + bring any AI (or free Ollama)</span></li>
+            </ul>
+          </div>
+
+          <div class="vs-card is-cloud">
+            <div class="vs-head">
+              <h3>OpusClip Pro</h3>
+              <span class="vs-price">$19–$29/mo</span>
+            </div>
+            <ul class="vs-list">
+              <li><span class="vs-no">✕</span><span><strong>$180–$348+/year</strong> recurring credit limits</span></li>
+              <li><span class="vs-no">✕</span><span><strong>1080p cloud queue</strong> with upload wait times</span></li>
+              <li><span class="vs-no">✕</span><span>Single video at a time — no Dual-Cam or Story Arcs</span></li>
+              <li><span class="vs-no">✕</span><span>Cloud servers required — burns paid credits</span></li>
+              <li><span class="vs-no">✕</span><span>Locked to Opus's AI — no local GPU engine</span></li>
+            </ul>
+          </div>
         </div>
 
-        <div class="cmp-mobile-hint" aria-hidden="true">← Swipe table horizontally to compare →</div>
-        <div class="cmp-wrap" data-reveal>
-          <div class="cmp-scroll">
-            <table class="cmp-table">
-              <thead>
-                <tr>
-                  <th style="width:44%">Feature / Capability</th>
-                  <th class="col-nova" style="width:28%">NovaStudio Pro (<span data-price-short>£20</span> Once)</th>
-                  <th style="width:28%">OpusClip ($19–$29+/mo)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="cmp-cat" data-cmp-cat="1"><td colspan="3">01. Pricing, Speed &amp; Ownership</td></tr>
-                <tr data-cmp-cat="1">
-                  <td>Pricing Model</td>
-                  <td class="col-nova"><span class="cmp-yes"><span data-price-short>£20</span> one-time</span> · Own forever</td>
-                  <td><span class="cmp-no">$180–$348+ / year</span> subscription</td>
-                </tr>
-                <tr data-cmp-cat="1">
-                  <td>Monthly Clip / Minute Limits</td>
-                  <td class="col-nova"><span class="cmp-yes">Unlimited</span> (runs on your hardware)</td>
-                  <td><span class="cmp-warn">Capped monthly credits</span> (150–300 min)</td>
-                </tr>
-                <tr data-cmp-cat="1">
-                  <td>Max Export Quality &amp; Speed</td>
-                  <td class="col-nova"><span class="cmp-yes">4K UHD (240p → 2160p)</span> · 8–15x GPU</td>
-                  <td>1080p cloud queue (upload wait times)</td>
-                </tr>
-                <tr data-cmp-cat="1">
-                  <td>Works Offline &amp; Private (Zero Cloud Uploads)</td>
-                  <td class="col-nova"><span class="cmp-yes">Yes</span> · 100% local files</td>
-                  <td><span class="cmp-no">No</span> · Cloud servers required</td>
-                </tr>
-
-                <tr class="cmp-cat" data-cmp-cat="2"><td colspan="3">02. Core AI Clipping (Everything Opus Has — Matched Locally)</td></tr>
-                <tr data-cmp-cat="2">
-                  <td>AI Viral Clip Detection &amp; Virality Scoring</td>
-                  <td class="col-nova"><span class="cmp-yes">Yes</span> · Multi-Stage Cascade AI</td>
-                  <td><span class="cmp-yes">Yes</span></td>
-                </tr>
-                <tr data-cmp-cat="2">
-                  <td>Hormozi-Style Kinetic Word-by-Word Captions</td>
-                  <td class="col-nova"><span class="cmp-yes">Yes</span> · Custom ASS styles &amp; fonts</td>
-                  <td><span class="cmp-yes">Yes</span></td>
-                </tr>
-                <tr data-cmp-cat="2">
-                  <td>Smart 9:16 Auto-Reframe &amp; Face Tracking</td>
-                  <td class="col-nova"><span class="cmp-yes">Yes</span> · Neural YuNet + OpenCV</td>
-                  <td><span class="cmp-yes">Yes</span></td>
-                </tr>
-                <tr data-cmp-cat="2">
-                  <td>AI B-Roll Overlays &amp; Sound Effects</td>
-                  <td class="col-nova"><span class="cmp-yes">Yes</span> · 5 GPU treatments + SFX</td>
-                  <td><span class="cmp-yes">Yes</span> (Pro tier)</td>
-                </tr>
-                <tr data-cmp-cat="2">
-                  <td>Premiere Pro / DaVinci Resolve Timeline Export</td>
-                  <td class="col-nova"><span class="cmp-yes">Yes</span> · .EDL &amp; .FCPXML</td>
-                  <td><span class="cmp-yes">Yes</span> (Pro tier only)</td>
-                </tr>
-                <tr data-cmp-cat="2">
-                  <td>YouTube Upload &amp; Release Calendar</td>
-                  <td class="col-nova"><span class="cmp-yes">Yes</span> · Multi-Channel YouTube Hub</td>
-                  <td><span class="cmp-yes">Yes</span> (Pro tier only)</td>
-                </tr>
-
-                <tr class="cmp-cat" data-cmp-cat="3"><td colspan="3">03. Exclusive to NovaStudio Pro (Things OpusClip Cannot Do)</td></tr>
-                <tr data-cmp-cat="3">
-                  <td>Search Across Entire Channels (up to 10,000 VODs)</td>
-                  <td class="col-nova"><span class="cmp-yes">Instant</span> · Exact word-level phrase cuts</td>
-                  <td><span class="cmp-no">No</span> (single video at a time)</td>
-                </tr>
-                <tr data-cmp-cat="3">
-                  <td>AI Dual-Cam Streamer Split (3-Pane + Auto Fullscreen)</td>
-                  <td class="col-nova"><span class="cmp-yes">Yes</span> · Dual facecams + gameplay</td>
-                  <td><span class="cmp-no">No</span></td>
-                </tr>
-                <tr data-cmp-cat="3">
-                  <td>Multi-Clip Macro Story Arcs (Stitches Distant Beats)</td>
-                  <td class="col-nova"><span class="cmp-yes">Yes</span> · Auto-stitched 3–6 beat arcs</td>
-                  <td><span class="cmp-no">No</span> (contiguous cuts only)</td>
-                </tr>
-                <tr data-cmp-cat="3">
-                  <td>Full YouTube Channel &amp; Local MP4/MKV Support</td>
-                  <td class="col-nova"><span class="cmp-yes">Yes</span> · Any YouTube video, playlist &amp; local file</td>
-                  <td><span class="cmp-warn">Limited</span> (single video / cloud upload)</td>
-                </tr>
-                <tr data-cmp-cat="3">
-                  <td>360p Ad-Free Local Fast-Scrub Proxy Cache</td>
-                  <td class="col-nova"><span class="cmp-yes">Yes</span> · Zero buffering or ad interruptions</td>
-                  <td><span class="cmp-no">No</span></td>
-                </tr>
-                <tr data-cmp-cat="3">
-                  <td>Free Local Whisper AI Transcription</td>
-                  <td class="col-nova"><span class="cmp-yes">£0 Forever</span> · Works on any URL</td>
-                  <td><span class="cmp-no">Burns paid credits</span></td>
-                </tr>
-                <tr data-cmp-cat="3">
-                  <td>Bring Your Own AI (Gemini, GPT, Claude, Free Ollama)</td>
-                  <td class="col-nova"><span class="cmp-yes">20+ Models</span> + Free External Prompter</td>
-                  <td><span class="cmp-no">Locked to Opus's AI</span></td>
-                </tr>
-                <tr data-cmp-cat="3">
-                  <td>Custom Intro / Mid-Roll / Outro Channel Bumpers</td>
-                  <td class="col-nova"><span class="cmp-yes">Yes</span> · Auto-prepended/appended</td>
-                  <td><span class="cmp-no">No</span></td>
-                </tr>
-                <tr data-cmp-cat="3">
-                  <td>Embedded MP4 Quotes, Ad-Safe Descriptions &amp; Batch Index</td>
-                  <td class="col-nova"><span class="cmp-yes">Yes</span> · Auto-saved per clip</td>
-                  <td><span class="cmp-no">No</span></td>
-                </tr>
-                <tr data-cmp-cat="3">
-                  <td>Full Multi-Track NLE Timeline (Razor Split, V2 Overlays)</td>
-                  <td class="col-nova"><span class="cmp-yes">Yes</span> · Built-in non-linear editor</td>
-                  <td><span class="cmp-warn">Basic text trimmer only</span></td>
-                </tr>
-                <tr data-cmp-cat="3">
-                  <td>LAN &amp; Tailscale Remote Mobile Studio (Phone Anywhere)</td>
-                  <td class="col-nova"><span class="cmp-yes">Yes</span> · Control your PC GPU from iPhone/Android</td>
-                  <td><span class="cmp-no">No</span> (no local GPU server)</td>
-                </tr>
-
-                <tr class="cmp-cat" data-cmp-cat="4"><td colspan="3">04. Included 100% Free — Even Without a License Key</td></tr>
-                <tr data-cmp-cat="4">
-                  <td>Built-in Local Fast-Scout AI</td>
-                  <td class="col-nova"><span class="cmp-yes">$0 · &lt;0.2s</span> · 1 video at a time (Unlimited in Pro)</td>
-                  <td><span class="cmp-no">Paid credits only</span></td>
-                </tr>
-                <tr data-cmp-cat="4">
-                  <td>Free External AI Clip Prompter (ChatGPT / Gemini / Claude)</td>
-                  <td class="col-nova"><span class="cmp-yes">1-Click Copy &amp; Paste</span> · Zero API cost</td>
-                  <td><span class="cmp-no">No</span></td>
-                </tr>
-                <tr data-cmp-cat="4">
-                  <td>Free Local Whisper Transcription &amp; 360p Fast-Scrub Cache</td>
-                  <td class="col-nova"><span class="cmp-yes">100% Free &amp; Offline</span> · Ad-free proxy</td>
-                  <td><span class="cmp-no">No</span></td>
-                </tr>
-                <tr data-cmp-cat="4">
-                  <td>Playlist / Channel Queue &amp; Queue Search</td>
-                  <td class="col-nova"><span class="cmp-yes">Capped batch in Free</span> · Unlimited in Pro</td>
-                  <td><span class="cmp-warn">Single video / capped</span></td>
-                </tr>
-                <tr data-cmp-cat="4">
-                  <td>Local GPU &amp; CPU Rendering + NLE Export</td>
-                  <td class="col-nova"><span class="cmp-yes">Up to 1080p in Free</span> · 4K UHD &amp; batch in Pro</td>
-                  <td><span class="cmp-warn">Watermarked / capped</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        <div class="sec-cta-link" data-reveal>
+          <a href="specs.html#compare" class="btn btn-secondary">
+            See full 25-point specification sheet →
+          </a>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         SYSTEM REQUIREMENTS
-         ====================================================================== -->
-    <section id="requirements" class="section section-divider">
-      <div class="container">
-        <div class="sec-head" data-reveal>
-          <div class="sec-kicker">Hardware &amp; Compatibility</div>
-          <h2>System Requirements</h2>
-          <p class="sec-sub">
-            Runs smoothly on everyday laptops — and flies at 8–15x realtime on dedicated GPUs or Apple Silicon.
-          </p>
-        </div>
-
-        <div class="req-grid">
-          <div class="spec-sheet" data-reveal>
-            <div class="spec-sheet-head">
-              <h3>Minimum Requirements</h3>
-              <span class="spec-tag">Runs Great</span>
-            </div>
-            <ul class="spec-rows">
-              <li><span class="spec-k">OS</span><span>Windows 10/11 (64-bit) or macOS 13+ (Apple Silicon M1+)</span></li>
-              <li><span class="spec-k">CPU</span><span>4-core modern processor (Intel i5 / Ryzen 5 / Apple M1)</span></li>
-              <li><span class="spec-k">RAM</span><span>8 GB system memory</span></li>
-              <li><span class="spec-k">GPU</span><span><strong>None required.</strong> Works on any CPU (slower than GPU, but runs on any laptop/PC)</span></li>
-              <li><span class="spec-k">Storage</span><span>2 GB free disk space (for app + FFmpeg + yt-dlp)</span></li>
-            </ul>
-          </div>
-
-          <div class="spec-sheet is-rec" data-reveal>
-            <div class="spec-sheet-head">
-              <h3>Recommended (4K &amp; Multi-VOD)</h3>
-              <span class="spec-tag">8–15x GPU Speed</span>
-            </div>
-            <ul class="spec-rows">
-              <li><span class="spec-k">OS</span><span>Windows 11 (64-bit) or macOS 14+ (Apple Silicon M2/M3/M4)</span></li>
-              <li><span class="spec-k">CPU</span><span>8-core+ processor (for fast local Whisper &amp; phrase scanning)</span></li>
-              <li><span class="spec-k">RAM</span><span>16 GB+ system memory (great for 3,000+ VOD queues)</span></li>
-              <li><span class="spec-k">GPU</span><span>NVIDIA RTX (NVENC), AMD RX (AMF), or Apple Silicon (VideoToolbox)</span></li>
-              <li><span class="spec-k">Storage</span><span>NVMe SSD with 20 GB+ free (Vault renders &amp; 360p scrub cache)</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SECTION 5: PRICING, DOWNLOADS, SETUP, CREATOR NOTE & FAQ
+         SECTION 6: PRICING & FREE DOWNLOAD
          ====================================================================== -->
     <section id="pricing" class="section section-divider">
       <div class="container">
         <div class="sec-head is-centered" data-reveal>
-          <div class="sec-kicker">Simple Perpetual Pricing</div>
-          <h2>Pay <span data-price-short>£20</span> Once. Own It Forever.</h2>
-          <p class="sec-sub">
-            No recurring monthly fees. No credit anxiety. Unlock the full local studio permanently with instant Polar.sh multi-currency licensing.
-          </p>
+          <div class="sec-kicker">One-Time License</div>
+          <h2>Pay <span data-price-short>£20</span> once. Own it forever.</h2>
         </div>
 
         <div class="pricing-box" data-reveal>
           <div class="price-top">
             <div>
               <h3>NovaStudio Pro Lifetime</h3>
-              <p>Full desktop studio for Windows &amp; macOS with free updates and offline grace.</p>
+              <p>Windows 10/11 &amp; macOS Apple Silicon · Free updates.</p>
             </div>
             <div class="price-right">
               <div class="price-amount">
@@ -812,7 +380,7 @@
                 <span class="price-period">ONCE · LIFETIME</span>
               </div>
               <label class="currency-picker" for="currency-select">
-                <span>Est. Currency:</span>
+                <span>Currency:</span>
                 <select id="currency-select" aria-label="Display currency">
                   <option value="GBP">GBP (£20)</option>
                   <option value="USD">USD ($25)</option>
@@ -828,22 +396,20 @@
           </div>
 
           <ul class="price-list">
-            <li><span class="chk">+</span><span>Unlimited multi-channel &amp; playlist phrase clipping</span></li>
-            <li><span class="chk">+</span><span>4K local GPU rendering (NVENC / AMF / QSV / VideoToolbox)</span></li>
-            <li><span class="chk">+</span><span>YouTube videos, playlists, channels &amp; local MP4/MKV files</span></li>
-            <li><span class="chk">+</span><span>AI Streamer Split &amp; Dual-Cam Face Detection</span></li>
-            <li><span class="chk">+</span><span>Free Local Whisper Transcription + 360p Fast Scrub Cache</span></li>
-            <li><span class="chk">+</span><span>BYOK AI (Gemini / OpenAI / Claude / Free Ollama)</span></li>
-            <li><span class="chk">+</span><span>Premiere Pro (.EDL) &amp; DaVinci Resolve (.FCPXML) exports</span></li>
-            <li><span class="chk">+</span><span>Activate &amp; move license between your machines anytime</span></li>
+            <li><span class="chk">+</span><span>Unlimited 4K local GPU &amp; CPU exports</span></li>
+            <li><span class="chk">+</span><span>10,000-VOD channel &amp; local file search</span></li>
+            <li><span class="chk">+</span><span>Dual-Cam Streamer Split &amp; Story Arcs</span></li>
+            <li><span class="chk">+</span><span>Free local Whisper + BYOK / Ollama AI</span></li>
+            <li><span class="chk">+</span><span>Premiere (.EDL) &amp; DaVinci (.FCPXML)</span></li>
+            <li><span class="chk">+</span><span>Move license between your PCs anytime</span></li>
           </ul>
 
           <div class="price-cta-row">
             <a href="https://buy.polar.sh/polar_cl_s8cLxZLGMAfxM5zNZONACW07joNk4EiOHCkw840woL0" target="_blank" rel="noopener" class="btn btn-primary">
-              Buy Lifetime License Key — <span data-price-short>£20</span>
+              Buy Lifetime License — <span data-price-short>£20</span>
             </a>
             <p class="polar-note">
-              Instant <code>NOVA-...</code> license key delivery powered by Polar.sh (Card &amp; Apple Pay · approx. <span data-price-short>£20</span> <span data-price-code>GBP</span>)
+              Instant <code>NOVA-...</code> key via Polar.sh (Card &amp; Apple Pay · approx. <span data-price-short>£20</span> <span data-price-code>GBP</span>)
             </p>
           </div>
 
@@ -851,16 +417,16 @@
             <div class="dl-head">
               <div>
                 <div class="dl-version">Latest Build · <span data-latest-version>v5.1.14</span></div>
-                <h4>Download &amp; Try for Free Yourself</h4>
+                <h4>Download Free</h4>
               </div>
-              <span class="dl-note">Install &amp; explore the studio first — activate your Polar key anytime inside the app.</span>
+              <span class="dl-note">Includes free local clipping up to 1080p — unlock 4K Pro anytime.</span>
             </div>
 
             <div class="dl-grid">
               <a href="https://github.com/zionsky0/NovaStudio-Pro/releases/latest/download/NovaStudio-Pro-Setup.exe" class="dl-card">
                 <div>
-                  <div class="dl-title">Windows 10 / 11 Installer (.exe)</div>
-                  <div class="dl-sub">1-Click Setup · Desktop &amp; Tray App · FFmpeg &amp; yt-dlp included</div>
+                  <div class="dl-title">Windows 10 / 11 (.exe)</div>
+                  <div class="dl-sub">1-Click Setup · FFmpeg &amp; yt-dlp bundled</div>
                 </div>
                 <span class="dl-ext">SETUP.EXE</span>
               </a>
@@ -868,14 +434,14 @@
               <a href="https://github.com/zionsky0/NovaStudio-Pro/releases/latest/download/NovaStudio-Pro-macOS-AppleSilicon.zip" class="dl-card">
                 <div>
                   <div class="dl-title">macOS Apple Silicon (M1–M4)</div>
-                  <div class="dl-sub">Single .app Bundle · Menu Bar App + VideoToolbox GPU</div>
+                  <div class="dl-sub">Native .app · VideoToolbox GPU</div>
                 </div>
                 <span class="dl-ext">APP.ZIP</span>
               </a>
             </div>
 
             <p class="dl-all">
-              Download &amp; try the studio free — or inspect release notes and SHA-256 checksums at
+              <a href="specs.html#requirements">System requirements &amp; install guide</a> ·
               <a href="https://github.com/zionsky0/NovaStudio-Pro/releases/latest" target="_blank" rel="noopener">GitHub Releases (<span data-latest-version>v5.1.14</span>) →</a>
             </p>
           </div>
@@ -883,90 +449,52 @@
       </div>
     </section>
 
-    <section id="how-it-works" class="section section-divider">
-      <div class="container">
-        <div class="sec-head" data-reveal>
-          <div class="sec-kicker">Up &amp; Running in 60 Seconds</div>
-          <h2>How It Works</h2>
-        </div>
-
-        <div class="steps-grid">
-          <div class="step-card" data-reveal>
-            <div class="step-num">01 / INSTALL</div>
-            <h3>Download &amp; Try Free</h3>
-            <p>
-              Run <code>NovaStudio-Pro-Setup.exe</code> on Windows (or drag <code>NovaStudio Pro.app</code> to Applications on Mac) to explore the full studio UI locally. <em>Note:</em> We're still completing code-signing verification, so Windows/macOS may flag it as unverified — it's 100% clean (feel free to scan it yourself). Click <strong>More info → Run anyway</strong> on Windows, or <strong>Right-click → Open</strong> once on macOS.
-            </p>
-          </div>
-
-          <div class="step-card" data-reveal>
-            <div class="step-num">02 / UNLOCK</div>
-            <h3>Get Your Lifetime Key</h3>
-            <p>
-              Ready to render 4K &amp; unlimited batch exports? Complete the one-time £20 checkout on Polar.sh. Your personal <code>NOVA-...</code> license key appears immediately on screen and in your email.
-            </p>
-          </div>
-
-          <div class="step-card" data-reveal>
-            <div class="step-num">03 / RENDER</div>
-            <h3>Paste Key &amp; Start Clipping</h3>
-            <p>
-              Paste your Polar license key inside the app to unlock Pro Lifetime permanently — and get automatic in-app notifications whenever a new build drops on this website.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    <!-- ======================================================================
+         SECTION 7: 3 QUICK BUYER FAQs
+         ====================================================================== -->
     <section id="faq" class="section section-divider">
       <div class="container">
         <div class="sec-head is-centered" data-reveal>
-          <div class="sec-kicker">Questions</div>
-          <h2>Frequently Asked Questions</h2>
+          <div class="sec-kicker">FAQ</div>
+          <h2>Quick Answers</h2>
         </div>
 
         <div class="faq-list" data-reveal>
           <details class="faq" open>
-            <summary>Is this really a one-time £20 payment with no monthly subscription?</summary>
+            <summary>Is it really £20 once with no subscription?</summary>
             <p>
-              Yes. You pay £20 once via Polar.sh and receive a perpetual license key for NovaStudio Pro. Because all rendering, captioning, and phrase searching run locally on your own computer, we don't have to charge you recurring cloud rendering fees.
+              Yes. Everything runs locally on your own computer, so there are zero cloud rendering fees. Pay once via Polar.sh and own it forever.
             </p>
           </details>
 
           <details class="faq">
-            <summary>Do I need to pay extra for AI features?</summary>
+            <summary>Do I need a powerful GPU or paid AI keys?</summary>
             <p>
-              No — phrase clipping, local Whisper transcription, Streamer Split, 4K GPU rendering, and the External LLM Prompter (copy/paste with ChatGPT, Claude, or Gemini web) are all £0. If you want 1-click built-in AI Scout, you can plug in your own API key (Gemini, OpenAI, Anthropic, OpenRouter) or run Ollama 100% locally for free.
+              No. It works on any Windows PC or Apple Silicon Mac (with CPU fallback), and local Whisper, phrase search, and the 1-click ChatGPT/Gemini prompter are all £0.
             </p>
           </details>
 
           <details class="faq">
-            <summary>Can I move my license if I upgrade or switch PCs?</summary>
+            <summary>Can I move my license or use it offline?</summary>
             <p>
-              Yes. Just click <strong>Deactivate PC</strong> inside the License menu on your old machine, and you can immediately activate the same key on your new PC.
-            </p>
-          </details>
-
-          <details class="faq">
-            <summary>Does it work offline?</summary>
-            <p>
-              Once activated, your license is cryptographically sealed to your machine with a 14-day offline grace window, so you can edit and render local files even without an internet connection.
+              Yes — deactivate and move to a new machine anytime, with a 14-day offline grace window for editing anywhere.
             </p>
           </details>
         </div>
       </div>
     </section>
+
     <!-- ======================================================================
-         CINEMATIC CLOSING FINALE
+         SECTION 8: REAL-TIME 3D WEBGL CLOSING FINALE
          ====================================================================== -->
     <section id="finale" class="finale-section">
       <canvas id="finale-3d" class="finale-3d" aria-hidden="true"></canvas>
       <div class="finale-glow" aria-hidden="true"></div>
-      <div class="container finale-inner" data-reveal>
+      <div class="container finale-inner">
         <div class="finale-kicker">OWN IT FOREVER · ZERO SUBSCRIPTIONS</div>
         <h2 class="finale-title">Stop Renting Your Workflow.</h2>
         <p class="finale-sub">
-          Pay <strong data-price-short>£20</strong> once. Clip unlimited 3-hour VODs, stitch AI Story Arcs, and render 4K locally on your own machine.
+          Pay <strong data-price-short>£20</strong> once. Export unlimited 4K shorts on your own machine.
         </p>
         <div class="hero-actions" style="margin-bottom:0">
           <a href="https://buy.polar.sh/polar_cl_s8cLxZLGMAfxM5zNZONACW07joNk4EiOHCkw840woL0" target="_blank" rel="noopener" class="btn btn-primary">
@@ -987,10 +515,10 @@
         <span>NovaStudio <span class="brand-accent">Pro</span></span>
       </a>
       <div class="foot-links">
+        <a href="specs.html">Full Specs</a>
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms &amp; License</a>
         <a href="https://github.com/zionsky0/NovaStudio-Pro/releases/latest" target="_blank" rel="noopener">Downloads (<span data-latest-version>v5.1.14</span>)</a>
-        <a href="https://buy.polar.sh/polar_cl_s8cLxZLGMAfxM5zNZONACW07joNk4EiOHCkw840woL0" target="_blank" rel="noopener">Buy Lifetime</a>
         <a href="mailto:contact@novastudiopro.tech">contact@novastudiopro.tech</a>
         <a href="mailto:feedback@novastudiopro.tech">feedback@novastudiopro.tech</a>
       </div>
@@ -998,7 +526,7 @@
     </div>
   </footer>
 
-  <script src="scripts/app.js?v=20261221k" defer></script>
-  <script type="module" src="scripts/scene3d.js?v=20261221k"></script>
+  <script src="scripts/app.js?v=20261221l" defer></script>
+  <script type="module" src="scripts/scene3d.js?v=20261221l"></script>
 </body>
 </html>
