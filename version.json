@@ -1,10 +1,10 @@
 {
-  "version": "5.1.6",
-  "tag": "v5.1.6",
+  "version": "5.1.8",
+  "tag": "v5.1.8",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.6/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "94eb9223f282c36634cca68bab53c8bfdddca650d79f6995639b99a7f8c6bcc9",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.6/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "388fe72ac5798c69741a2a35835fd1adf267a289b5594a023908b8af87ddc6f3",
-  "notes": "NovaStudio Pro v5.1.6: Fixed Pro B-Roll/SFX/captions ReferenceError, eliminated double-downloading every clip on per-clip face detect, capped fallback codecs to prevent 0.07x crawls, and added 5-tier YouTube HTTP 403 recovery with cache eviction and resilient clip skipping."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.8/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "49d070e7cd8865a6a2f7a54925a35461644dab9ec21ff04730488e50e0c8f1f0",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.8/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "fc949babcbc73211becef310efdb0fdbaa524a05c609a5112c9546528a0e642a",
+  "notes": "NovaStudio Pro v5.1.8: Google Colab NVIDIA GPU Offload Node (T4/L4/A100 NVENC, 1-click .ipynb, Hybrid & Full modes), Zero-Download Google Drive mode, and direct Google Drive -> YouTube scheduled uploads (single & bulk), plus all v5.1.6 403/Pro-FX/speed fixes."
 }
