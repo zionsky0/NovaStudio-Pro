@@ -3177,3 +3177,393 @@ footer {
     transform: none !important;
   }
 }
+
+/* ==========================================================================
+   FULL-SITE OPTICAL GLASS & PRISMATIC ARCHITECTURE UPGRADE
+   Cohesive smoked-quartz surfaces, specular hairlines, interactive spec sheet,
+   studio telemetry bar, and 3D WebGL Finale bookend
+   ========================================================================== */
+
+/* Razor-thin prism scroll progress bar anchored to bottom edge of topbar */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1.5px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, rgba(186, 230, 253, 0.85) 0%, #38bdf8 25%, #34d399 50%, #fbbf24 75%, #f472b6 100%);
+  opacity: 0.9;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Section architectural divider with subtle optical center sheen */
+.section-divider {
+  position: relative;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.section-divider::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(540px, 72vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(186, 230, 253, 0.35) 50%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Studio Hardware Telemetry Bar (Section 3) */
+.studio-telemetry {
+  position: relative;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(18px, 3vw, 34px);
+  border-radius: var(--radius-md);
+  background: rgba(10, 13, 19, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 24px 60px -28px rgba(0, 0, 0, 0.85);
+}
+
+.studio-telemetry::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 5%, rgba(186, 230, 253, 0.45) 35%, rgba(196, 181, 253, 0.45) 65%, transparent 95%);
+  pointer-events: none;
+}
+
+.tele-cell {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.tele-cell:last-child {
+  border-right: none;
+}
+
+.tele-val {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.8vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.tele-lbl {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+}
+
+/* Smoked Optical Glass Upgrade for Workflow Console */
+.wf-shell {
+  position: relative;
+  background: rgba(10, 13, 19, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.09) inset, 0 32px 80px -32px rgba(0, 0, 0, 0.9);
+}
+
+.wf-shell::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(186, 230, 253, 0.5) 30%, rgba(52, 211, 153, 0.45) 55%, rgba(196, 181, 253, 0.45) 78%, transparent 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.wf-tab {
+  position: relative;
+}
+
+.wf-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, #bae6fd 0%, #34d399 55%, #c4b5fd 100%);
+}
+
+.wf-enc-btn {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 6px 11px;
+  border-radius: var(--radius-xs);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.wf-enc-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.wf-enc-btn.is-active {
+  background: rgba(186, 230, 253, 0.14);
+  border-color: rgba(186, 230, 253, 0.48);
+  color: #ffffff;
+}
+
+/* Bento Cards: Smoked Optical Glass + Smooth 3D Micro-Tilt */
+.bento-card {
+  background: rgba(10, 13, 19, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07) inset;
+  transition: transform 0.28s var(--ease-out), border-color 0.28s ease, box-shadow 0.28s ease;
+  will-change: transform;
+}
+
+.bento-card:hover {
+  border-color: rgba(186, 230, 253, 0.28);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.14) inset, 0 24px 60px -28px rgba(0, 0, 0, 0.9);
+}
+
+/* Optical 3-Year Cost Comparison Strip */
+.cost-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 24px;
+  margin-bottom: 20px;
+  border-radius: var(--radius-md);
+  background: rgba(10, 13, 19, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+}
+
+.cost-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cost-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cost-meta strong {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.cost-meta span {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.cost-row.is-nova .cost-meta span {
+  color: var(--emerald);
+  font-weight: 600;
+}
+
+.cost-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+.cost-bar {
+  height: 100%;
+  border-radius: 2px;
+}
+
+.cost-bar.is-nova {
+  min-width: 28px;
+  background: linear-gradient(90deg, #34d399 0%, #38bdf8 100%);
+  box-shadow: 0 0 16px rgba(52, 211, 153, 0.55);
+}
+
+.cost-bar.is-cloud {
+  background: linear-gradient(90deg, rgba(248, 113, 113, 0.45) 0%, rgba(248, 113, 113, 0.85) 100%);
+}
+
+/* Comparison Category Filter Tabs */
+.cmp-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.cmp-filter {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  padding: 8px 14px;
+  border-radius: var(--radius-btn);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.cmp-filter:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+
+.cmp-filter.is-active {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #050608;
+  font-weight: 600;
+}
+
+/* Optical Spec Table, Requirements, Pricing, Steps & FAQ Smoked Glass */
+.cmp-wrap,
+.spec-sheet,
+.pricing-box,
+.step-card,
+.faq {
+  background: rgba(10, 13, 19, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07) inset;
+}
+
+.pricing-box {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 36px 90px -36px rgba(0, 0, 0, 0.95);
+}
+
+.pricing-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, #38bdf8 22%, #34d399 48%, #fbbf24 72%, #c4b5fd 88%, transparent 100%);
+  pointer-events: none;
+}
+
+.spec-sheet.is-rec {
+  border-color: rgba(186, 230, 253, 0.24);
+  box-shadow: 0 1px 0 rgba(186, 230, 253, 0.16) inset, 0 24px 60px -30px rgba(0, 0, 0, 0.9);
+}
+
+.dl-card {
+  background: rgba(15, 19, 28, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: transform 0.22s var(--ease-out), border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.dl-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(186, 230, 253, 0.42);
+  background: rgba(20, 26, 38, 0.9);
+}
+
+/* 3D WebGL Closing Finale Canvas */
+.finale-section {
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+}
+
+.finale-3d {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.finale-glow {
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 56% 52% at 50% 48%, rgba(6, 7, 9, 0.68) 0%, rgba(6, 7, 9, 0.15) 65%, transparent 100%),
+    linear-gradient(to top, rgba(6, 7, 9, 0.85) 0%, transparent 32%);
+}
+
+.finale-inner {
+  z-index: 2;
+}
+
+@media (max-width: 960px) {
+  .studio-telemetry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tele-cell:nth-child(2) {
+    border-right: none;
+  }
+
+  .tele-cell:nth-child(1),
+  .tele-cell:nth-child(2) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+}
+
+@media (max-width: 768px) {
+  .studio-telemetry {
+    grid-template-columns: 1fr;
+  }
+
+  .tele-cell {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 15px 18px;
+  }
+
+  .tele-cell:last-child {
+    border-bottom: none;
+  }
+
+  .cost-strip {
+    padding: 18px;
+  }
+
+  .cmp-filter {
+    padding: 7px 11px;
+    font-size: 11px;
+  }
+
+  .finale-section {
+    min-height: 440px;
+  }
+}

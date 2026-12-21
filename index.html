@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles/main.css?v=20261221j" />
+  <link rel="stylesheet" href="styles/main.css?v=20261221k" />
 </head>
 <body>
   <!-- Floating Smoked-Glass Navigation -->
@@ -50,6 +50,7 @@
         </a>
       </div>
     </div>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
   </nav>
 
   <main>
@@ -79,7 +80,7 @@
               Buy Lifetime — <span data-price-short>£20</span>
             </a>
             <a href="#download" class="btn btn-secondary">
-              Download Free Trial
+              Download Free
             </a>
           </div>
           <div class="hero-beta-bar">
@@ -161,6 +162,27 @@
         </div>
 
         <div class="hero-stage-fade" aria-hidden="true"></div>
+      </div>
+
+      <div class="container">
+        <div class="studio-telemetry" data-reveal>
+          <div class="tele-cell">
+            <span class="tele-val">100% Local</span>
+            <span class="tele-lbl">Zero cloud uploads or queues</span>
+          </div>
+          <div class="tele-cell">
+            <span class="tele-val">4K · 8–15×</span>
+            <span class="tele-lbl">NVENC / AMF / QSV / VideoToolbox</span>
+          </div>
+          <div class="tele-cell">
+            <span class="tele-val">10,000+ VODs</span>
+            <span class="tele-lbl">Instant word-level phrase index</span>
+          </div>
+          <div class="tele-cell">
+            <span class="tele-val">Win &amp; macOS</span>
+            <span class="tele-lbl">Native desktop + LAN mobile remote</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -372,17 +394,17 @@
                 <div class="wf-ui-bar">
                   <span class="wf-ui-dot"></span>
                   <span>LOCAL GPU EXPORT · 4K UHD</span>
-                  <span class="wf-ui-badge is-live">9.4x REALTIME</span>
+                  <span class="wf-ui-badge is-live" id="wf-enc-speed">9.4x REALTIME</span>
                 </div>
                 <div class="wf-caption-preview">
                   THIS CLIP IS <span>VIRAL</span>
                 </div>
-                <div class="wf-encoder-row">
-                  <span class="is-active">NVENC</span>
-                  <span>AMF</span>
-                  <span>QSV</span>
-                  <span>VideoToolbox</span>
-                  <span>CPU</span>
+                <div class="wf-encoder-row" role="group" aria-label="Hardware encoder preview">
+                  <button type="button" class="wf-enc-btn is-active" data-enc-speed="9.4x REALTIME">NVENC</button>
+                  <button type="button" class="wf-enc-btn" data-enc-speed="8.2x REALTIME">AMF</button>
+                  <button type="button" class="wf-enc-btn" data-enc-speed="7.6x REALTIME">QSV</button>
+                  <button type="button" class="wf-enc-btn" data-enc-speed="12.6x REALTIME">VideoToolbox</button>
+                  <button type="button" class="wf-enc-btn" data-enc-speed="2.1x CPU FALLBACK">CPU</button>
                 </div>
                 <div class="wf-progress-row" style="margin-top:14px">
                   <div class="wf-progress-label"><span>24 clips exported · -14 LUFS normalized</span><strong class="wf-em">DONE</strong></div>
@@ -533,6 +555,37 @@
           </p>
         </div>
 
+        <!-- Optical 3-Year Cost Comparison Strip -->
+        <div class="cost-strip" data-reveal>
+          <div class="cost-row is-nova">
+            <div class="cost-meta">
+              <strong>NovaStudio Pro</strong>
+              <span class="mono"><span data-price-short>£20</span> once · Own forever</span>
+            </div>
+            <div class="cost-track">
+              <div class="cost-bar is-nova" style="width: 4%"></div>
+            </div>
+          </div>
+          <div class="cost-row">
+            <div class="cost-meta">
+              <strong>OpusClip Pro (3 Years)</strong>
+              <span class="mono">$1,044+ recurring ($29/mo × 36)</span>
+            </div>
+            <div class="cost-track">
+              <div class="cost-bar is-cloud" style="width: 100%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Bar -->
+        <div class="cmp-filters" role="tablist" aria-label="Filter specification categories" data-reveal>
+          <button type="button" class="cmp-filter is-active" data-cmp-filter="all" role="tab" aria-selected="true">All Specs</button>
+          <button type="button" class="cmp-filter" data-cmp-filter="1" role="tab" aria-selected="false">01 Pricing &amp; Speed</button>
+          <button type="button" class="cmp-filter" data-cmp-filter="2" role="tab" aria-selected="false">02 Core AI</button>
+          <button type="button" class="cmp-filter" data-cmp-filter="3" role="tab" aria-selected="false">03 NovaStudio Exclusives</button>
+          <button type="button" class="cmp-filter" data-cmp-filter="4" role="tab" aria-selected="false">04 Free Tier</button>
+        </div>
+
         <div class="cmp-mobile-hint" aria-hidden="true">← Swipe table horizontally to compare →</div>
         <div class="cmp-wrap" data-reveal>
           <div class="cmp-scroll">
@@ -545,139 +598,139 @@
                 </tr>
               </thead>
               <tbody>
-                <tr class="cmp-cat"><td colspan="3">01. Pricing, Speed &amp; Ownership</td></tr>
-                <tr>
+                <tr class="cmp-cat" data-cmp-cat="1"><td colspan="3">01. Pricing, Speed &amp; Ownership</td></tr>
+                <tr data-cmp-cat="1">
                   <td>Pricing Model</td>
                   <td class="col-nova"><span class="cmp-yes"><span data-price-short>£20</span> one-time</span> · Own forever</td>
                   <td><span class="cmp-no">$180–$348+ / year</span> subscription</td>
                 </tr>
-                <tr>
+                <tr data-cmp-cat="1">
                   <td>Monthly Clip / Minute Limits</td>
                   <td class="col-nova"><span class="cmp-yes">Unlimited</span> (runs on your hardware)</td>
                   <td><span class="cmp-warn">Capped monthly credits</span> (150–300 min)</td>
                 </tr>
-                <tr>
+                <tr data-cmp-cat="1">
                   <td>Max Export Quality &amp; Speed</td>
                   <td class="col-nova"><span class="cmp-yes">4K UHD (240p → 2160p)</span> · 8–15x GPU</td>
                   <td>1080p cloud queue (upload wait times)</td>
                 </tr>
-                <tr>
+                <tr data-cmp-cat="1">
                   <td>Works Offline &amp; Private (Zero Cloud Uploads)</td>
                   <td class="col-nova"><span class="cmp-yes">Yes</span> · 100% local files</td>
                   <td><span class="cmp-no">No</span> · Cloud servers required</td>
                 </tr>
 
-                <tr class="cmp-cat"><td colspan="3">02. Core AI Clipping (Everything Opus Has — Matched Locally)</td></tr>
-                <tr>
+                <tr class="cmp-cat" data-cmp-cat="2"><td colspan="3">02. Core AI Clipping (Everything Opus Has — Matched Locally)</td></tr>
+                <tr data-cmp-cat="2">
                   <td>AI Viral Clip Detection &amp; Virality Scoring</td>
                   <td class="col-nova"><span class="cmp-yes">Yes</span> · Multi-Stage Cascade AI</td>
                   <td><span class="cmp-yes">Yes</span></td>
                 </tr>
-                <tr>
+                <tr data-cmp-cat="2">
                   <td>Hormozi-Style Kinetic Word-by-Word Captions</td>
                   <td class="col-nova"><span class="cmp-yes">Yes</span> · Custom ASS styles &amp; fonts</td>
                   <td><span class="cmp-yes">Yes</span></td>
                 </tr>
-                <tr>
+                <tr data-cmp-cat="2">
                   <td>Smart 9:16 Auto-Reframe &amp; Face Tracking</td>
                   <td class="col-nova"><span class="cmp-yes">Yes</span> · Neural YuNet + OpenCV</td>
                   <td><span class="cmp-yes">Yes</span></td>
                 </tr>
-                <tr>
+                <tr data-cmp-cat="2">
                   <td>AI B-Roll Overlays &amp; Sound Effects</td>
                   <td class="col-nova"><span class="cmp-yes">Yes</span> · 5 GPU treatments + SFX</td>
                   <td><span class="cmp-yes">Yes</span> (Pro tier)</td>
                 </tr>
-                <tr>
+                <tr data-cmp-cat="2">
                   <td>Premiere Pro / DaVinci Resolve Timeline Export</td>
                   <td class="col-nova"><span class="cmp-yes">Yes</span> · .EDL &amp; .FCPXML</td>
                   <td><span class="cmp-yes">Yes</span> (Pro tier only)</td>
                 </tr>
-                <tr>
+                <tr data-cmp-cat="2">
                   <td>YouTube Upload &amp; Release Calendar</td>
                   <td class="col-nova"><span class="cmp-yes">Yes</span> · Multi-Channel YouTube Hub</td>
                   <td><span class="cmp-yes">Yes</span> (Pro tier only)</td>
                 </tr>
 
-                <tr class="cmp-cat"><td colspan="3">03. Exclusive to NovaStudio Pro (Things OpusClip Cannot Do)</td></tr>
-                <tr>
+                <tr class="cmp-cat" data-cmp-cat="3"><td colspan="3">03. Exclusive to NovaStudio Pro (Things OpusClip Cannot Do)</td></tr>
+                <tr data-cmp-cat="3">
                   <td>Search Across Entire Channels (up to 10,000 VODs)</td>
                   <td class="col-nova"><span class="cmp-yes">Instant</span> · Exact word-level phrase cuts</td>
                   <td><span class="cmp-no">No</span> (single video at a time)</td>
                 </tr>
-                <tr>
+                <tr data-cmp-cat="3">
                   <td>AI Dual-Cam Streamer Split (3-Pane + Auto Fullscreen)</td>
                   <td class="col-nova"><span class="cmp-yes">Yes</span> · Dual facecams + gameplay</td>
                   <td><span class="cmp-no">No</span></td>
                 </tr>
-                <tr>
+                <tr data-cmp-cat="3">
                   <td>Multi-Clip Macro Story Arcs (Stitches Distant Beats)</td>
                   <td class="col-nova"><span class="cmp-yes">Yes</span> · Auto-stitched 3–6 beat arcs</td>
                   <td><span class="cmp-no">No</span> (contiguous cuts only)</td>
                 </tr>
-                <tr>
+                <tr data-cmp-cat="3">
                   <td>Full YouTube Channel &amp; Local MP4/MKV Support</td>
                   <td class="col-nova"><span class="cmp-yes">Yes</span> · Any YouTube video, playlist &amp; local file</td>
                   <td><span class="cmp-warn">Limited</span> (single video / cloud upload)</td>
                 </tr>
-                <tr>
+                <tr data-cmp-cat="3">
                   <td>360p Ad-Free Local Fast-Scrub Proxy Cache</td>
                   <td class="col-nova"><span class="cmp-yes">Yes</span> · Zero buffering or ad interruptions</td>
                   <td><span class="cmp-no">No</span></td>
                 </tr>
-                <tr>
+                <tr data-cmp-cat="3">
                   <td>Free Local Whisper AI Transcription</td>
                   <td class="col-nova"><span class="cmp-yes">£0 Forever</span> · Works on any URL</td>
                   <td><span class="cmp-no">Burns paid credits</span></td>
                 </tr>
-                <tr>
+                <tr data-cmp-cat="3">
                   <td>Bring Your Own AI (Gemini, GPT, Claude, Free Ollama)</td>
                   <td class="col-nova"><span class="cmp-yes">20+ Models</span> + Free External Prompter</td>
                   <td><span class="cmp-no">Locked to Opus's AI</span></td>
                 </tr>
-                <tr>
+                <tr data-cmp-cat="3">
                   <td>Custom Intro / Mid-Roll / Outro Channel Bumpers</td>
                   <td class="col-nova"><span class="cmp-yes">Yes</span> · Auto-prepended/appended</td>
                   <td><span class="cmp-no">No</span></td>
                 </tr>
-                <tr>
+                <tr data-cmp-cat="3">
                   <td>Embedded MP4 Quotes, Ad-Safe Descriptions &amp; Batch Index</td>
                   <td class="col-nova"><span class="cmp-yes">Yes</span> · Auto-saved per clip</td>
                   <td><span class="cmp-no">No</span></td>
                 </tr>
-                <tr>
+                <tr data-cmp-cat="3">
                   <td>Full Multi-Track NLE Timeline (Razor Split, V2 Overlays)</td>
                   <td class="col-nova"><span class="cmp-yes">Yes</span> · Built-in non-linear editor</td>
                   <td><span class="cmp-warn">Basic text trimmer only</span></td>
                 </tr>
-                <tr>
+                <tr data-cmp-cat="3">
                   <td>LAN &amp; Tailscale Remote Mobile Studio (Phone Anywhere)</td>
                   <td class="col-nova"><span class="cmp-yes">Yes</span> · Control your PC GPU from iPhone/Android</td>
                   <td><span class="cmp-no">No</span> (no local GPU server)</td>
                 </tr>
 
-                <tr class="cmp-cat"><td colspan="3">04. Included 100% Free — Even Without a License Key</td></tr>
-                <tr>
+                <tr class="cmp-cat" data-cmp-cat="4"><td colspan="3">04. Included 100% Free — Even Without a License Key</td></tr>
+                <tr data-cmp-cat="4">
                   <td>Built-in Local Fast-Scout AI</td>
                   <td class="col-nova"><span class="cmp-yes">$0 · &lt;0.2s</span> · 1 video at a time (Unlimited in Pro)</td>
                   <td><span class="cmp-no">Paid credits only</span></td>
                 </tr>
-                <tr>
+                <tr data-cmp-cat="4">
                   <td>Free External AI Clip Prompter (ChatGPT / Gemini / Claude)</td>
                   <td class="col-nova"><span class="cmp-yes">1-Click Copy &amp; Paste</span> · Zero API cost</td>
                   <td><span class="cmp-no">No</span></td>
                 </tr>
-                <tr>
+                <tr data-cmp-cat="4">
                   <td>Free Local Whisper Transcription &amp; 360p Fast-Scrub Cache</td>
                   <td class="col-nova"><span class="cmp-yes">100% Free &amp; Offline</span> · Ad-free proxy</td>
                   <td><span class="cmp-no">No</span></td>
                 </tr>
-                <tr>
+                <tr data-cmp-cat="4">
                   <td>Playlist / Channel Queue &amp; Queue Search</td>
                   <td class="col-nova"><span class="cmp-yes">Capped batch in Free</span> · Unlimited in Pro</td>
                   <td><span class="cmp-warn">Single video / capped</span></td>
                 </tr>
-                <tr>
+                <tr data-cmp-cat="4">
                   <td>Local GPU &amp; CPU Rendering + NLE Export</td>
                   <td class="col-nova"><span class="cmp-yes">Up to 1080p in Free</span> · 4K UHD &amp; batch in Pro</td>
                   <td><span class="cmp-warn">Watermarked / capped</span></td>
@@ -906,7 +959,8 @@
     <!-- ======================================================================
          CINEMATIC CLOSING FINALE
          ====================================================================== -->
-    <section class="finale-section">
+    <section id="finale" class="finale-section">
+      <canvas id="finale-3d" class="finale-3d" aria-hidden="true"></canvas>
       <div class="finale-glow" aria-hidden="true"></div>
       <div class="container finale-inner" data-reveal>
         <div class="finale-kicker">OWN IT FOREVER · ZERO SUBSCRIPTIONS</div>
@@ -919,7 +973,7 @@
             Buy Lifetime — <span data-price-short>£20</span>
           </a>
           <a href="#download" class="btn btn-secondary">
-            Download Free Trial
+            Download Free
           </a>
         </div>
       </div>
@@ -944,7 +998,7 @@
     </div>
   </footer>
 
-  <script src="scripts/app.js?v=20261221j" defer></script>
-  <script type="module" src="scripts/scene3d.js?v=20261221j"></script>
+  <script src="scripts/app.js?v=20261221k" defer></script>
+  <script type="module" src="scripts/scene3d.js?v=20261221k"></script>
 </body>
 </html>

@@ -9,9 +9,10 @@
   var isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
   /* ------------------------------------------------------------------------
-     1. Top Navigation Scroll State
+     1. Top Navigation Scroll State & Prism Scroll Progress Hairline
      ------------------------------------------------------------------------ */
   var topbar = document.getElementById('topbar');
+  var scrollProgressEl = document.getElementById('scroll-progress');
 
   /* ------------------------------------------------------------------------
      2. Hero 5-Layer 3D Parallax Showcase Engine (rAF, translate3d only)
@@ -50,6 +51,35 @@
   wfTabs.forEach(function (tab, idx) {
     tab.addEventListener('click', function () {
       selectWorkflowTab(idx);
+    });
+  });
+
+  /* Step 05 Interactive Hardware Encoder Selector */
+  var encBtns = Array.prototype.slice.call(document.querySelectorAll('.wf-enc-btn'));
+  var encSpeedBadge = document.getElementById('wf-enc-speed');
+  encBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      encBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+      if (encSpeedBadge && btn.getAttribute('data-enc-speed')) {
+        encSpeedBadge.textContent = btn.getAttribute('data-enc-speed');
+      }
+    });
+  });
+
+  /* Comparison Table Category Filter Tabs */
+  var cmpFilters = Array.prototype.slice.call(document.querySelectorAll('[data-cmp-filter]'));
+  var cmpRows = Array.prototype.slice.call(document.querySelectorAll('tr[data-cmp-cat]'));
+  cmpFilters.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var cat = btn.getAttribute('data-cmp-filter');
+      cmpFilters.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      cmpRows.forEach(function (row) {
+        row.hidden = (cat !== 'all' && row.getAttribute('data-cmp-cat') !== cat);
+      });
     });
   });
   var workflowSection = document.getElementById('workflow');
@@ -149,14 +179,22 @@
     }, { passive: true });
   }
 
-  /* Bento Grid Pointer-Tracked Metallic Border Glow */
+  /* Bento Grid Pointer-Tracked Metallic Border Glow + Subtle 3D Micro-Tilt */
   var bentoCards = Array.prototype.slice.call(document.querySelectorAll('.bento-card'));
   if (!prefersReducedMotion && !isCoarsePointer && bentoCards.length) {
     bentoCards.forEach(function (card) {
       card.addEventListener('pointermove', function (e) {
         var rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - rect.left).toFixed(1) + 'px');
-        card.style.setProperty('--my', (e.clientY - rect.top).toFixed(1) + 'px');
+        var x = e.clientX - rect.left;
+        var y = e.clientY - rect.top;
+        card.style.setProperty('--mx', x.toFixed(1) + 'px');
+        card.style.setProperty('--my', y.toFixed(1) + 'px');
+        var nx = (x / Math.max(rect.width, 1) - 0.5) * 2;
+        var ny = (y / Math.max(rect.height, 1) - 0.5) * 2;
+        card.style.transform = 'perspective(900px) rotateX(' + (-ny * 2.2).toFixed(2) + 'deg) rotateY(' + (nx * 2.2).toFixed(2) + 'deg) translate3d(0,-2px,0)';
+      }, { passive: true });
+      card.addEventListener('pointerleave', function () {
+        card.style.transform = '';
       }, { passive: true });
     });
   }
@@ -247,9 +285,14 @@
 
     updateCinematic();
 
-    // Topbar glass elevation
+    // Topbar glass elevation & prism scroll progress bar
     if (topbar) {
       topbar.classList.toggle('is-scrolled', scrollY > 24);
+    }
+    if (scrollProgressEl) {
+      var docH = Math.max(document.documentElement.scrollHeight - (window.innerHeight || 900), 1);
+      var pct = clamp(scrollY / docH, 0, 1);
+      scrollProgressEl.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
     }
 
     if (!prefersReducedMotion) {

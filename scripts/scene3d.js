@@ -1004,6 +1004,104 @@ function initStory3D() {
   renderStory();
 }
 
-// Boot both real-time 3D stages
+/* ==========================================================================
+   3. CLOSING FINALE 3D SCENE (#finale-3d) — Horizon Spectrum & Glass Monolith
+   ========================================================================== */
+function initFinale3D() {
+  const canvas = document.getElementById('finale-3d');
+  const finaleEl = document.getElementById('finale');
+  if (!canvas || !finaleEl) return;
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance',
+    });
+  } catch (e) {
+    return;
+  }
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  renderer.setClearColor(0x000000, 0);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+  camera.position.set(0, 0.5, 9.2);
+
+  const envMap = createStudioEnvMap(renderer);
+  scene.environment = envMap;
+
+  const key = new THREE.DirectionalLight(0xeef6ff, 1.9);
+  key.position.set(-4, 6, 5);
+  scene.add(key);
+
+  const rim = new THREE.PointLight(0x93c5fd, 3.0, 16);
+  rim.position.set(0, -0.5, 3);
+  scene.add(rim);
+
+  // Perspective obsidian horizon grid with chromatic sheen
+  const floor = createStudioFloor(38, 22, 1.4, true);
+  floor.position.set(0, -1.75, 0);
+  scene.add(floor);
+
+  // Slow-rotating smoked-crystal prism silhouette anchored on the lower horizon behind the CTA
+  const { group: fPrism, internalBeamMat: fInternal } = createBeveledPrism(2.55, 1.75, envMap);
+  fPrism.position.set(0, -1.65, -1.8);
+  fPrism.rotation.set(0.14, 0.4, 0);
+  scene.add(fPrism);
+
+  // Subtle horizontal spectrum ribbon sweeping across the lower horizon
+  const { mesh: fRainbow, mat: fRainbowMat } = createRainbowFan(18, 0.32, 2.8);
+  fRainbow.position.set(-0.2, -1.65, -2.0);
+  fRainbow.rotation.z = 0.02;
+  fRainbowMat.uniforms.uIntensity.value = 0.45;
+  scene.add(fRainbow);
+
+  const { mesh: fBeam, mat: fBeamMat } = createInputBeam(14, 1.2);
+  fBeam.position.set(-7.4, -1.75, -1.9);
+  fBeam.rotation.z = 0.02;
+  fBeamMat.uniforms.uIntensity.value = 0.45;
+  scene.add(fBeam);
+
+  let isVisible = false;
+  function resize() {
+    const w = canvas.clientWidth || window.innerWidth;
+    const h = canvas.clientHeight || 520;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / Math.max(h, 1);
+    camera.fov = w < 768 ? 52 : 40;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  const io = new IntersectionObserver((entries) => {
+    isVisible = entries[0]?.isIntersecting ?? false;
+  }, { rootMargin: '160px' });
+  io.observe(finaleEl);
+
+  const clock = new THREE.Clock();
+  function renderFinale() {
+    requestAnimationFrame(renderFinale);
+    if (!isVisible) return;
+    const t = prefersReducedMotion ? 0 : clock.getElapsedTime();
+    fPrism.rotation.y = 0.4 + t * 0.16;
+    fPrism.rotation.x = 0.14 + Math.sin(t * 0.4) * 0.05;
+    fInternal.uniforms.uTime.value = t;
+    fRainbowMat.uniforms.uTime.value = t;
+    fBeamMat.uniforms.uTime.value = t;
+    camera.lookAt(0, -0.35, 0);
+    renderer.render(scene, camera);
+  }
+  renderFinale();
+}
+
+// Boot all real-time 3D stages
 initHero3D();
 initStory3D();
+initFinale3D();
