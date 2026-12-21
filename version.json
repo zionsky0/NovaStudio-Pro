@@ -1,10 +1,10 @@
 {
-  "version": "5.1.8",
-  "tag": "v5.1.8",
+  "version": "5.1.9",
+  "tag": "v5.1.9",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.8/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "49d070e7cd8865a6a2f7a54925a35461644dab9ec21ff04730488e50e0c8f1f0",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.8/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "fc949babcbc73211becef310efdb0fdbaa524a05c609a5112c9546528a0e642a",
-  "notes": "NovaStudio Pro v5.1.8: Google Colab NVIDIA GPU Offload Node (T4/L4/A100 NVENC, 1-click .ipynb, Hybrid & Full modes), Zero-Download Google Drive mode, and direct Google Drive -> YouTube scheduled uploads (single & bulk), plus all v5.1.6 403/Pro-FX/speed fixes."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.9/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "a5d88b245c06fcffa80b040e5bc54b2f7a135153c09dfbb024b49b10021e28a9",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.9/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "9689cfb6b8a96494273cd3a900130a0e26eefb54232975e50f7174a42ae6f504",
+  "notes": "NovaStudio Pro v5.1.9: Full-parity Google Colab GPU rendering (real OpenCV Neural YuNet face detection, Dual-Cam 3-pane, Auto Fullscreen switch, hydrated kinetic ASS captions + Linux fonts, Story Arc stitching, -14 LUFS mastering) and live Google Drive videos inside Vault with HTTP Range streaming & direct Drive -> YouTube uploads."
 }
