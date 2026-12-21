@@ -1,10 +1,10 @@
 {
-  "version": "5.1.5",
-  "tag": "v5.1.5",
+  "version": "5.1.6",
+  "tag": "v5.1.6",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.5/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "d6c60db5687f2b1a4616773f5c6cf7347e2dc58dd34b9cf50820ea9c0e366870",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.5/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "7a469a6a9c79c6df22a46436cc8d2430364ab57192f1a684baad44e437646544",
-  "notes": "NovaStudio Pro v5.1.5: Built-in Google Antigravity CLI (agy) AI brain (zero API keys, live models, 2-step setup), quality-first high-yield Director Refine (no 30-clip Auto cap), uncapped AI clip sessions with local disk persistence, and hardened macOS auto-updater."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.6/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "94eb9223f282c36634cca68bab53c8bfdddca650d79f6995639b99a7f8c6bcc9",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.6/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "388fe72ac5798c69741a2a35835fd1adf267a289b5594a023908b8af87ddc6f3",
+  "notes": "NovaStudio Pro v5.1.6: Fixed Pro B-Roll/SFX/captions ReferenceError, eliminated double-downloading every clip on per-clip face detect, capped fallback codecs to prevent 0.07x crawls, and added 5-tier YouTube HTTP 403 recovery with cache eviction and resilient clip skipping."
 }
