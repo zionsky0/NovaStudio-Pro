@@ -193,9 +193,9 @@ function createBeveledPrism(size = 2.05, depth = 1.45, envMap = null) {
 }
 
 /* --------------------------------------------------------------------------
-   Volumetric White Input Beam Shader
+   Volumetric White Input Beam Shader (Zero Banding · Smooth Edge Falloff)
    -------------------------------------------------------------------------- */
-function createInputBeam(length = 14, height = 1.6) {
+function createInputBeam(length = 14, height = 3.2) {
   const mat = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
@@ -218,23 +218,58 @@ function createInputBeam(length = 14, height = 1.6) {
       uniform float uIntensity;
       void main() {
         float y = abs(vUv.y - 0.5) * 2.0;
-        // Tight razor laser core + soft volumetric halo
-        float core = exp(-y * y * 135.0);
-        float mid  = exp(-y * y * 22.0) * 0.42;
-        float halo = exp(-y * y * 4.5) * 0.16;
-        // Subtle light pulse traveling left -> right into the prism
-        float flow = 0.88 + 0.12 * sin(vUv.x * 16.0 - uTime * 3.2);
-        // Stronger near prism impact (vUv.x -> 1.0), soft fade at far left
-        float xFade = smoothstep(0.0, 0.18, vUv.x) * smoothstep(1.0, 0.97, vUv.x);
-        float impactBoost = 1.0 + 0.55 * smoothstep(0.72, 0.98, vUv.x);
+        // Guaranteed 0.0 before quad edge so no horizontal clipping line can ever appear
+        float edgeMask = smoothstep(1.0, 0.35, y);
+        // Tight razor laser core + smooth exponential bloom
+        float core = exp(-y * y * 520.0);
+        float mid  = exp(-y * y * 68.0) * 0.38;
+        float halo = exp(-y * y * 14.0) * 0.11 * edgeMask;
+        float flow = 0.90 + 0.10 * sin(vUv.x * 16.0 - uTime * 3.2);
+        float xFade = smoothstep(0.0, 0.18, vUv.x) * smoothstep(1.0, 0.94, vUv.x);
+        float impactBoost = 1.0 + 0.45 * smoothstep(0.74, 0.98, vUv.x);
+        // Screen-space dither eliminates 8-bit banding on dark displays
+        float dither = (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 180.0;
         float alpha = (core * 1.15 + mid + halo) * xFade * flow * uIntensity;
-        vec3 col = mix(vec3(0.76, 0.9, 1.0), vec3(1.0, 1.0, 1.0), core) * impactBoost;
-        gl_FragColor = vec4(col, clamp(alpha, 0.0, 1.0));
+        vec3 col = mix(vec3(0.76, 0.9, 1.0), vec3(1.0, 1.0, 1.0), core) * impactBoost + dither;
+        gl_FragColor = vec4(max(col, 0.0), clamp(alpha + dither * edgeMask, 0.0, 1.0));
       }
     `,
   });
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(length, height), mat);
   return { mesh, mat };
+}
+
+/* --------------------------------------------------------------------------
+   Analytical Dithered Impact Flare (Zero 8-bit Concentric Ring Banding)
+   -------------------------------------------------------------------------- */
+function createImpactFlare(size = 2.6) {
+  const mat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      varying vec2 vUv;
+      void main() {
+        float r = length((vUv - 0.5) * 2.0);
+        float mask = smoothstep(1.0, 0.15, r);
+        float core = exp(-r * r * 28.0);
+        float glow = exp(-r * r * 6.5) * 0.42 * mask;
+        float dither = (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 160.0;
+        vec3 col = mix(vec3(0.72, 0.88, 1.0), vec3(1.0, 1.0, 1.0), core) + dither;
+        float alpha = clamp((core * 0.95 + glow) + dither * mask, 0.0, 1.0);
+        gl_FragColor = vec4(max(col, 0.0), alpha);
+      }
+    `,
+  });
+  return new THREE.Mesh(new THREE.PlaneGeometry(size, size), mat);
 }
 
 /* --------------------------------------------------------------------------
@@ -609,25 +644,16 @@ function initHero3D() {
   prism.rotation.set(0.08, -0.36, 0);
   stageGroup.add(prism);
 
-  // White input beam entering left facet from far left edge
-  const { mesh: inBeam, mat: inBeamMat } = createInputBeam(16, 1.45);
+  // White input beam entering left facet from far left edge (tall quad + dither = zero banding)
+  const { mesh: inBeam, mat: inBeamMat } = createInputBeam(16, 3.2);
   inBeam.position.set(-8.2, -0.78, 0.08);
   inBeam.rotation.z = 0.09;
   stageGroup.add(inBeam);
 
-  // Bright refractive impact flare on prism left facet
+  // Smooth analytical dithered refractive impact flare on prism left facet
   const glowTex = createGlowTexture();
-  const flareMat = new THREE.SpriteMaterial({
-    map: glowTex,
-    color: 0xffffff,
-    transparent: true,
-    opacity: 0.92,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-  });
-  const impactFlare = new THREE.Sprite(flareMat);
-  impactFlare.position.set(-0.52, -0.16, 0.55);
-  impactFlare.scale.set(1.65, 1.65, 1);
+  const impactFlare = createImpactFlare(2.4);
+  impactFlare.position.set(-0.52, -0.16, 0.52);
   stageGroup.add(impactFlare);
 
   // Full-spectrum rainbow dispersion fan sweeping all the way to far right edge
@@ -829,7 +855,7 @@ function initStory3D() {
   }
 
   // White VOD optical beam piercing through the waveform straight into the prism
-  const { mesh: storyInBeam, mat: storyInBeamMat } = createInputBeam(16, 1.25);
+  const { mesh: storyInBeam, mat: storyInBeamMat } = createInputBeam(16, 2.8);
   storyInBeam.position.set(-8.3, 0.15, 0.05);
   act1Group.add(storyInBeam);
 
@@ -1080,7 +1106,7 @@ function initFinale3D() {
   fRainbowMat.uniforms.uIntensity.value = 0.45;
   scene.add(fRainbow);
 
-  const { mesh: fBeam, mat: fBeamMat } = createInputBeam(14, 1.2);
+  const { mesh: fBeam, mat: fBeamMat } = createInputBeam(14, 2.6);
   fBeam.position.set(-7.4, -1.75, -1.9);
   fBeam.rotation.z = 0.02;
   fBeamMat.uniforms.uIntensity.value = 0.45;
