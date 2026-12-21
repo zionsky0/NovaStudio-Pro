@@ -177,6 +177,64 @@
     return v < min ? min : v > max ? max : v;
   }
 
+  /* ------------------------------------------------------------------------
+     Cinematic multi-plane hero + panoramic scroll story
+     ------------------------------------------------------------------------ */
+  var cine = document.getElementById('hero');
+  var cineLayers = cine ? Array.prototype.slice.call(cine.querySelectorAll('.cine-layer')) : [];
+  var cineCopy = document.getElementById('cine-copy');
+  var story = document.getElementById('story');
+  var storyPano = document.getElementById('story-pano');
+  var storyChaps = story ? Array.prototype.slice.call(story.querySelectorAll('[data-chap]')) : [];
+  var storyBars = story ? Array.prototype.slice.call(story.querySelectorAll('.story-progress span')) : [];
+  var storyIdx = 0;
+
+  function updateCinematic() {
+    var vh = window.innerHeight || 900;
+    var vw = window.innerWidth || 1440;
+    var motion = prefersReducedMotion ? 0 : 1;
+
+    if (cine && cineLayers.length) {
+      var cr = cine.getBoundingClientRect();
+      if (cr.bottom > 0) {
+        var total = Math.max(cine.offsetHeight - vh, 1);
+        var p = clamp(-cr.top / total, 0, 1) * motion;
+        for (var i = 0; i < cineLayers.length; i++) {
+          var L = cineLayers[i];
+          var mx = parseFloat(L.getAttribute('data-mx')) || 0;
+          var my = parseFloat(L.getAttribute('data-my')) || 0;
+          var sy = parseFloat(L.getAttribute('data-sy')) || 0;
+          var sc = parseFloat(L.getAttribute('data-sc')) || 0;
+          var tx = pointerX * mx * motion;
+          var ty = pointerY * my * motion + p * sy * vh;
+          L.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,0) scale(' + (1 + p * sc).toFixed(4) + ')';
+          if (L.hasAttribute('data-fade')) L.style.opacity = clamp(1 - p * 1.9, 0, 1).toFixed(3);
+        }
+        if (cineCopy) {
+          cineCopy.style.opacity = clamp(1 - p * 2.6, 0, 1).toFixed(3);
+          cineCopy.style.transform = 'translate3d(0,' + (p * -0.06 * vh).toFixed(2) + 'px,0)';
+          cineCopy.style.pointerEvents = p > 0.35 ? 'none' : '';
+        }
+      }
+    }
+
+    if (story && storyPano) {
+      var sr = story.getBoundingClientRect();
+      if (sr.bottom > 0 && sr.top < vh) {
+        var stotal = Math.max(story.offsetHeight - vh, 1);
+        var sp = clamp(-sr.top / stotal, 0, 1);
+        var maxShift = Math.max(storyPano.offsetWidth - vw, 0);
+        storyPano.style.transform = 'translate3d(' + (-sp * maxShift).toFixed(1) + 'px,0,0) scale(' + (1.06 - sp * 0.06).toFixed(4) + ')';
+        var idx = Math.min(storyChaps.length - 1, Math.floor(sp * storyChaps.length));
+        if (idx !== storyIdx) {
+          storyIdx = idx;
+          storyChaps.forEach(function (c, j) { c.classList.toggle('is-active', j === idx); });
+          storyBars.forEach(function (b, j) { b.classList.toggle('is-active', j === idx); });
+        }
+      }
+    }
+  }
+
   function updateFrame() {
     var scrollY = window.scrollY || 0;
     smoothScrollY += (scrollY - smoothScrollY) * 0.14;
@@ -184,6 +242,8 @@
 
     pointerX += (targetPointerX - pointerX) * 0.08;
     pointerY += (targetPointerY - pointerY) * 0.08;
+
+    updateCinematic();
 
     // Topbar glass elevation
     if (topbar) {

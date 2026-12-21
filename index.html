@@ -24,13 +24,14 @@
   <link rel="apple-touch-icon" href="https://novastudiopro.tech/logo.png" />
 
   <!-- Preload Hero 3D Parallax Assets for instant above-the-fold paint & zero CLS -->
-  <link rel="preload" as="image" type="image/webp" href="assets/studio/hero-z2-studio.webp" fetchpriority="high" />
-  <link rel="preload" as="image" type="image/webp" href="assets/studio/hero-z4-prism.webp" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="assets/scene/hero-bg.webp" media="(min-width: 769px)" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="assets/scene/hero-prism.webp" media="(min-width: 769px)" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="assets/scene/hero-bg-sm.webp" media="(max-width: 768px)" fetchpriority="high" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles/main.css?v=20261221h" />
+  <link rel="stylesheet" href="styles/main.css?v=20261221i" />
 </head>
 <body>
   <!-- Floating Smoked-Glass Navigation -->
@@ -57,57 +58,107 @@
 
   <main>
     <!-- ======================================================================
-         SECTION 1: LAYERED 3D HERO (5-LAYER PIXEL-ALIGNED PARALLAX SHOWCASE)
+         SECTION 1: CINEMATIC MULTI-PLANE HERO (scroll + mouse parallax)
+         Layers: sky/desert → headline → glass prism & light → foreground dune
          ====================================================================== -->
-    <header id="hero" class="hero">
-      <div class="hero-copy">
-        <div class="hero-beta-bar">
-          <span class="hero-beta-lead">
-            <span class="hero-beta-dot" aria-hidden="true"></span>
-            <span class="hero-beta-tag">IN BETA</span>
-          </span>
-          <span class="beta-sep" aria-hidden="true">·</span>
-          <span class="hero-beta-msg">Email <a href="mailto:contact@novastudiopro.tech">contact@novastudiopro.tech</a> to enquire about access keys</span>
+    <header id="hero" class="cine">
+      <div class="cine-sticky">
+        <div class="cine-layer cine-bg" data-mx="-6" data-my="-4" data-sy="-0.04" data-sc="0.05" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 768px)" srcset="assets/scene/hero-bg-sm.webp" />
+            <img src="assets/scene/hero-bg.webp" alt="" width="2560" height="1440" fetchpriority="high" decoding="async" />
+          </picture>
         </div>
 
-        <div class="hero-eyebrow">
-          <span><span data-price-short>£20</span> Once</span>
-          <span class="sep" aria-hidden="true">/</span>
-          <span>No Subscriptions</span>
-          <span class="sep" aria-hidden="true">/</span>
-          <span>100% Local GPU &amp; CPU</span>
+        <div class="cine-layer cine-title" data-mx="-12" data-my="-7" data-sy="-0.16" data-sc="0" data-fade="1">
+          <div class="cine-eyebrow"><span data-price-short>£20</span> once · No subscriptions · 100% local</div>
+          <h1 class="cine-h1">Clip 3-hour VODs<br /><span>into viral shorts.</span></h1>
         </div>
 
-        <h1 class="hero-headline">
-          Clip 3-Hour VODs into<br />
-          <span class="accent-phrase">Viral Shorts in Seconds.</span>
-        </h1>
-
-        <p class="hero-sub">
-          Search thousands of YouTube transcripts instantly, stitch AI Story Arcs, track dual streamer facecams, and render <strong>4K locally on your GPU or CPU</strong> — no subscriptions, no watermarks.
-        </p>
-
-        <div class="hero-actions">
-          <a href="https://buy.polar.sh/polar_cl_s8cLxZLGMAfxM5zNZONACW07joNk4EiOHCkw840woL0" target="_blank" rel="noopener" class="btn btn-primary">
-            Buy Lifetime — <span data-price-short>£20</span>
-          </a>
-          <a href="#download" class="btn btn-secondary">
-            Download Free Trial
-          </a>
+        <div class="cine-layer cine-prism" data-mx="-20" data-my="-10" data-sy="0" data-sc="0.32" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 768px)" srcset="assets/scene/hero-prism-sm.webp" />
+            <img src="assets/scene/hero-prism.webp" alt="" width="2560" height="1440" fetchpriority="high" decoding="async" />
+          </picture>
         </div>
 
-        <div class="hero-specs">
-          <span>Windows 10/11 &amp; macOS Apple Silicon</span>
-          <span class="dot" aria-hidden="true">·</span>
-          <span>NVENC / AMF / QSV / VideoToolbox</span>
-          <span class="dot" aria-hidden="true">·</span>
-          <span>Instant Polar.sh Key</span>
-          <span class="dot" aria-hidden="true">·</span>
-          <span>Works Offline</span>
+        <div class="cine-layer cine-dune" data-mx="-36" data-my="-14" data-sy="0.24" data-sc="0.12" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 768px)" srcset="assets/scene/hero-dune-sm.webp" />
+            <img src="assets/scene/hero-dune.webp" alt="" width="2560" height="1440" fetchpriority="high" decoding="async" />
+          </picture>
+        </div>
+
+        <div class="cine-vignette" aria-hidden="true"></div>
+
+        <div class="cine-copy" id="cine-copy">
+          <p class="cine-sub">
+            Search thousands of YouTube transcripts, stitch AI Story Arcs, track dual facecams and render <strong>4K on your own GPU</strong> — no cloud, no watermarks.
+          </p>
+          <div class="hero-actions">
+            <a href="https://buy.polar.sh/polar_cl_s8cLxZLGMAfxM5zNZONACW07joNk4EiOHCkw840woL0" target="_blank" rel="noopener" class="btn btn-primary">
+              Buy Lifetime — <span data-price-short>£20</span>
+            </a>
+            <a href="#download" class="btn btn-secondary">
+              Download Free Trial
+            </a>
+          </div>
+          <div class="hero-beta-bar">
+            <span class="hero-beta-lead">
+              <span class="hero-beta-dot" aria-hidden="true"></span>
+              <span class="hero-beta-tag">IN BETA</span>
+            </span>
+            <span class="beta-sep" aria-hidden="true">·</span>
+            <span class="hero-beta-msg">Email <a href="mailto:contact@novastudiopro.tech">contact@novastudiopro.tech</a> for access keys</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         SECTION 2: SCROLL STORY — panoramic scene pans as you scroll
+         ====================================================================== -->
+    <section id="story" class="story" aria-label="How NovaStudio Pro works">
+      <div class="story-sticky">
+        <div class="story-pano" id="story-pano" aria-hidden="true">
+          <img src="assets/scene/story-pano.webp" alt="" width="2560" height="1440" loading="lazy" decoding="async" />
+        </div>
+        <div class="story-shade" aria-hidden="true"></div>
+
+        <div class="story-chapters">
+          <div class="story-chap is-active" data-chap="0">
+            <span class="story-k">01 — The stream</span>
+            <h2>One 3-hour VOD.</h2>
+            <p>Drop a YouTube link, a whole channel, or a local MP4/MKV. Every word gets indexed with timestamps — straight to your disk.</p>
+          </div>
+          <div class="story-chap" data-chap="1">
+            <span class="story-k">02 — The engine</span>
+            <h2>Split by local AI.</h2>
+            <p>Offline Whisper, viral scoring and dual-cam face tracking run on your own GPU or CPU. Nothing is ever uploaded.</p>
+          </div>
+          <div class="story-chap" data-chap="2">
+            <span class="story-k">03 — The output</span>
+            <h2>Dozens of viral shorts.</h2>
+            <p>Story Arcs, kinetic captions and 9:16 reframing, exported in 4K at 8–15× realtime. Ready to post.</p>
+          </div>
+        </div>
+
+        <div class="story-progress" aria-hidden="true"><span class="is-active"></span><span></span><span></span></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: THE STUDIO — layered product showcase
+         ====================================================================== -->
+    <section id="studio" class="hero studio-band">
+      <div class="container">
+        <div class="sec-head is-centered" data-reveal>
+          <div class="sec-kicker">The Studio</div>
+          <h2>Everything happens on your machine.</h2>
+          <p class="sec-sub">Transcript search, AI clip scouting, 9:16 reframing and a full timeline — in one desktop app for Windows and macOS.</p>
         </div>
       </div>
 
-      <!-- 4-Layer Pixel-Aligned 3D Parallax Stage over pure CSS architectural studio backdrop -->
       <div id="hero-parallax-stage" class="hero-parallax-stage" aria-label="NovaStudio Pro 3D layered studio showcase">
         <div class="hero-stage-floor" aria-hidden="true"></div>
         <div class="hero-parallax-rig" id="hero-parallax-rig">
@@ -134,7 +185,7 @@
 
         <div class="hero-stage-fade" aria-hidden="true"></div>
       </div>
-    </header>
+    </section>
 
     <!-- ======================================================================
          SECTION 2: 5-STEP GUIDED SIMPLE MODE (INTERACTIVE PRODUCT SHOWCASE)
@@ -937,6 +988,6 @@
     </div>
   </footer>
 
-  <script src="scripts/app.js?v=20261221h" defer></script>
+  <script src="scripts/app.js?v=20261221i" defer></script>
 </body>
 </html>

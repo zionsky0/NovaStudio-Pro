@@ -2791,3 +2791,349 @@ footer {
     opacity: 1 !important;
   }
 }
+
+
+/* ==========================================================================
+   CINEMATIC MULTI-PLANE HERO (sky → headline → prism → dune)
+   ========================================================================== */
+
+.cine {
+  position: relative;
+  height: 185vh;
+  background: #060709;
+}
+
+.cine-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.cine-layer {
+  position: absolute;
+  inset: -5%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.cine-layer picture,
+.cine-layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cine-layer img {
+  object-fit: cover;
+  object-position: 50% 58%;
+}
+
+.cine-bg { z-index: 1; }
+.cine-prism { z-index: 3; transform-origin: 50% 56%; }
+.cine-dune { z-index: 4; transform-origin: 50% 100%; }
+
+/* Headline sits BETWEEN the sky and the glass prism (sandwiched in depth) */
+.cine-title {
+  z-index: 2;
+  inset: auto;
+  left: 0;
+  right: 0;
+  top: calc(var(--nav-h) + 5.5vh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 24px;
+}
+
+.cine-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 240, 0.7);
+  margin-bottom: clamp(12px, 2vh, 22px);
+}
+
+.cine-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 7vw, 116px);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  color: #ffffff;
+  text-shadow: 0 12px 60px rgba(6, 7, 9, 0.6);
+}
+
+.cine-h1 span {
+  background: linear-gradient(100deg, #ffffff 0%, #e2e8f0 40%, #bae6fd 75%, #c4b5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cine-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(6, 7, 9, 0.94) 0%, rgba(6, 7, 9, 0.6) 20%, rgba(6, 7, 9, 0) 46%),
+    linear-gradient(to bottom, rgba(6, 7, 9, 0.65) 0%, rgba(6, 7, 9, 0) 16%);
+}
+
+.cine-copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(22px, 4.5vh, 52px);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 0 24px;
+  text-align: center;
+  will-change: transform, opacity;
+}
+
+.cine-sub {
+  max-width: 640px;
+  font-size: clamp(14.5px, 1.15vw, 17px);
+  line-height: 1.55;
+  color: #cfd7e3;
+  text-shadow: 0 2px 20px rgba(6, 7, 9, 0.9);
+}
+
+.cine-sub strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.cine-copy .hero-actions {
+  margin: 0;
+}
+
+.cine-copy .hero-beta-bar {
+  margin: 0;
+  background: rgba(10, 12, 16, 0.6);
+}
+
+/* ==========================================================================
+   SCROLL STORY — panoramic scene pans left→right with chapter captions
+   ========================================================================== */
+
+.story {
+  position: relative;
+  height: 340vh;
+  background: #060709;
+}
+
+.story-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.story-pano {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: max(150vw, calc(100vh * 1.7778 * 1.15));
+  will-change: transform;
+  transform-origin: 0 55%;
+}
+
+.story-pano img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+  display: block;
+}
+
+.story-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(6, 7, 9, 0.9) 0%, rgba(6, 7, 9, 0.35) 34%, rgba(6, 7, 9, 0) 58%),
+    linear-gradient(to bottom, rgba(6, 7, 9, 0.9) 0%, rgba(6, 7, 9, 0) 20%);
+}
+
+.story-chapters {
+  position: absolute;
+  left: max(24px, calc((100vw - 1180px) / 2 + 24px));
+  bottom: clamp(56px, 11vh, 120px);
+  width: min(560px, calc(100vw - 48px));
+  height: 280px;
+}
+
+.story-chap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.6s var(--ease-out), transform 0.7s var(--ease-out);
+  pointer-events: none;
+}
+
+.story-chap.is-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.story-k {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ice);
+  margin-bottom: 14px;
+}
+
+.story-chap h2 {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 5vw, 76px);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.story-chap p {
+  max-width: 470px;
+  font-size: clamp(15px, 1.2vw, 17.5px);
+  line-height: 1.6;
+  color: #c5cedb;
+}
+
+.story-progress {
+  position: absolute;
+  right: max(24px, calc((100vw - 1180px) / 2 + 24px));
+  bottom: clamp(56px, 11vh, 120px);
+  display: flex;
+  gap: 8px;
+}
+
+.story-progress span {
+  width: 26px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.22);
+  transition: width 0.4s var(--ease-out), background-color 0.4s ease;
+}
+
+.story-progress span.is-active {
+  width: 52px;
+  background: #ffffff;
+}
+
+/* Studio band (re-uses the CSS grid + glow from .hero) */
+.studio-band {
+  padding-top: clamp(96px, 11vw, 150px);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.studio-band .sec-head {
+  margin-bottom: 0;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  .cine {
+    height: 150vh;
+  }
+
+  .cine-layer:not(.cine-title) {
+    inset: -4% -4% 14% -4%;
+  }
+
+  .cine-title {
+    top: calc(var(--nav-h) + 4vh);
+  }
+
+  .cine-eyebrow {
+    font-size: 9.5px;
+    letter-spacing: 0.1em;
+  }
+
+  .cine-h1 {
+    font-size: clamp(38px, 11vw, 56px);
+  }
+
+  .cine-vignette {
+    background:
+      linear-gradient(to top, #060709 0%, rgba(6, 7, 9, 0.92) 26%, rgba(6, 7, 9, 0) 52%),
+      linear-gradient(to bottom, rgba(6, 7, 9, 0.6) 0%, rgba(6, 7, 9, 0) 14%);
+  }
+
+  .cine-copy {
+    gap: 12px;
+    padding: 0 18px;
+  }
+
+  .cine-sub {
+    font-size: 14px;
+  }
+
+  .cine-copy .hero-actions {
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cine-copy .hero-actions .btn {
+    width: 100%;
+  }
+
+  .cine-copy .hero-beta-bar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: none;
+    width: auto;
+  }
+
+  .story {
+    height: 300vh;
+  }
+
+  .story-pano {
+    width: calc(100vh * 1.7778 * 1.05);
+  }
+
+  .story-chapters {
+    height: 240px;
+    bottom: 64px;
+  }
+
+  .story-progress {
+    bottom: 32px;
+    left: 24px;
+    right: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cine {
+    height: auto;
+  }
+
+  .cine-sticky {
+    position: relative;
+  }
+
+  .cine-layer {
+    transform: none !important;
+  }
+}
