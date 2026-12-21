@@ -3914,3 +3914,164 @@ main {
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 }
+
+/* ==========================================================================
+   SMOKED-GLASS MODALS (Post-Download Install Guide & 30s Demo Lightbox)
+   ========================================================================== */
+
+.demo-trigger-wrap {
+  margin-top: 18px;
+}
+
+.nova-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.nova-modal[hidden] {
+  display: none;
+}
+
+.nova-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 5, 8, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.nova-modal-card {
+  position: relative;
+  z-index: 1;
+  width: min(500px, 100%);
+  padding: 26px 26px 24px;
+  border-radius: var(--radius-md);
+  background: rgba(11, 14, 21, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 36px 90px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+}
+
+.nova-modal-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, #38bdf8 25%, #34d399 55%, #c4b5fd 85%, transparent 100%);
+}
+
+.nova-modal-card.is-video {
+  width: min(920px, 100%);
+  padding: 18px 20px 20px;
+}
+
+.nova-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.nova-modal-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--emerald);
+}
+
+.nova-modal-close {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-btn);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-secondary);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nova-modal-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.nova-modal-card h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.nova-modal-sub {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  margin-bottom: 16px;
+}
+
+.nova-modal-steps {
+  list-style: none;
+  counter-reset: dlstep;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.nova-modal-steps li {
+  counter-increment: dlstep;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 11px 13px;
+  border-radius: var(--radius-btn);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #dce4f0;
+}
+
+.nova-modal-steps li::before {
+  content: "0" counter(dlstep);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ice);
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.nova-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.nova-video-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-btn);
+  overflow: hidden;
+  background: #050608;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nova-video-wrap video,
+.nova-video-wrap iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+}

@@ -27,7 +27,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles/main.css?v=20261221n" />
+  <link rel="stylesheet" href="styles/main.css?v=20261221p" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "NovaStudio Pro",
+    "operatingSystem": "Windows 10, Windows 11, macOS Apple Silicon",
+    "applicationCategory": "MultimediaApplication",
+    "description": "100% local AI video clipper, 10,000-VOD phrase search, dual-cam streamer split, and 4K GPU studio. Pay £20 once, own forever.",
+    "url": "https://novastudiopro.tech/",
+    "image": "https://novastudiopro.tech/og-preview.png",
+    "offers": {
+      "@type": "Offer",
+      "price": "20",
+      "priceCurrency": "GBP",
+      "availability": "https://schema.org/InStock",
+      "url": "https://buy.polar.sh/polar_cl_s8cLxZLGMAfxM5zNZONACW07joNk4EiOHCkw840woL0"
+    }
+  }
+  </script>
 </head>
 <body>
   <!-- Floating Smoked-Glass Navigation -->
@@ -85,10 +104,10 @@
           <div class="hero-beta-bar">
             <span class="hero-beta-lead">
               <span class="hero-beta-dot" aria-hidden="true"></span>
-              <span class="hero-beta-tag">IN BETA</span>
+              <span class="hero-beta-tag">EARLY ACCESS</span>
             </span>
             <span class="beta-sep" aria-hidden="true">·</span>
-            <span class="hero-beta-msg">Email <a href="mailto:contact@novastudiopro.tech">contact@novastudiopro.tech</a> for access keys</span>
+            <span class="hero-beta-msg">Lock in <strong data-price-short>£20</strong> lifetime before price increases</span>
           </div>
         </div>
       </div>
@@ -133,6 +152,11 @@
           <div class="sec-kicker">The Studio</div>
           <h2>Everything runs on your machine.</h2>
           <p class="sec-sub">One native desktop app for Windows &amp; Apple Silicon.</p>
+          <div class="demo-trigger-wrap" id="demo-trigger-wrap" hidden>
+            <button type="button" class="btn btn-secondary btn-sm" id="demo-trigger">
+              ▶ Watch 30s Demo
+            </button>
+          </div>
         </div>
       </div>
 
@@ -393,7 +417,7 @@
               Buy Lifetime License — <span data-price-short>£20</span>
             </a>
             <p class="polar-note">
-              Card &amp; Apple Pay · approx. <span data-price-short>£20</span> <span data-price-code>GBP</span>
+              Card &amp; Apple Pay · approx. <span data-price-short>£20</span> <span data-price-code>GBP</span> · Free download lets you test everything on your own machine first.
             </p>
           </div>
 
@@ -406,7 +430,7 @@
             </div>
 
             <div class="buy-dl-stack">
-              <a href="https://github.com/zionsky0/NovaStudio-Pro/releases/latest/download/NovaStudio-Pro-Setup.exe" class="dl-card">
+              <a href="https://github.com/zionsky0/NovaStudio-Pro/releases/latest/download/NovaStudio-Pro-Setup.exe" class="dl-card" data-dl-os="win">
                 <div>
                   <div class="dl-title">Windows 10 / 11</div>
                   <div class="dl-sub">1-Click Setup · FFmpeg bundled</div>
@@ -414,7 +438,7 @@
                 <span class="dl-ext">SETUP.EXE</span>
               </a>
 
-              <a href="https://github.com/zionsky0/NovaStudio-Pro/releases/latest/download/NovaStudio-Pro-macOS-AppleSilicon.zip" class="dl-card">
+              <a href="https://github.com/zionsky0/NovaStudio-Pro/releases/latest/download/NovaStudio-Pro-macOS-AppleSilicon.zip" class="dl-card" data-dl-os="mac">
                 <div>
                   <div class="dl-title">macOS Apple Silicon</div>
                   <div class="dl-sub">M1–M4 Native · VideoToolbox GPU</div>
@@ -446,7 +470,7 @@
           <details class="faq" open>
             <summary>Is it really £20 once with no subscription?</summary>
             <p>
-              Yes. Everything runs locally on your own computer, so there are zero cloud rendering fees. Pay once via Polar.sh and own it forever.
+              Yes. Everything runs locally on your own computer, so there are zero cloud rendering fees. The free download lets you test everything on your own machine before paying £20 once via Polar.sh.
             </p>
           </details>
 
@@ -509,7 +533,39 @@
     </div>
   </footer>
 
-  <script src="scripts/app.js?v=20261221n" defer></script>
-  <script type="module" src="scripts/scene3d.js?v=20261221n"></script>
+  <!-- Post-Download First-Launch Guide Modal (Windows SmartScreen / macOS Gatekeeper) -->
+  <div id="dl-modal" class="nova-modal" role="dialog" aria-modal="true" aria-labelledby="dl-modal-title" hidden>
+    <div class="nova-modal-backdrop" data-close-modal></div>
+    <div class="nova-modal-card">
+      <div class="nova-modal-head">
+        <span class="nova-modal-tag" id="dl-modal-tag">DOWNLOAD STARTED</span>
+        <button type="button" class="nova-modal-close" data-close-modal aria-label="Close">×</button>
+      </div>
+      <h3 id="dl-modal-title">Quick 2-Step First Launch</h3>
+      <p class="nova-modal-sub">We're completing code-signing verification, so your OS may show an unverified prompt on first run — the installer is 100% clean.</p>
+      <ol class="nova-modal-steps" id="dl-modal-steps"></ol>
+      <div class="nova-modal-actions">
+        <a href="https://buy.polar.sh/polar_cl_s8cLxZLGMAfxM5zNZONACW07joNk4EiOHCkw840woL0" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+          Unlock 4K Pro — <span data-price-short>£20</span>
+        </a>
+        <button type="button" class="btn btn-secondary btn-sm" data-close-modal>Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 30s Demo Video Lightbox (auto-activates when DEMO_VIDEO_URL is set in scripts/app.js) -->
+  <div id="demo-modal" class="nova-modal" role="dialog" aria-modal="true" aria-label="NovaStudio Pro 30-second demo" hidden>
+    <div class="nova-modal-backdrop" data-close-modal></div>
+    <div class="nova-modal-card is-video">
+      <div class="nova-modal-head">
+        <span class="nova-modal-tag">NOVASTUDIO PRO · 30S DEMO</span>
+        <button type="button" class="nova-modal-close" data-close-modal aria-label="Close">×</button>
+      </div>
+      <div class="nova-video-wrap" id="demo-video-slot"></div>
+    </div>
+  </div>
+
+  <script src="scripts/app.js?v=20261221p" defer></script>
+  <script type="module" src="scripts/scene3d.js?v=20261221p"></script>
 </body>
 </html>

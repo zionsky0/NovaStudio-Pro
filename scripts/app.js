@@ -511,4 +511,68 @@
           .catch(function () {});
       });
   }
+  /* ------------------------------------------------------------------------
+     9. Post-Download First-Launch Guide Modal & 30s Demo Video Lightbox
+     ------------------------------------------------------------------------ */
+  // Drop a local MP4 path (e.g. 'assets/demo.mp4') or YouTube embed URL here to auto-enable the "Watch 30s Demo" button:
+  var DEMO_VIDEO_URL = '';
+
+  var dlModal = document.getElementById('dl-modal');
+  var dlModalTag = document.getElementById('dl-modal-tag');
+  var dlModalTitle = document.getElementById('dl-modal-title');
+  var dlModalSteps = document.getElementById('dl-modal-steps');
+  var demoTriggerWrap = document.getElementById('demo-trigger-wrap');
+  var demoTrigger = document.getElementById('demo-trigger');
+  var demoModal = document.getElementById('demo-modal');
+  var demoVideoSlot = document.getElementById('demo-video-slot');
+
+  function closeAllModals() {
+    if (dlModal) dlModal.hidden = true;
+    if (demoModal) {
+      demoModal.hidden = true;
+      if (demoVideoSlot) demoVideoSlot.innerHTML = '';
+    }
+  }
+
+  document.querySelectorAll('[data-close-modal]').forEach(function (el) {
+    el.addEventListener('click', closeAllModals);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeAllModals();
+  });
+
+  document.querySelectorAll('[data-dl-os]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (!dlModal || !dlModalSteps) return;
+      var os = link.getAttribute('data-dl-os');
+      if (os === 'mac') {
+        if (dlModalTag) dlModalTag.textContent = 'MACOS DOWNLOAD STARTED';
+        if (dlModalTitle) dlModalTitle.textContent = 'First Launch on macOS';
+        dlModalSteps.innerHTML =
+          '<li><span>Unzip <strong>NovaStudio-Pro-macOS-AppleSilicon.zip</strong> and drag <strong>NovaStudio Pro.app</strong> into Applications.</span></li>' +
+          '<li><span>For first launch only: <strong>Right-click → Open</strong> (or allow in System Settings → Privacy &amp; Security).</span></li>';
+      } else {
+        if (dlModalTag) dlModalTag.textContent = 'WINDOWS DOWNLOAD STARTED';
+        if (dlModalTitle) dlModalTitle.textContent = 'First Launch on Windows';
+        dlModalSteps.innerHTML =
+          '<li><span>Open <strong>NovaStudio-Pro-Setup.exe</strong> once your browser finishes downloading.</span></li>' +
+          '<li><span>If Windows SmartScreen appears, click <strong>More info → Run anyway</strong> to complete setup.</span></li>';
+      }
+      dlModal.hidden = false;
+    });
+  });
+
+  if (DEMO_VIDEO_URL && demoTriggerWrap && demoTrigger && demoModal && demoVideoSlot) {
+    demoTriggerWrap.hidden = false;
+    demoTrigger.addEventListener('click', function () {
+      var isYouTube = /youtube\.com|youtu\.be/.test(DEMO_VIDEO_URL);
+      if (isYouTube) {
+        demoVideoSlot.innerHTML = '<iframe src="' + DEMO_VIDEO_URL + '" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+      } else {
+        demoVideoSlot.innerHTML = '<video src="' + DEMO_VIDEO_URL + '" controls autoplay playsinline></video>';
+      }
+      demoModal.hidden = false;
+    });
+  }
 })();
