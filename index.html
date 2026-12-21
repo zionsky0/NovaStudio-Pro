@@ -23,15 +23,11 @@
   <link rel="icon" type="image/svg+xml" href="logo.svg" />
   <link rel="apple-touch-icon" href="https://novastudiopro.tech/logo.png" />
 
-  <!-- Preload Hero 3D Parallax Assets for instant above-the-fold paint & zero CLS -->
-  <link rel="preload" as="image" type="image/webp" href="assets/scene/hero-bg.webp?v=x4" media="(min-width: 769px)" fetchpriority="high" />
-  <link rel="preload" as="image" type="image/webp" href="assets/scene/hero-prism.webp?v=x4" media="(min-width: 769px)" fetchpriority="high" />
-  <link rel="preload" as="image" type="image/webp" href="assets/scene/hero-bg-sm.webp?v=x4" media="(max-width: 768px)" fetchpriority="high" />
-
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles/main.css?v=20261221i" />
+  <link rel="stylesheet" href="styles/main.css?v=20261221j" />
 </head>
 <body>
   <!-- Floating Smoked-Glass Navigation -->
@@ -58,36 +54,19 @@
 
   <main>
     <!-- ======================================================================
-         SECTION 1: CINEMATIC MULTI-PLANE HERO (scroll + mouse parallax)
-         Layers: sky/desert → headline → glass prism & light → foreground dune
+         SECTION 1: REAL-TIME 3D WEBGL HERO (scroll + mouse parallax)
+         Layers: obsidian studio backdrop → headline → 3D glass prism & light
          ====================================================================== -->
     <header id="hero" class="cine">
       <div class="cine-sticky">
-        <div class="cine-layer cine-bg" data-mx="-6" data-my="-4" data-sy="-0.04" data-sc="0.05" aria-hidden="true">
-          <picture>
-            <source media="(max-width: 768px)" srcset="assets/scene/hero-bg-sm.webp?v=x4" />
-            <img src="assets/scene/hero-bg.webp?v=x4" alt="" width="3200" height="1800" fetchpriority="high" decoding="async" />
-          </picture>
-        </div>
+        <div class="cine-studio-bg" aria-hidden="true"></div>
 
         <div class="cine-layer cine-title" data-mx="-12" data-my="-7" data-sy="-0.16" data-sc="0" data-fade="1">
           <div class="cine-eyebrow"><span data-price-short>£20</span> once · No subscriptions · 100% local</div>
           <h1 class="cine-h1">Clip 3-hour VODs<br /><span>into viral shorts.</span></h1>
         </div>
 
-        <div class="cine-layer cine-prism" data-mx="-20" data-my="-10" data-sy="0" data-sc="0.32" aria-hidden="true">
-          <picture>
-            <source media="(max-width: 768px)" srcset="assets/scene/hero-prism-sm.webp?v=x4" />
-            <img src="assets/scene/hero-prism.webp?v=x4" alt="" width="3200" height="1800" fetchpriority="high" decoding="async" />
-          </picture>
-        </div>
-
-        <div class="cine-layer cine-dune" data-mx="-36" data-my="-14" data-sy="0.24" data-sc="0.12" aria-hidden="true">
-          <picture>
-            <source media="(max-width: 768px)" srcset="assets/scene/hero-dune-sm.webp?v=x4" />
-            <img src="assets/scene/hero-dune.webp?v=x4" alt="" width="3200" height="1800" fetchpriority="high" decoding="async" />
-          </picture>
-        </div>
+        <canvas id="hero-3d" class="cine-3d" aria-hidden="true"></canvas>
 
         <div class="cine-vignette" aria-hidden="true"></div>
 
@@ -116,13 +95,11 @@
     </header>
 
     <!-- ======================================================================
-         SECTION 2: SCROLL STORY — panoramic scene pans as you scroll
+         SECTION 2: 3D SCROLL STORY — real-time 3D camera pans across 3 acts
          ====================================================================== -->
     <section id="story" class="story" aria-label="How NovaStudio Pro works">
       <div class="story-sticky">
-        <div class="story-pano" id="story-pano" aria-hidden="true">
-          <img src="assets/scene/story-pano.webp?v=x4" alt="" width="3200" height="1800" loading="lazy" decoding="async" />
-        </div>
+        <canvas id="story-3d" class="story-3d" aria-hidden="true"></canvas>
         <div class="story-shade" aria-hidden="true"></div>
 
         <div class="story-chapters">
@@ -988,6 +965,7 @@
     </div>
   </footer>
 
-  <script src="scripts/app.js?v=20261221i" defer></script>
+  <script src="scripts/app.js?v=20261221j" defer></script>
+  <script type="module" src="scripts/scene3d.js?v=20261221j"></script>
 </body>
 </html>

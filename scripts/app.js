@@ -218,13 +218,15 @@
       }
     }
 
-    if (story && storyPano) {
+    if (story && storyChaps.length) {
       var sr = story.getBoundingClientRect();
       if (sr.bottom > 0 && sr.top < vh) {
         var stotal = Math.max(story.offsetHeight - vh, 1);
         var sp = clamp(-sr.top / stotal, 0, 1);
-        var maxShift = Math.max(storyPano.offsetWidth - vw, 0);
-        storyPano.style.transform = 'translate3d(' + (-sp * maxShift).toFixed(1) + 'px,0,0) scale(' + (1.06 - sp * 0.06).toFixed(4) + ')';
+        if (storyPano) {
+          var maxShift = Math.max(storyPano.offsetWidth - vw, 0);
+          storyPano.style.transform = 'translate3d(' + (-sp * maxShift).toFixed(1) + 'px,0,0) scale(' + (1.06 - sp * 0.06).toFixed(4) + ')';
+        }
         var idx = Math.min(storyChaps.length - 1, Math.floor(sp * storyChaps.length));
         if (idx !== storyIdx) {
           storyIdx = idx;
