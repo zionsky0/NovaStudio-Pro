@@ -1,10 +1,10 @@
 {
-  "version": "5.1.4",
-  "tag": "v5.1.4",
+  "version": "5.1.5",
+  "tag": "v5.1.5",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.4/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "0edc73e9f43ecd3e0d71d29c502e94099e350905b2d96c2fb61e2dc34836707e",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.4/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "228af7c3a01c1b4e90408bebd55f44534cf8d9febb00ce7bbae3d7090dc286c3",
-  "notes": "NovaStudio Pro v5.1.4: Uncapped Director Refine (removes 500-clip cap with ultra-compact mega_triage for 3,000+ clips) + 1-click Download .txt prompt file for AI Studio / Gemini / Claude, plus per-clip local Neural YuNet split-screen face detection and verified auto-updater."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.5/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "d6c60db5687f2b1a4616773f5c6cf7347e2dc58dd34b9cf50820ea9c0e366870",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.5/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "7a469a6a9c79c6df22a46436cc8d2430364ab57192f1a684baad44e437646544",
+  "notes": "NovaStudio Pro v5.1.5: Built-in Google Antigravity CLI (agy) AI brain (zero API keys, live models, 2-step setup), quality-first high-yield Director Refine (no 30-clip Auto cap), uncapped AI clip sessions with local disk persistence, and hardened macOS auto-updater."
 }
