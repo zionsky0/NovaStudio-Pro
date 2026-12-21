@@ -374,7 +374,7 @@ summary:focus-visible {
 
 .hero-headline {
   font-family: var(--font-display);
-  font-size: clamp(34px, 4.8vw, 68px);
+  font-size: clamp(38px, 5.4vw, 84px);
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.04em;
@@ -436,8 +436,11 @@ summary:focus-visible {
 .hero-parallax-stage {
   position: relative;
   z-index: 5;
-  width: min(100%, 1920px);
-  margin: clamp(4px, 1vh, 14px) auto 0;
+  flex: 0 0 auto;
+  /* Wider than the viewport so the prism's rainbow runs off the right edge naturally */
+  width: min(118vw, 2600px);
+  align-self: center;
+  margin: clamp(8px, 1.6vh, 22px) 0 0;
   aspect-ratio: 1606 / 608;
   perspective: 1600px;
   overflow: visible;
@@ -445,27 +448,17 @@ summary:focus-visible {
 }
 
 /* Reflective dark studio floor sheen & subtle hairline horizon beneath the floating app */
+/* Soft pool of light under the floating studio — radial only, no hard edges */
 .hero-stage-floor {
   position: absolute;
-  left: -15%;
-  right: -15%;
-  bottom: -4%;
-  height: 32%;
+  left: 18%;
+  right: 18%;
+  bottom: 0;
+  height: 30%;
   z-index: 1;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 46% 90% at 50% 100%, rgba(130, 185, 220, 0.16) 0%, rgba(24, 40, 56, 0.08) 44%, transparent 74%),
-    linear-gradient(to top, rgba(16, 26, 38, 0.30) 0%, rgba(10, 16, 24, 0.10) 48%, transparent 100%);
-}
-
-.hero-stage-floor::before {
-  content: "";
-  position: absolute;
-  left: 12%;
-  right: 12%;
-  top: 24%;
-  height: 1px;
-  background: linear-gradient(to right, transparent 0%, rgba(186, 230, 253, 0.14) 35%, rgba(255, 255, 255, 0.2) 50%, rgba(186, 230, 253, 0.14) 65%, transparent 100%);
+  background: radial-gradient(ellipse 50% 55% at 50% 72%, rgba(120, 180, 220, 0.17) 0%, rgba(30, 60, 90, 0.06) 46%, transparent 72%);
+  filter: blur(12px);
 }
 
 .hero-parallax-rig {
@@ -501,14 +494,7 @@ summary:focus-visible {
 
 /* Subtle bottom blend right at the very edge without clipping the prism base or rainbow */
 .hero-stage-fade {
-  position: absolute;
-  left: -10%;
-  right: -10%;
-  bottom: -6%;
-  height: 10%;
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(to top, #060709 0%, transparent 100%);
+  display: none;
 }
 
 /* Seamless rainbow continuation extending from prism all the way to the right viewport edge */
@@ -2630,13 +2616,13 @@ footer {
   }
 
   .hero-parallax-stage {
-    margin-top: 22px;
-    width: 100%;
-    aspect-ratio: 1606 / 680;
+    margin: 22px 0 0;
+    width: 124vw;
+    aspect-ratio: 1606 / 608;
   }
 
   .hero-parallax-rig {
-    transform: scale(1.06) !important;
+    transform: none !important;
   }
 
   .hero-z-layer {
