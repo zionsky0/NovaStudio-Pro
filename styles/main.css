@@ -436,37 +436,36 @@ summary:focus-visible {
 .hero-parallax-stage {
   position: relative;
   z-index: 5;
-  width: 100%;
-  max-width: 1460px;
-  margin: clamp(14px, 2.2vh, 28px) auto 0;
+  width: min(100%, 1920px);
+  margin: clamp(4px, 1vh, 14px) auto 0;
   aspect-ratio: 1606 / 608;
   perspective: 1600px;
-  overflow: hidden;
+  overflow: visible;
   background: transparent;
 }
 
 /* Reflective dark studio floor sheen & subtle hairline horizon beneath the floating app */
 .hero-stage-floor {
   position: absolute;
-  left: -20%;
-  right: -20%;
-  bottom: 0;
-  height: 30%;
+  left: -15%;
+  right: -15%;
+  bottom: -4%;
+  height: 32%;
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 42% 88% at 50% 100%, rgba(130, 185, 220, 0.14) 0%, rgba(24, 40, 56, 0.08) 42%, transparent 74%),
-    linear-gradient(to top, rgba(16, 26, 38, 0.34) 0%, rgba(10, 16, 24, 0.12) 48%, transparent 100%);
+    radial-gradient(ellipse 46% 90% at 50% 100%, rgba(130, 185, 220, 0.16) 0%, rgba(24, 40, 56, 0.08) 44%, transparent 74%),
+    linear-gradient(to top, rgba(16, 26, 38, 0.30) 0%, rgba(10, 16, 24, 0.10) 48%, transparent 100%);
 }
 
 .hero-stage-floor::before {
   content: "";
   position: absolute;
-  left: 15%;
-  right: 15%;
-  top: 22%;
+  left: 12%;
+  right: 12%;
+  top: 24%;
   height: 1px;
-  background: linear-gradient(to right, transparent 0%, rgba(186, 230, 253, 0.14) 35%, rgba(255, 255, 255, 0.18) 50%, rgba(186, 230, 253, 0.14) 65%, transparent 100%);
+  background: linear-gradient(to right, transparent 0%, rgba(186, 230, 253, 0.14) 35%, rgba(255, 255, 255, 0.2) 50%, rgba(186, 230, 253, 0.14) 65%, transparent 100%);
 }
 
 .hero-parallax-rig {
@@ -500,14 +499,14 @@ summary:focus-visible {
 .hero-z3 { z-index: 4; }
 .hero-z4 { z-index: 5; }
 
-/* Soft bottom fade only — keeps the pure CSS grid & glow seamlessly visible at left/right/top */
+/* Subtle bottom blend right at the very edge without clipping the prism base or rainbow */
 .hero-stage-fade {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 16%;
-  z-index: 8;
+  left: -10%;
+  right: -10%;
+  bottom: -6%;
+  height: 10%;
+  z-index: 0;
   pointer-events: none;
   background: linear-gradient(to top, #060709 0%, transparent 100%);
 }
