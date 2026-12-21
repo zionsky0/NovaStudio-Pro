@@ -14,11 +14,12 @@
   var topbar = document.getElementById('topbar');
 
   /* ------------------------------------------------------------------------
-     2. Hero 4-Layer 3D Parallax + Sandwiched Typography Engine (rAF)
+     2. Hero 5-Layer 3D Parallax Showcase Engine (rAF, translate3d only)
      ------------------------------------------------------------------------ */
   var heroEl = document.getElementById('hero');
-  var heroLayers = heroEl ? Array.prototype.slice.call(heroEl.querySelectorAll('[data-parallax-depth]')) : [];
-  var heroType = document.getElementById('hero-sandwich-type');
+  var heroStage = document.getElementById('hero-parallax-stage');
+  var heroRig = document.getElementById('hero-parallax-rig');
+  var heroZLayers = heroStage ? Array.prototype.slice.call(heroStage.querySelectorAll('.hero-z-layer')) : [];
 
   /* ------------------------------------------------------------------------
      3. Section 2: Apple-Style 3D Perspective Reveal
@@ -170,35 +171,32 @@
     if (!prefersReducedMotion) {
       var motionScale = isMobileViewport || isCoarsePointer ? 0.35 : 1;
 
-      // A) Hero 4-layer 3D depth parallax + sandwiched typography descent behind prism (desktop/tablet)
-      if (heroEl && !isCompactHero) {
-        var heroHeight = heroEl.offsetHeight || 860;
-        var heroProgress = clamp(smoothScrollY / heroHeight, 0, 1.25);
+      // A) Hero 5-layer 3D depth parallax (scroll + smooth pointer tilt on desktop/tablet)
+      if (heroStage && heroZLayers.length && !isCompactHero) {
+        var stageRect = heroStage.getBoundingClientRect();
+        var vhHero = window.innerHeight || 900;
+        if (stageRect.bottom > -120 && stageRect.top < vhHero + 120) {
+          // Scroll progress (-1 to 1 centered as stage scrolls through viewport)
+          var centerOffset = (stageRect.top + stageRect.height * 0.5 - vhHero * 0.62) / vhHero;
+          var sp = clamp(centerOffset, -1, 1);
 
-        if (heroProgress <= 1.2) {
-          for (var i = 0; i < heroLayers.length; i++) {
-            var layer = heroLayers[i];
-            var depth = parseFloat(layer.getAttribute('data-parallax-depth')) || 0;
-            var px = parseFloat(layer.getAttribute('data-pointer-shift')) || 0;
-
-            var translateY = smoothScrollY * depth * motionScale;
-            var shiftX = pointerX * px * motionScale;
-            var shiftY = pointerY * (px * 0.45) * motionScale;
-            var scale = 1 + heroProgress * Math.abs(depth) * 0.08 * motionScale;
-
-            layer.style.transform =
-              'translate3d(calc(-50% + ' + shiftX.toFixed(2) + 'px), ' +
-              (translateY + shiftY).toFixed(2) + 'px, 0) scale(' + scale.toFixed(4) + ')';
+          if (heroRig) {
+            var tiltY = pointerX * 2.2 * motionScale;
+            var tiltX = pointerY * -1.4 * motionScale;
+            heroRig.style.transform =
+              'rotateX(' + tiltX.toFixed(2) + 'deg) rotateY(' + tiltY.toFixed(2) + 'deg)';
           }
 
-          // Sandwiched headline drifts gently down behind the foreground cinema lens on scroll
-          if (heroType) {
-            var typeY = smoothScrollY * (isMobileViewport ? 0.16 : 0.36);
-            var typeShiftX = pointerX * -6 * motionScale;
-            var typeOpacity = clamp(1 - heroProgress * 1.15, 0, 1);
-            heroType.style.transform =
-              'translate3d(' + typeShiftX.toFixed(2) + 'px, ' + typeY.toFixed(2) + 'px, 0)';
-            heroType.style.opacity = typeOpacity.toFixed(3);
+          for (var i = 0; i < heroZLayers.length; i++) {
+            var layer = heroZLayers[i];
+            var sy = parseFloat(layer.getAttribute('data-scroll-y')) || 0;
+            var px = parseFloat(layer.getAttribute('data-pointer-x')) || 0;
+            var py = parseFloat(layer.getAttribute('data-pointer-y')) || 0;
+
+            var tx = pointerX * px * motionScale;
+            var ty = (sp * sy + pointerY * py) * motionScale;
+            layer.style.transform =
+              'translate3d(' + tx.toFixed(2) + 'px, ' + ty.toFixed(2) + 'px, 0)';
           }
         }
       }

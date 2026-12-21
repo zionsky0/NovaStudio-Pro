@@ -247,86 +247,44 @@ summary:focus-visible {
 }
 
 /* ==========================================================================
-   Section 1: Layered 3D Hero (Concept 05 Dark Quartz Beam-Splitting Prism)
+   Section 1: Layered 3D Hero (5-Layer Pixel-Aligned Parallax Showcase)
    ========================================================================== */
 
 .hero {
   position: relative;
   width: 100%;
-  min-height: 100svh;
-  height: clamp(760px, 100svh, 980px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-  background: var(--bg);
-  padding-top: var(--nav-h);
-  isolation: isolate;
-}
-
-.hero-stage {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  overflow: hidden;
-  background: var(--bg);
-}
-
-.hero-layer {
-  position: absolute;
-  left: 50%;
-  bottom: 2%;
-  width: max(104%, 170vh);
-  aspect-ratio: 16 / 9;
-  transform: translate3d(-50%, 0, 0);
-  will-change: transform;
-  pointer-events: none;
-  user-select: none;
-}
-
-.hero-layer img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center bottom;
-}
-
-.hero-layer--backdrop {
-  z-index: 1;
-}
-
-.hero-layer--midground {
-  z-index: 2;
-}
-
-/* Sandwiched Z-Space Display Typography: sits BETWEEN incoming beam (z:2) and quartz prism (z:4) */
-.hero-sandwich-type {
-  position: absolute;
-  inset: var(--nav-h) 0 0 0;
-  z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  padding-top: clamp(18px, 3.8vh, 44px);
-  padding-left: 20px;
-  padding-right: 20px;
-  text-align: center;
-  pointer-events: none;
-  will-change: transform, opacity;
+  background: var(--bg);
+  padding-top: var(--nav-h);
+  padding-bottom: clamp(28px, 4vh, 52px);
+  overflow: hidden;
+  isolation: isolate;
 }
 
-/* Sharp architectural beta notice bar (3px radius — no pills) */
+.hero-copy {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(18px, 3vh, 38px) 24px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Sharp architectural beta notice bar (2px radius — no pills) */
 .hero-beta-bar {
-  pointer-events: auto;
   display: inline-flex;
   align-items: center;
   gap: 10px;
   padding: 6px 13px;
-  margin-bottom: clamp(14px, 2.2vh, 22px);
+  margin-bottom: clamp(12px, 1.6vh, 18px);
   border-radius: var(--radius-xs);
-  background: rgba(14, 17, 23, 0.78);
+  background: rgba(14, 17, 23, 0.8);
   border: 1px solid rgba(255, 255, 255, 0.12);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -377,7 +335,7 @@ summary:focus-visible {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-muted);
-  margin-bottom: clamp(10px, 1.6vh, 18px);
+  margin-bottom: clamp(10px, 1.5vh, 16px);
 }
 
 .hero-eyebrow .sep {
@@ -386,17 +344,17 @@ summary:focus-visible {
 
 .hero-headline {
   font-family: var(--font-display);
-  font-size: clamp(36px, 5.9vw, 84px);
+  font-size: clamp(34px, 4.8vw, 68px);
   font-weight: 600;
-  line-height: 0.99;
+  line-height: 1.02;
   letter-spacing: -0.04em;
-  max-width: 1040px;
+  max-width: 960px;
+  margin-bottom: 14px;
   color: var(--ink);
   background: linear-gradient(180deg, #ffffff 20%, #b8c2d1 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 16px 40px rgba(0, 0, 0, 0.65));
 }
 
 .hero-headline .accent-phrase {
@@ -406,70 +364,13 @@ summary:focus-visible {
   -webkit-text-fill-color: transparent;
 }
 
-/* Monumental ghosted architectural wordmark behind the foreground dark quartz prism apex */
-.hero-depth-word {
-  margin-top: clamp(2px, 0.8vh, 12px);
-  font-family: var(--font-display);
-  font-size: clamp(44px, 8.6vw, 130px);
-  font-weight: 700;
-  line-height: 0.92;
-  letter-spacing: -0.045em;
-  color: rgba(255, 255, 255, 0.13);
-  text-transform: uppercase;
-  user-select: none;
-}
-
-.hero-layer--foreground {
-  z-index: 4;
-}
-
-.hero-layer--accent {
-  z-index: 5;
-  opacity: 0.42;
-}
-
-/* Soft bottom vignette ensuring foreground CTA dock is always crisp & high contrast */
-.hero-vignette {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 36%;
-  z-index: 6;
-  pointer-events: none;
-  background: linear-gradient(
-    to top,
-    rgba(6, 7, 9, 0.98) 0%,
-    rgba(6, 7, 9, 0.82) 36%,
-    rgba(6, 7, 9, 0.22) 70%,
-    rgba(6, 7, 9, 0) 100%
-  );
-}
-
-/* Foreground Hero Conversion Dock — always z-index 10, never obscured */
-.hero-dock {
-  position: relative;
-  z-index: 10;
-  margin-top: auto;
-  padding: 0 24px clamp(18px, 2.8vh, 32px);
-  text-align: center;
-}
-
-.hero-dock-inner {
-  max-width: 780px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 13px;
-}
-
 .hero-sub {
-  font-size: clamp(13.5px, 1.15vw, 15.5px);
-  line-height: 1.5;
-  color: #c5cedb;
-  max-width: 660px;
-  text-shadow: 0 2px 18px rgba(6, 7, 9, 0.98);
+  font-size: clamp(14px, 1.15vw, 16px);
+  line-height: 1.55;
+  color: var(--ink-secondary);
+  max-width: 720px;
+  margin-bottom: 18px;
+  text-wrap: balance;
 }
 
 .hero-sub strong {
@@ -483,6 +384,7 @@ summary:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 12px;
+  margin-bottom: 14px;
 }
 
 .hero-specs {
@@ -498,6 +400,61 @@ summary:focus-visible {
 
 .hero-specs .dot {
   opacity: 0.35;
+}
+
+/* 5-Layer Pixel-Aligned 3D Parallax Showcase Stage (Ultrawide, Desktop & Mobile Safe) */
+.hero-parallax-stage {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 1460px;
+  margin: clamp(14px, 2.2vh, 28px) auto 0;
+  aspect-ratio: 1606 / 608;
+  perspective: 1600px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.hero-parallax-rig {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.hero-z-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-z-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.hero-z0 { z-index: 1; }
+.hero-z1 { z-index: 2; }
+.hero-z2 { z-index: 3; }
+.hero-z3 { z-index: 4; }
+.hero-z4 { z-index: 5; }
+
+/* Seamless obsidian edge feather on all 4 sides so the 5-layer stage melts invisibly into #060709 */
+.hero-stage-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, #060709 0%, transparent 11%, transparent 86%, #060709 100%),
+    linear-gradient(to right, #060709 0%, transparent 7%, transparent 93%, #060709 100%);
 }
 
 /* ==========================================================================
@@ -1742,37 +1699,21 @@ footer {
     padding: 7px 12px;
   }
 
-  /* Clean 3-Row Mobile Hero: Typography -> Unobstructed Prism Stage -> Conversion Dock */
+  /* Clean Mobile Hero: Copy -> Full-Width 5-Layer Showcase -> Zero Overlap */
   .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 235px auto;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    min-height: 0;
-    align-content: start;
     padding-top: var(--nav-h);
-    padding-bottom: 32px;
+    padding-bottom: 24px;
   }
 
-  .hero-sandwich-type {
-    grid-column: 1;
-    grid-row: 1;
-    position: relative;
-    inset: auto;
-    min-width: 0;
-    width: 100%;
-    padding: 18px 18px 8px;
-    transform: none !important;
-    opacity: 1 !important;
+  .hero-copy {
+    padding: 18px 18px 0;
   }
 
   .hero-beta-bar {
     flex-direction: column;
     gap: 4px;
     padding: 8px 14px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     font-size: 10.5px;
     line-height: 1.45;
     width: 100%;
@@ -1806,81 +1747,14 @@ footer {
     line-height: 1.05;
     letter-spacing: -0.035em;
     max-width: 100%;
+    margin-bottom: 12px;
     text-wrap: balance;
-  }
-
-  .hero-depth-word {
-    display: none;
-  }
-
-  /* Row 2: Dedicated unobstructed 3D Dark Quartz Prism showcase band */
-  .hero-stage {
-    grid-column: 1;
-    grid-row: 2;
-    position: relative;
-    inset: auto;
-    min-width: 0;
-    width: 100%;
-    height: 235px;
-    overflow: hidden;
-  }
-
-  .hero-stage::before,
-  .hero-stage::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    z-index: 8;
-    pointer-events: none;
-  }
-
-  .hero-stage::before {
-    top: 0;
-    height: 36px;
-    background: linear-gradient(to bottom, #060709 0%, transparent 100%);
-  }
-
-  .hero-stage::after {
-    bottom: 0;
-    height: 44px;
-    background: linear-gradient(to top, #060709 0%, transparent 100%);
-  }
-
-  .hero-layer {
-    width: 132%;
-    bottom: -10%;
-    transform: translate3d(-50%, 0, 0) !important;
-  }
-
-  .hero-layer--accent {
-    opacity: 0.25;
-  }
-
-  .hero-vignette {
-    display: none;
-  }
-
-  /* Row 3: Clean high-contrast CTA dock below the prism (zero text overlap) */
-  .hero-dock {
-    grid-column: 1;
-    grid-row: 3;
-    min-width: 0;
-    width: 100%;
-    margin-top: 0;
-    padding: 8px 18px 0;
-  }
-
-  .hero-dock-inner {
-    width: 100%;
-    gap: 15px;
   }
 
   .hero-sub {
     font-size: 13.5px;
     line-height: 1.55;
-    color: var(--ink-secondary);
-    text-shadow: none;
+    margin-bottom: 18px;
     text-wrap: balance;
   }
 
@@ -1888,6 +1762,7 @@ footer {
     width: 100%;
     flex-direction: column;
     gap: 10px;
+    margin-bottom: 14px;
   }
 
   .hero-actions .btn {
@@ -1899,7 +1774,6 @@ footer {
   .hero-specs {
     gap: 6px;
     font-size: 10.5px;
-    margin-top: 2px;
   }
 
   .hero-specs .dot,
@@ -1913,6 +1787,20 @@ footer {
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.07);
     color: var(--ink-muted);
+  }
+
+  .hero-parallax-stage {
+    margin-top: 22px;
+    width: 100%;
+    aspect-ratio: 1606 / 680;
+  }
+
+  .hero-parallax-rig {
+    transform: scale(1.06) !important;
+  }
+
+  .hero-z-layer {
+    transform: none !important;
   }
 
   /* Mobile Section Polish */
@@ -2063,18 +1951,14 @@ footer {
     scroll-behavior: auto;
   }
 
-  .hero-layer,
-  .hero-sandwich-type,
+  .hero-parallax-rig,
+  .hero-z-layer,
   .hardware-frame,
   .prop-item,
   [data-reveal] {
     transform: none !important;
     transition: none !important;
     animation: none !important;
-  }
-
-  .hero-layer {
-    transform: translate3d(-50%, 0, 0) !important;
   }
 
   [data-reveal] {
