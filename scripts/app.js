@@ -28,8 +28,30 @@
   var hardwareFrame = document.getElementById('hardware-frame');
 
   /* ------------------------------------------------------------------------
-     4. Section 3: 5-Step Simple Mode Storyboard
+     4. Section 2: Interactive 5-Step Guided Simple Mode Tabs
      ------------------------------------------------------------------------ */
+  var wfTabs = Array.prototype.slice.call(document.querySelectorAll('[data-wf-tab]'));
+  var wfPanels = Array.prototype.slice.call(document.querySelectorAll('[data-wf-panel]'));
+
+  function selectWorkflowTab(idx) {
+    if (!wfTabs.length || idx < 0 || idx >= wfTabs.length) return;
+    wfTabs.forEach(function (tab, i) {
+      var on = i === idx;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    wfPanels.forEach(function (panel, i) {
+      var on = i === idx;
+      panel.classList.toggle('is-active', on);
+      panel.hidden = !on;
+    });
+  }
+
+  wfTabs.forEach(function (tab, idx) {
+    tab.addEventListener('click', function () {
+      selectWorkflowTab(idx);
+    });
+  });
   var workflowSection = document.getElementById('workflow');
   var storySteps = workflowSection ? Array.prototype.slice.call(workflowSection.querySelectorAll('.story-step')) : [];
   var propItems = workflowSection ? Array.prototype.slice.call(workflowSection.querySelectorAll('.prop-item')) : [];

@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles/main.css?v=20261221d" />
+  <link rel="stylesheet" href="styles/main.css?v=20261221g" />
 </head>
 <body>
   <!-- Floating Smoked-Glass Navigation -->
@@ -131,181 +131,282 @@
             <img src="assets/studio/hero-z4-prism.webp" alt="Foreground refractive glass prism splitting studio light" width="1606" height="608" fetchpriority="high" decoding="async" />
           </div>
         </div>
+
+        <!-- Seamless Rainbow Beam Extension to Right Viewport Edge + Live Output Cards -->
+        <div class="hero-rainbow-extend" aria-hidden="true"></div>
+        <div class="hero-output-stream" aria-hidden="true">
+          <div class="output-chip output-chip--views">
+            <div class="oc-top">
+              <span class="oc-dot"></span>
+              <span class="oc-kicker">VIEWS</span>
+              <span class="oc-delta">↑ 318%</span>
+            </div>
+            <div class="oc-num">+148.2K</div>
+            <svg class="oc-spark" viewBox="0 0 112 28" fill="none">
+              <path d="M2 24L22 20L38 22L56 14L74 16L92 7L110 3" stroke="url(#novaSparkStroke)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M2 24L22 20L38 22L56 14L74 16L92 7L110 3V28H2V24Z" fill="url(#novaSparkFill)" />
+              <circle cx="110" cy="3" r="2.5" fill="#34d399" />
+              <defs>
+                <linearGradient id="novaSparkStroke" x1="2" y1="24" x2="110" y2="3" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#bae6fd" stop-opacity="0.45" />
+                  <stop offset="1" stop-color="#34d399" />
+                </linearGradient>
+                <linearGradient id="novaSparkFill" x1="56" y1="3" x2="56" y2="28" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#34d399" stop-opacity="0.22" />
+                  <stop offset="1" stop-color="#34d399" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <div class="output-chip output-chip--clip1">
+            <span class="oc-kicker">CLIP 14 · 9:16</span>
+            <span class="oc-title">Viral Hook Cut</span>
+            <span class="oc-meta">00:34 · <strong class="oc-em">9.7/10</strong></span>
+          </div>
+
+          <div class="output-chip output-chip--clip2">
+            <span class="oc-kicker">CLIP 15 · 4K GPU</span>
+            <span class="oc-title">Story Arc Export</span>
+            <span class="oc-meta"><strong class="oc-em">READY</strong> · 9.4x</span>
+          </div>
+
+          <div class="output-chip output-chip--batch">
+            <span class="oc-dot"></span>
+            <span class="oc-kicker">24 CLIPS EXPORTED</span>
+          </div>
+        </div>
+
         <div class="hero-stage-fade" aria-hidden="true"></div>
       </div>
     </header>
 
     <!-- ======================================================================
-         SECTION 2: 5-STEP GUIDED SIMPLE MODE (PINNED SCROLL STORYBOARD)
+         SECTION 2: 5-STEP GUIDED SIMPLE MODE (INTERACTIVE PRODUCT SHOWCASE)
          ====================================================================== -->
     <section id="workflow" class="section workflow-section section-divider">
       <div class="container">
-        <div class="sec-head" data-reveal>
+        <div class="sec-head is-centered" data-reveal>
           <div class="sec-kicker">Guided Simple Mode</div>
           <h2>From 3-Hour VOD to 4K Viral Short in Five Steps.</h2>
           <p class="sec-sub">
-            Zero learning curve. Switch between Guided Simple Mode for instant clips and Full Suite NLE whenever you want surgical timeline control.
+            Zero learning curve. Click through each step to see how NovaStudio Pro turns raw streams into ready-to-post 9:16 shorts — 100% locally.
           </p>
         </div>
 
-        <div class="storyboard-grid">
-          <!-- Left: Pinned 3D Studio Prop Stage -->
-          <div class="storyboard-stage-col">
-            <div class="prop-stage-card">
-              <div class="prop-stage-header">
-                <span id="stage-step-num">STEP 01 / 05</span>
-                <span id="stage-step-badge" class="prop-stage-badge">YOUTUBE / LOCAL</span>
-              </div>
+        <div class="wf-shell" data-reveal>
+          <!-- Horizontal 5-Step Interactive Tab Bar -->
+          <div class="wf-tabs" role="tablist" aria-label="NovaStudio Pro 5-step workflow">
+            <button type="button" class="wf-tab is-active" role="tab" aria-selected="true" data-wf-tab="0">
+              <span class="wf-tab-num">01</span>
+              <span class="wf-tab-label">Drop Link</span>
+            </button>
+            <button type="button" class="wf-tab" role="tab" aria-selected="false" data-wf-tab="1">
+              <span class="wf-tab-num">02</span>
+              <span class="wf-tab-label">Dual-Cam Split</span>
+            </button>
+            <button type="button" class="wf-tab" role="tab" aria-selected="false" data-wf-tab="2">
+              <span class="wf-tab-num">03</span>
+              <span class="wf-tab-label">Local AI Engine</span>
+            </button>
+            <button type="button" class="wf-tab" role="tab" aria-selected="false" data-wf-tab="3">
+              <span class="wf-tab-num">04</span>
+              <span class="wf-tab-label">Story Arcs</span>
+            </button>
+            <button type="button" class="wf-tab" role="tab" aria-selected="false" data-wf-tab="4">
+              <span class="wf-tab-num">05</span>
+              <span class="wf-tab-label">4K Render</span>
+            </button>
+          </div>
 
-              <div class="prop-viewport">
-                <div class="prop-reticle" aria-hidden="true"></div>
-
-                <div class="prop-item is-active" data-prop-index="0">
-                  <img
-                    src="assets/studio/step-1-ingest.webp"
-                    alt="Dark smoked quartz ingest cube with refracted silver-white light beam"
-                    width="820"
-                    height="820"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div class="prop-item" data-prop-index="1">
-                  <img
-                    src="assets/studio/step-2-framing.webp"
-                    alt="Two parallel vertical 9:16 dark smoked quartz glass slabs in matte titanium bracket"
-                    width="820"
-                    height="820"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div class="prop-item" data-prop-index="2">
-                  <img
-                    src="assets/studio/step-3-engine.webp"
-                    alt="Brushed matte-black titanium acoustic waveform crest with silver-white peak highlights"
-                    width="820"
-                    height="820"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div class="prop-item" data-prop-index="3">
-                  <img
-                    src="assets/studio/step-4-story-arc.webp"
-                    alt="Three faceted smoked quartz prism blocks bridged by a silver-white light thread"
-                    width="820"
-                    height="820"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <div class="prop-item" data-prop-index="4">
-                  <img
-                    src="assets/studio/step-5-gpu-render.webp"
-                    alt="Matte-black anodized titanium and smoked quartz desktop GPU compute monolith slab"
-                    width="820"
-                    height="820"
-                    loading="lazy"
-                    decoding="async"
-                  />
+          <!-- Interactive Studio Preview Stage -->
+          <div class="wf-stage">
+            <!-- Panel 01: Drop YouTube Link or Local VODs -->
+            <div class="wf-panel is-active" role="tabpanel" data-wf-panel="0">
+              <div class="wf-info">
+                <div class="wf-kicker">01 / INGEST</div>
+                <h3>Drop a YouTube Link or Local VOD</h3>
+                <p>Paste any single video, full playlist, entire creator channel, or local MP4/MKV file. Word-level transcripts and ad-free 360p fast-scrub proxies index directly on your disk.</p>
+                <div class="wf-tags">
+                  <span>Single VODs</span>
+                  <span>Full Channels (10,000+)</span>
+                  <span>Local MP4 / MKV</span>
                 </div>
               </div>
-
-              <div class="prop-stage-footer">
-                <span id="stage-step-telemetry" class="prop-telemetry-label">Auto-Transcript Ingest · Zero Cloud Queue</span>
-                <div class="prop-progress-dots" role="group" aria-label="Workflow steps">
-                  <button type="button" class="prop-dot is-active" aria-label="Step 1" aria-pressed="true"></button>
-                  <button type="button" class="prop-dot" aria-label="Step 2" aria-pressed="false"></button>
-                  <button type="button" class="prop-dot" aria-label="Step 3" aria-pressed="false"></button>
-                  <button type="button" class="prop-dot" aria-label="Step 4" aria-pressed="false"></button>
-                  <button type="button" class="prop-dot" aria-label="Step 5" aria-pressed="false"></button>
+              <div class="wf-ui">
+                <div class="wf-ui-bar">
+                  <span class="wf-ui-dot"></span>
+                  <span>NOVA INGEST · LOCAL DISK</span>
+                  <span class="wf-ui-badge is-live">0.0 MB UPLOADED</span>
+                </div>
+                <div class="wf-input-row">
+                  <span class="wf-input-text">https://youtube.com/watch?v=streamer-vod-3h14m</span>
+                  <span class="wf-input-btn">Loaded ✓</span>
+                </div>
+                <div class="wf-vod-card">
+                  <div class="wf-vod-meta">
+                    <strong>3-Hour Live Stream VOD</strong>
+                    <span>969 transcript lines · 360p scrub cache ready</span>
+                  </div>
+                  <span class="wf-vod-dur">03:14:22</span>
+                </div>
+                <div class="wf-progress-row">
+                  <div class="wf-progress-label"><span>Word-level timestamps indexed</span><strong class="wf-em">100%</strong></div>
+                  <div class="wf-progress-track"><div class="wf-progress-fill" style="width:100%"></div></div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Right: Non-duplicated 5-Step Storyboard Chapters -->
-          <div class="storyboard-steps" role="list">
-            <article class="story-step is-active" tabindex="0" role="listitem" aria-current="step">
-              <div class="story-step-meta">
-                <span class="story-step-num">01 / INGEST</span>
-                <span class="story-step-tag">YouTube &amp; Local Files</span>
+            <!-- Panel 02: Dual-Cam Split -->
+            <div class="wf-panel" role="tabpanel" data-wf-panel="1" hidden>
+              <div class="wf-info">
+                <div class="wf-kicker">02 / STYLE &amp; FRAMING</div>
+                <h3>Pick Style &amp; Dual-Cam Streamer Split</h3>
+                <p>Choose Viral Shorts, Story Arcs, Podcast Gold, or Funny Reactions. Neural YuNet + OpenCV face tracking automatically splits dual streamer facecams above gameplay and switches fullscreen on reactions.</p>
+                <div class="wf-tags">
+                  <span>9:16 &amp; 16:9</span>
+                  <span>3-Pane Dual Cam</span>
+                  <span>Auto Fullscreen Switch</span>
+                </div>
               </div>
-              <h3>Drop YouTube Link or Local VODs</h3>
-              <p>
-                Paste any YouTube URL, full playlist, entire creator channel, or local MP4/MKV file. Word-level transcripts and ad-free 360p fast-scrub proxies load directly on your disk.
-              </p>
-              <div class="story-step-pills">
-                <span class="story-pill">Single VODs</span>
-                <span class="story-pill">Full Channels</span>
-                <span class="story-pill">Local MP4 / MKV</span>
+              <div class="wf-ui">
+                <div class="wf-ui-bar">
+                  <span class="wf-ui-dot"></span>
+                  <span>AUTO-REFRAME · NEURAL YUNET</span>
+                  <span class="wf-ui-badge">9:16 VERTICAL</span>
+                </div>
+                <div class="wf-split-demo">
+                  <div class="wf-phone-mock">
+                    <div class="wf-phone-top">
+                      <div class="wf-cam-box">CAM 1 · TRACKED</div>
+                      <div class="wf-cam-box">CAM 2 · TRACKED</div>
+                    </div>
+                    <div class="wf-phone-game">GAMEPLAY / MAIN FEED (9:16 CROP)</div>
+                  </div>
+                  <div class="wf-mode-list">
+                    <div class="wf-mode is-active"><strong>Viral Shorts</strong><span>15–45s · Fast 3s hooks</span></div>
+                    <div class="wf-mode"><strong>Story Arcs</strong><span>30–75s · Hook → Payoff</span></div>
+                    <div class="wf-mode"><strong>Podcast Gold</strong><span>Standalone insights</span></div>
+                    <div class="wf-mode"><strong>Reactions</strong><span>Auto fullscreen switch</span></div>
+                  </div>
+                </div>
               </div>
-            </article>
+            </div>
 
-            <article class="story-step" tabindex="0" role="listitem" aria-current="false">
-              <div class="story-step-meta">
-                <span class="story-step-num">02 / STYLE &amp; FRAMING</span>
-                <span class="story-step-tag">9:16 &amp; 16:9</span>
+            <!-- Panel 03: Local AI Engine -->
+            <div class="wf-panel" role="tabpanel" data-wf-panel="2" hidden>
+              <div class="wf-info">
+                <div class="wf-kicker">03 / LOCAL AI ENGINE</div>
+                <h3>Whisper + Viral Scoring at Zero Credit Cost</h3>
+                <p>Transcribe offline with free local Whisper, scout hooks in under 0.2 seconds with built-in Fast-Scout, copy 1-click into ChatGPT/Gemini, or plug in your own Gemini, Claude, OpenAI, or Ollama model.</p>
+                <div class="wf-tags">
+                  <span>Offline Whisper</span>
+                  <span>Fast-Scout &lt;0.2s</span>
+                  <span>20+ BYOK &amp; Ollama</span>
+                </div>
               </div>
-              <h3>Pick Style &amp; Dual-Cam Streamer Split</h3>
-              <p>
-                Choose Viral Shorts (15–45s), Story Arcs (30–75s), Podcast Gold, or Funny Reactions. Neural YuNet + OpenCV face tracking automatically splits dual streamer facecams above gameplay and switches fullscreen on reactions.
-              </p>
-              <div class="story-step-pills">
-                <span class="story-pill">Viral Shorts</span>
-                <span class="story-pill">3-Pane Dual Cam</span>
-                <span class="story-pill">Auto Fullscreen Switch</span>
+              <div class="wf-ui">
+                <div class="wf-ui-bar">
+                  <span class="wf-ui-dot"></span>
+                  <span>VIRAL SCOUT · AUDIO &amp; TRANSCRIPT</span>
+                  <span class="wf-ui-badge is-live">&lt; 0.2s LOCAL</span>
+                </div>
+                <div class="wf-wave-bars" aria-hidden="true">
+                  <span style="height:24%"></span><span style="height:38%"></span><span style="height:28%"></span><span style="height:64%"></span>
+                  <span style="height:92%" class="is-peak"></span><span style="height:78%" class="is-peak"></span><span style="height:46%"></span><span style="height:32%"></span>
+                  <span style="height:22%"></span><span style="height:42%"></span><span style="height:72%" class="is-peak"></span><span style="height:98%" class="is-peak"></span>
+                  <span style="height:84%" class="is-peak"></span><span style="height:50%"></span><span style="height:30%"></span><span style="height:26%"></span>
+                  <span style="height:58%"></span><span style="height:88%" class="is-peak"></span><span style="height:62%"></span><span style="height:36%"></span>
+                </div>
+                <div class="wf-score-rows">
+                  <div class="wf-score-row"><span>02:19 — Insane reaction hook</span><strong class="wf-em">9.7 / 10</strong></div>
+                  <div class="wf-score-row"><span>08:44 — Plot twist comeback</span><strong class="wf-em">9.4 / 10</strong></div>
+                  <div class="wf-score-row"><span>14:12 — Mic-drop punchline</span><strong class="wf-em">9.1 / 10</strong></div>
+                </div>
               </div>
-            </article>
+            </div>
 
-            <article class="story-step" tabindex="0" role="listitem" aria-current="false">
-              <div class="story-step-meta">
-                <span class="story-step-num">03 / LOCAL AI ENGINE</span>
-                <span class="story-step-tag">£0 Local or BYOK</span>
+            <!-- Panel 04: Story Arcs -->
+            <div class="wf-panel" role="tabpanel" data-wf-panel="3" hidden>
+              <div class="wf-info">
+                <div class="wf-kicker">04 / STORY ARCS</div>
+                <h3>Stitch Distant Moments into Cohesive Arcs</h3>
+                <p>Unlike single-cut cloud clippers, NovaStudio pulls distant beats together across a 3-hour VOD into a tight Hook → Setup → Payoff narrative while automatically trimming dead air and breath pauses.</p>
+                <div class="wf-tags">
+                  <span>Multi-Beat Stitching</span>
+                  <span>Dead-Air Removal</span>
+                  <span>Instant Loop Preview</span>
+                </div>
               </div>
-              <h3>Run Local AI Engine (Whisper + Viral Scoring)</h3>
-              <p>
-                Transcribe offline with free local Whisper, scout hooks in under 0.2 seconds with built-in Fast-Scout, copy 1-click into ChatGPT/Gemini with the AI Clip Prompter, or connect your own Gemini, Claude, OpenAI, or Ollama model.
-              </p>
-              <div class="story-step-pills">
-                <span class="story-pill">Offline Whisper</span>
-                <span class="story-pill">Fast-Scout &lt;0.2s</span>
-                <span class="story-pill">20+ BYOK &amp; Ollama</span>
+              <div class="wf-ui">
+                <div class="wf-ui-bar">
+                  <span class="wf-ui-dot"></span>
+                  <span>STORY ARC BUILDER · 3 BEATS</span>
+                  <span class="wf-ui-badge is-live">-3.2s DEAD AIR</span>
+                </div>
+                <div class="wf-arc-track">
+                  <div class="wf-arc-beat">
+                    <span class="wf-beat-tag">1. HOOK</span>
+                    <strong>02:19 – 02:36</strong>
+                    <span>Opening tension</span>
+                  </div>
+                  <div class="wf-arc-arrow">→</div>
+                  <div class="wf-arc-beat">
+                    <span class="wf-beat-tag">2. SETUP</span>
+                    <strong>08:44 – 09:01</strong>
+                    <span>Context &amp; stakes</span>
+                  </div>
+                  <div class="wf-arc-arrow">→</div>
+                  <div class="wf-arc-beat is-payoff">
+                    <span class="wf-beat-tag">3. PAYOFF</span>
+                    <strong>14:12 – 14:31</strong>
+                    <span>Viral climax</span>
+                  </div>
+                </div>
+                <div class="wf-vod-card" style="margin-top:14px">
+                  <div class="wf-vod-meta">
+                    <strong>Total Stitched Runtime: 00:53</strong>
+                    <span>Cross-dissolve audio padding · Ready for captions</span>
+                  </div>
+                  <span class="wf-input-btn">+ Queue Arc</span>
+                </div>
               </div>
-            </article>
+            </div>
 
-            <article class="story-step" tabindex="0" role="listitem" aria-current="false">
-              <div class="story-step-meta">
-                <span class="story-step-num">04 / STORY ARCS</span>
-                <span class="story-step-tag">Hook → Setup → Payoff</span>
+            <!-- Panel 05: 4K Render -->
+            <div class="wf-panel" role="tabpanel" data-wf-panel="4" hidden>
+              <div class="wf-info">
+                <div class="wf-kicker">05 / HARDWARE RENDER</div>
+                <h3>Render in 4K at 8–15x Speed on Your GPU</h3>
+                <p>Export up to crisp 4K UHD locally via NVENC, AMF, QSV, or Apple VideoToolbox (with full CPU fallback on any laptop), complete with Hormozi kinetic captions, B-Roll overlays, bumpers, and -14 LUFS audio.</p>
+                <div class="wf-tags">
+                  <span>240p Draft → 4K UHD</span>
+                  <span>Kinetic ASS Captions</span>
+                  <span>-14 LUFS Master</span>
+                </div>
               </div>
-              <h3>Pick Clips or Stitch Story Arcs</h3>
-              <p>
-                Preview AI-scored standalone hits or auto-stitched multi-clip Story Arcs that pull distant moments together across a 3-hour stream while automatically trimming dead air and breath pauses.
-              </p>
-              <div class="story-step-pills">
-                <span class="story-pill">Multi-Beat Stitching</span>
-                <span class="story-pill">Dead-Air Removal</span>
-                <span class="story-pill">Instant Loop Preview</span>
+              <div class="wf-ui">
+                <div class="wf-ui-bar">
+                  <span class="wf-ui-dot"></span>
+                  <span>LOCAL GPU EXPORT · 4K UHD</span>
+                  <span class="wf-ui-badge is-live">9.4x REALTIME</span>
+                </div>
+                <div class="wf-caption-preview">
+                  THIS CLIP IS <span>VIRAL</span>
+                </div>
+                <div class="wf-encoder-row">
+                  <span class="is-active">NVENC</span>
+                  <span>AMF</span>
+                  <span>QSV</span>
+                  <span>VideoToolbox</span>
+                  <span>CPU</span>
+                </div>
+                <div class="wf-progress-row" style="margin-top:14px">
+                  <div class="wf-progress-label"><span>24 clips exported · -14 LUFS normalized</span><strong class="wf-em">DONE</strong></div>
+                  <div class="wf-progress-track"><div class="wf-progress-fill" style="width:100%"></div></div>
+                </div>
               </div>
-            </article>
-
-            <article class="story-step" tabindex="0" role="listitem" aria-current="false">
-              <div class="story-step-meta">
-                <span class="story-step-num">05 / HARDWARE RENDER</span>
-                <span class="story-step-tag">4K UHD · 8–15x Speed</span>
-              </div>
-              <h3>Render in 4K on Your Local GPU (8–15x Speed)</h3>
-              <p>
-                Encode up to crisp 4K UHD locally via NVENC, AMF, QSV, or Apple VideoToolbox (with full CPU fallback on any laptop), complete with Hormozi kinetic captions, B-Roll overlays, channel bumpers, and -14 LUFS mastered audio.
-              </p>
-              <div class="story-step-pills">
-                <span class="story-pill">240p Draft → 4K UHD</span>
-                <span class="story-pill">Kinetic ASS Captions</span>
-                <span class="story-pill">-14 LUFS Master</span>
-              </div>
-            </article>
+            </div>
           </div>
         </div>
       </div>
@@ -328,7 +429,12 @@
           <article class="bento-card span-7" data-reveal>
             <div class="bento-card-inner">
               <div>
-                <div class="bento-index">01 / PHRASE ENGINE</div>
+                <div class="bento-head">
+                  <div class="bento-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8 11h6M8 8.5h4M8 13.5h3"/></svg>
+                  </div>
+                  <div class="bento-index">01 / PHRASE ENGINE</div>
+                </div>
                 <h3>10,000-Video Local Phrase Scanner</h3>
                 <p>
                   Load entire YouTube channels (up to 10,000 videos) and search across hundreds of 3-hour transcripts in milliseconds with exact word-level timestamps and smart sentence snapping.
@@ -341,7 +447,12 @@
           <article class="bento-card span-5" data-reveal>
             <div class="bento-card-inner">
               <div>
-                <div class="bento-index">02 / 4K HARDWARE</div>
+                <div class="bento-head">
+                  <div class="bento-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+                  </div>
+                  <div class="bento-index">02 / 4K HARDWARE</div>
+                </div>
                 <h3>8–15x Local GPU Rendering</h3>
                 <p>
                   Direct stream-seeking + NVIDIA NVENC, AMD AMF, Intel QSV, and Apple VideoToolbox encoding renders clips at 8–15x realtime — from instant 240p drafts up to crisp 4K UHD.
@@ -354,7 +465,12 @@
           <article class="bento-card span-5" data-reveal>
             <div class="bento-card-inner">
               <div>
-                <div class="bento-index">03 / NEURAL VISION</div>
+                <div class="bento-head">
+                  <div class="bento-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="7" rx="1"/><rect x="13" y="4" width="8" height="7" rx="1"/><rect x="3" y="13" width="18" height="7" rx="1"/></svg>
+                  </div>
+                  <div class="bento-index">03 / NEURAL VISION</div>
+                </div>
                 <h3>AI Dual-Cam Streamer Split &amp; Face Tracking</h3>
                 <p>
                   Neural YuNet + OpenCV auto-detects 1 or 2+ streamer facecams, places dual cams side-by-side above gameplay in 9:16, and auto-switches fullscreen when a reaction takes over.
@@ -367,7 +483,12 @@
           <article class="bento-card span-7" data-reveal>
             <div class="bento-card-inner">
               <div>
-                <div class="bento-index">04 / POLISH &amp; ARCS</div>
+                <div class="bento-head">
+                  <div class="bento-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6M4 12h16M4 17h10"/><circle cx="17" cy="7" r="2"/><circle cx="19" cy="17" r="2"/></svg>
+                  </div>
+                  <div class="bento-index">04 / POLISH &amp; ARCS</div>
+                </div>
                 <h3>Styled Kinetic Captions, Story Arcs &amp; B-Roll</h3>
                 <p>
                   Hormozi-style word-by-word ASS captions, dead-air breath-padded trimming, single-pass cached B-Roll &amp; SFX cues, smooth dynamic zoom, and custom Intro / Mid-Roll / Outro channel bumpers.
@@ -380,7 +501,12 @@
           <article class="bento-card span-6" data-reveal>
             <div class="bento-card-inner">
               <div>
-                <div class="bento-index">05 / PRO NLE HANDOFF</div>
+                <div class="bento-head">
+                  <div class="bento-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H4z"/><path d="M8 20h8M12 16v4"/><path d="m10 9 5 2-5 2V9z"/></svg>
+                  </div>
+                  <div class="bento-index">05 / PRO NLE HANDOFF</div>
+                </div>
                 <h3>Premiere <code>.EDL</code> &amp; DaVinci <code>.FCPXML</code> Export</h3>
                 <p>
                   Export frame-accurate timelines directly into Adobe Premiere Pro or DaVinci Resolve, edit on the built-in multi-track NLE, or schedule uploads across multiple channels via the YouTube Hub.
@@ -393,7 +519,12 @@
           <article class="bento-card span-6" data-reveal>
             <div class="bento-card-inner">
               <div>
-                <div class="bento-index">06 / REMOTE CONTROL</div>
+                <div class="bento-head">
+                  <div class="bento-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="1.5"/><path d="M11 17h2"/><path d="M4 9a8 8 0 0 1 0 6M20 9a8 8 0 0 0 0 6"/></svg>
+                  </div>
+                  <div class="bento-index">06 / REMOTE CONTROL</div>
+                </div>
                 <h3>LAN &amp; Tailscale Remote Mobile Studio</h3>
                 <p>
                   Control your home workstation's GPU directly from your iPhone or Android over LAN or Tailscale — queue VODs, review Story Arcs, and fire 4K renders from anywhere.
@@ -810,6 +941,27 @@
         </div>
       </div>
     </section>
+    <!-- ======================================================================
+         CINEMATIC CLOSING FINALE
+         ====================================================================== -->
+    <section class="finale-section">
+      <div class="finale-glow" aria-hidden="true"></div>
+      <div class="container finale-inner" data-reveal>
+        <div class="finale-kicker">OWN IT FOREVER · ZERO SUBSCRIPTIONS</div>
+        <h2 class="finale-title">Stop Renting Your Workflow.</h2>
+        <p class="finale-sub">
+          Pay <strong data-price-short>£20</strong> once. Clip unlimited 3-hour VODs, stitch AI Story Arcs, and render 4K locally on your own machine.
+        </p>
+        <div class="hero-actions" style="margin-bottom:0">
+          <a href="https://buy.polar.sh/polar_cl_s8cLxZLGMAfxM5zNZONACW07joNk4EiOHCkw840woL0" target="_blank" rel="noopener" class="btn btn-primary">
+            Buy Lifetime — <span data-price-short>£20</span>
+          </a>
+          <a href="#download" class="btn btn-secondary">
+            Download Free Trial
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -830,6 +982,6 @@
     </div>
   </footer>
 
-  <script src="scripts/app.js?v=20261221d" defer></script>
+  <script src="scripts/app.js?v=20261221g" defer></script>
 </body>
 </html>
