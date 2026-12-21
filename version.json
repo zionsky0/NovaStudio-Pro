@@ -1,10 +1,10 @@
 {
-  "version": "5.1.11",
-  "tag": "v5.1.11",
+  "version": "5.1.12",
+  "tag": "v5.1.12",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.11/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "b821abdc531edafbebbf8ec750d9dd8c38d628db2fe4e363b3c11b38b1e19e2b",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.11/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "dd1cc17018c58022008043d99b615719b3de4c23aabac15580ca825797295797",
-  "notes": "NovaStudio Pro v5.1.11: Bulletproof Colab GPU tunnel stability — fixes HTTP 502 drops (Cell 3 pipe deadlock, HTTP/2 tunnel, 120s keepAliveTimeout, non-blocking async Drive sync, dynamic Drive detection, and automatic 15x poll/upload/download retry)."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.12/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "39ba3a326ba40378ea876a2fad88c97b8f5a95a365d8ab0d8f567eb27fecf2a3",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.12/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "e710ba13b49158c910e260b6ccede771b98cf3c209e4b3a3d7e5ce1e9f8ff1d6",
+  "notes": "NovaStudio Pro v5.1.12: Fixes 1-click Google Colab CLI GPU launch 30s silence timeout (--timeout 300 + 8s stdout heartbeat + 4x tunnel probe retry)."
 }
