@@ -2844,11 +2844,7 @@ footer {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 68% 48% at 50% 56%, rgba(30, 58, 95, 0.24) 0%, rgba(12, 20, 34, 0.14) 44%, transparent 76%),
-    radial-gradient(ellipse 46% 32% at 78% 58%, rgba(88, 110, 210, 0.1) 0%, transparent 70%),
-    radial-gradient(ellipse 42% 28% at 22% 60%, rgba(148, 200, 235, 0.08) 0%, transparent 70%),
-    linear-gradient(180deg, #050608 0%, #07090e 52%, #060709 100%);
+  background: #060709;
 }
 
 .cine-3d {

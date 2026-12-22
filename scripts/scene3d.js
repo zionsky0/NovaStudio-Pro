@@ -69,28 +69,29 @@ function createBeveledPrism(size = 2.05, depth = 1.45, envMap = null) {
   const extrudeGeo = new THREE.ExtrudeGeometry(shape, {
     depth,
     bevelEnabled: true,
-    bevelSegments: 5,
+    bevelSegments: 8,
+    curveSegments: 16,
     steps: 1,
-    bevelSize: 0.065,
-    bevelThickness: 0.075,
+    bevelSize: 0.068,
+    bevelThickness: 0.078,
   });
   extrudeGeo.center();
 
   // Crystal-clear dark smoked optical glass body (works cleanly on transparent alpha canvas)
   const glassMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(0x0b1220),
-    metalness: 0.12,
-    roughness: 0.03,
-    ior: 1.58,
+    color: new THREE.Color(0x0c1526),
+    metalness: 0.1,
+    roughness: 0.025,
+    ior: 1.62,
     iridescence: 1.0,
-    iridescenceIOR: 1.42,
-    iridescenceThicknessRange: [220, 680],
+    iridescenceIOR: 1.44,
+    iridescenceThicknessRange: [200, 700],
     clearcoat: 1.0,
-    clearcoatRoughness: 0.02,
+    clearcoatRoughness: 0.015,
     envMap,
-    envMapIntensity: 3.1,
+    envMapIntensity: 3.4,
     transparent: true,
-    opacity: 0.36,
+    opacity: 0.42,
     reflectivity: 1.0,
     side: THREE.DoubleSide,
     depthWrite: false,
@@ -99,7 +100,7 @@ function createBeveledPrism(size = 2.05, depth = 1.45, envMap = null) {
   prismMesh.renderOrder = 2;
   group.add(prismMesh);
 
-  // Crisp Fresnel specular shell so beveled facets catch razor-sharp studio highlights
+  // Chromatic-dispersion Fresnel specular shell so beveled crystal facets catch real optical glass highlights
   const fresnelMat = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
@@ -119,11 +120,17 @@ function createBeveledPrism(size = 2.05, depth = 1.45, envMap = null) {
       varying vec3 vNormal;
       varying vec3 vViewDir;
       void main() {
-        float ndv = abs(dot(normalize(vNormal), normalize(vViewDir)));
-        float fresnel = pow(1.0 - ndv, 2.8);
-        float sheen = pow(max(0.0, dot(normalize(vNormal), normalize(vec3(-0.4, 0.8, 0.5)))), 8.0) * 0.45;
-        vec3 col = mix(vec3(0.68, 0.84, 1.0), vec3(1.0, 1.0, 1.0), fresnel);
-        float alpha = clamp(fresnel * 0.58 + sheen, 0.0, 0.85);
+        vec3 n = normalize(vNormal);
+        vec3 v = normalize(vViewDir);
+        float ndv = clamp(abs(dot(n, v)), 0.0, 1.0);
+        // Subtle RGB chromatic dispersion at grazing crystal angles
+        float frR = pow(1.0 - ndv, 2.5);
+        float frG = pow(1.0 - ndv, 2.9);
+        float frB = pow(1.0 - ndv, 2.2);
+        float keySpec = pow(max(0.0, dot(n, normalize(vec3(-0.42, 0.78, 0.52)))), 14.0) * 0.55;
+        float rimSpec = pow(max(0.0, dot(n, normalize(vec3(0.65, 0.35, 0.45)))), 10.0) * 0.32;
+        vec3 col = vec3(frR * 0.78, frG * 0.9, frB * 1.05) + vec3(1.0) * (keySpec + rimSpec);
+        float alpha = clamp((frG * 0.62) + keySpec + rimSpec, 0.0, 0.9);
         gl_FragColor = vec4(col, alpha);
       }
     `,
@@ -133,11 +140,11 @@ function createBeveledPrism(size = 2.05, depth = 1.45, envMap = null) {
   group.add(fresnelMesh);
 
   // Crisp optical edge highlights
-  const edgesGeo = new THREE.EdgesGeometry(extrudeGeo, 26);
+  const edgesGeo = new THREE.EdgesGeometry(extrudeGeo, 28);
   const edgesMat = new THREE.LineBasicMaterial({
-    color: 0xe2f0ff,
+    color: 0xeaf4ff,
     transparent: true,
-    opacity: 0.58,
+    opacity: 0.62,
     blending: THREE.AdditiveBlending,
   });
   const edgeLines = new THREE.LineSegments(edgesGeo, edgesMat);
@@ -193,13 +200,13 @@ function createBeveledPrism(size = 2.05, depth = 1.45, envMap = null) {
 }
 
 /* --------------------------------------------------------------------------
-   Volumetric White Input Beam Shader (Cross-Browser Safari/Chrome · Tight Crisp Falloff)
+   Crisp Optical White Input Ray (ZERO outer glow / ZERO halo / Razor clean edges)
    -------------------------------------------------------------------------- */
-function createInputBeam(length = 14, height = 2.6) {
+function createInputBeam(length = 14, height = 0.22) {
   const mat = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    blending: THREE.AdditiveBlending,
+    blending: THREE.NormalBlending,
     side: THREE.DoubleSide,
     uniforms: {
       uTime: { value: 0 },
@@ -218,54 +225,18 @@ function createInputBeam(length = 14, height = 2.6) {
       uniform float uIntensity;
       void main() {
         float y = abs(vUv.y - 0.5) * 2.0;
-        // Tight, razor-crisp laser core + close tight bloom (zero wide thick glow band)
-        float core = exp(-y * y * 760.0);
-        float bloom = exp(-y * y * 115.0) * 0.36;
-        float flow = 0.92 + 0.08 * sin(vUv.x * 16.0 - uTime * 3.2);
-        float xFade = smoothstep(0.0, 0.16, vUv.x) * smoothstep(1.0, 0.93, vUv.x);
-        float impactBoost = 1.0 + 0.35 * smoothstep(0.76, 0.98, vUv.x);
-        float alpha = clamp((core * 1.15 + bloom) * xFade * flow * uIntensity, 0.0, 1.0);
-        // Zero out sub-1/255 alpha tail so no faint border ever renders
-        if (alpha < 0.004) discard;
-        vec3 col = mix(vec3(0.76, 0.9, 1.0), vec3(1.0, 1.0, 1.0), core) * impactBoost;
+        // Crisp anti-aliased optical beam with ZERO outer glow halo
+        float aa = max(fwidth(y) * 1.5, 0.04);
+        float beam = 1.0 - smoothstep(0.26 - aa, 0.26 + aa, y);
+        float xFade = smoothstep(0.0, 0.12, vUv.x) * smoothstep(1.0, 0.96, vUv.x);
+        float alpha = clamp(beam * xFade * uIntensity, 0.0, 1.0);
+        vec3 col = vec3(0.97, 0.99, 1.0);
         gl_FragColor = vec4(col, alpha);
       }
     `,
   });
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(length, height), mat);
   return { mesh, mat };
-}
-
-/* --------------------------------------------------------------------------
-   Analytical Impact Glint (Cross-Browser Safari/Chrome · Tight Crisp Glint)
-   -------------------------------------------------------------------------- */
-function createImpactFlare(size = 1.4) {
-  const mat = new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
-    vertexShader: `
-      varying vec2 vUv;
-      void main() {
-        vUv = uv;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }
-    `,
-    fragmentShader: `
-      varying vec2 vUv;
-      void main() {
-        float r = length((vUv - 0.5) * 2.0);
-        float core = exp(-r * r * 52.0);
-        float glow = exp(-r * r * 16.0) * 0.28;
-        float alpha = clamp(core * 0.9 + glow, 0.0, 1.0);
-        if (alpha < 0.004) discard;
-        vec3 col = mix(vec3(0.76, 0.9, 1.0), vec3(1.0, 1.0, 1.0), core);
-        gl_FragColor = vec4(col, alpha);
-      }
-    `,
-  });
-  return new THREE.Mesh(new THREE.PlaneGeometry(size, size), mat);
 }
 
 /* --------------------------------------------------------------------------
@@ -439,10 +410,6 @@ function createStudioFloor(width = 48, depth = 26, gridScale = 1.6, chromaticGlo
           vec3 spec = mix(vec3(0.32, 0.48, 1.0), vec3(0.18, 0.9, 0.72), smoothstep(0.0, 0.5, band));
           spec = mix(spec, vec3(1.0, 0.42, 0.28), smoothstep(0.5, 1.0, band));
           caustic = spec * rightMask * (0.13 + line * 0.22);
-
-          // Cool white reflection under the left beam
-          float leftMask = smoothstep(0.5, -2.0, vWorldPos.x) * exp(-abs(vWorldPos.z) * 0.45) * exp(-max(0.0, -vWorldPos.x - 1.0) * 0.16);
-          caustic += vec3(0.75, 0.88, 1.0) * leftMask * 0.08;
         }
 
         vec3 col = (baseCol + caustic) * radial;
@@ -635,22 +602,18 @@ function initHero3D() {
   scene.add(stageGroup);
 
   // Main beveled 3D optical glass prism
-  const { group: prism, internalBeamMat } = createBeveledPrism(2.2, 1.55, envMap);
-  prism.position.set(0, -0.15, 0);
+  const { group: prism, internalBeamMat } = createBeveledPrism(2.3, 1.62, envMap);
+  prism.position.set(0, -0.14, 0);
   prism.rotation.set(0.08, -0.36, 0);
   stageGroup.add(prism);
 
-  // White input beam entering left facet from far left edge (pure additive, zero border)
-  const { mesh: inBeam, mat: inBeamMat } = createInputBeam(16, 2.6);
-  inBeam.position.set(-8.2, -0.78, 0.08);
+  // Crisp white input ray entering left facet from far left edge (ZERO glow halo, ZERO flare smudge)
+  const { mesh: inBeam, mat: inBeamMat } = createInputBeam(16, 0.22);
+  inBeam.position.set(-8.35, -0.80, 0.08);
   inBeam.rotation.z = 0.09;
   stageGroup.add(inBeam);
 
-  // Tight specular glint right where the beam hits the left facet
   const glowTex = createGlowTexture();
-  const impactFlare = createImpactFlare(1.7);
-  impactFlare.position.set(-0.52, -0.16, 0.52);
-  stageGroup.add(impactFlare);
 
   // Full-spectrum rainbow dispersion fan sweeping all the way to far right edge
   const { mesh: rainbowFan, mat: rainbowMat } = createRainbowFan(16.5, 0.22, 3.45);
@@ -694,21 +657,43 @@ function initHero3D() {
     }, { passive: true });
   }
 
+  let lastW = 0;
+  let lastH = 0;
+  let lastDPR = 0;
+
   function resize() {
-    const w = canvas.clientWidth || window.innerWidth;
-    const h = canvas.clientHeight || window.innerHeight;
+    // Guard against pre-CSS default <canvas> 300x150 intrinsic dimensions!
+    const sticky = canvas.parentElement;
+    let w = (sticky && sticky.clientWidth > 300) ? sticky.clientWidth : (window.innerWidth || 1440);
+    let h = (sticky && sticky.clientHeight > 200) ? sticky.clientHeight : (window.innerHeight || 900);
+    if (canvas.clientWidth > 300 && canvas.clientHeight > 200) {
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+    }
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    if (w === lastW && h === lastH && dpr === lastDPR) return;
+    lastW = w;
+    lastH = h;
+    lastDPR = dpr;
+
+    renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
     camera.aspect = w / Math.max(h, 1);
 
-    // Responsive framing: keep prism centered nicely between headline & CTA on portrait mobile
+    // Responsive framing: only use portrait scale on true narrow screens (< 768px)
     const isPortrait = w < 768;
     camera.fov = isPortrait ? 48 : 38;
     camera.updateProjectionMatrix();
     stageGroup.position.y = isPortrait ? -0.15 : -0.32;
-    stageGroup.scale.setScalar(isPortrait ? 0.78 : 1.0);
+    stageGroup.scale.setScalar(isPortrait ? 0.82 : 1.0);
   }
   resize();
   window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('load', resize, { once: true });
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas.parentElement || heroEl);
+  }
 
   const io = new IntersectionObserver((entries) => {
     isVisible = entries[0]?.isIntersecting ?? true;
@@ -725,6 +710,7 @@ function initHero3D() {
       clock.getDelta();
       return;
     }
+    resize();
 
     const dt = Math.min(clock.getDelta(), 0.05);
     elapsed += prefersReducedMotion ? 0 : dt;
@@ -851,7 +837,7 @@ function initStory3D() {
   }
 
   // White VOD optical beam piercing through the waveform straight into the prism
-  const { mesh: storyInBeam, mat: storyInBeamMat } = createInputBeam(16, 2.8);
+  const { mesh: storyInBeam, mat: storyInBeamMat } = createInputBeam(16, 0.22);
   storyInBeam.position.set(-8.3, 0.15, 0.05);
   act1Group.add(storyInBeam);
 
@@ -963,9 +949,25 @@ function initStory3D() {
     }, { passive: true });
   }
 
+  let lastW = 0;
+  let lastH = 0;
+  let lastDPR = 0;
+
   function resize() {
-    const w = canvas.clientWidth || window.innerWidth;
-    const h = canvas.clientHeight || window.innerHeight;
+    const sticky = canvas.parentElement;
+    let w = (sticky && sticky.clientWidth > 300) ? sticky.clientWidth : (window.innerWidth || 1440);
+    let h = (sticky && sticky.clientHeight > 200) ? sticky.clientHeight : (window.innerHeight || 900);
+    if (canvas.clientWidth > 300 && canvas.clientHeight > 200) {
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+    }
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    if (w === lastW && h === lastH && dpr === lastDPR) return;
+    lastW = w;
+    lastH = h;
+    lastDPR = dpr;
+
+    renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
     camera.aspect = w / Math.max(h, 1);
     camera.fov = w < 768 ? 54 : 40;
@@ -973,6 +975,11 @@ function initStory3D() {
   }
   resize();
   window.addEventListener('resize', resize, { passive: true });
+  window.addEventListener('load', resize, { once: true });
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas.parentElement || storyEl);
+  }
 
   const io = new IntersectionObserver((entries) => {
     isVisible = entries[0]?.isIntersecting ?? false;
@@ -988,6 +995,7 @@ function initStory3D() {
       clock.getDelta();
       return;
     }
+    resize();
 
     const dt = Math.min(clock.getDelta(), 0.05);
     elapsed += prefersReducedMotion ? 0 : dt;
@@ -1102,16 +1110,25 @@ function initFinale3D() {
   fRainbowMat.uniforms.uIntensity.value = 0.45;
   scene.add(fRainbow);
 
-  const { mesh: fBeam, mat: fBeamMat } = createInputBeam(14, 2.6);
+  const { mesh: fBeam, mat: fBeamMat } = createInputBeam(14, 0.22);
   fBeam.position.set(-7.4, -1.75, -1.9);
   fBeam.rotation.z = 0.02;
   fBeamMat.uniforms.uIntensity.value = 0.45;
   scene.add(fBeam);
 
   let isVisible = false;
+  let lastW = 0;
+  let lastH = 0;
+  let lastDPR = 0;
   function resize() {
-    const w = canvas.clientWidth || window.innerWidth;
-    const h = canvas.clientHeight || 520;
+    let w = (finaleEl.clientWidth > 300) ? finaleEl.clientWidth : (window.innerWidth || 1440);
+    let h = (finaleEl.clientHeight > 200) ? finaleEl.clientHeight : 520;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.2);
+    if (w === lastW && h === lastH && dpr === lastDPR) return;
+    lastW = w;
+    lastH = h;
+    lastDPR = dpr;
+    renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
     camera.aspect = w / Math.max(h, 1);
     camera.fov = w < 768 ? 52 : 40;
@@ -1119,6 +1136,10 @@ function initFinale3D() {
   }
   resize();
   window.addEventListener('resize', resize, { passive: true });
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(resize);
+    ro.observe(finaleEl);
+  }
 
   const io = new IntersectionObserver((entries) => {
     isVisible = entries[0]?.isIntersecting ?? false;
