@@ -193,18 +193,13 @@ function createBeveledPrism(size = 2.05, depth = 1.45, envMap = null) {
 }
 
 /* --------------------------------------------------------------------------
-   Volumetric White Input Beam Shader (True Premultiplied Additive — Zero Halo Border)
+   Volumetric White Input Beam Shader (Cross-Browser Safari/Chrome · Tight Crisp Falloff)
    -------------------------------------------------------------------------- */
 function createInputBeam(length = 14, height = 2.6) {
   const mat = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    blending: THREE.CustomBlending,
-    blendEquation: THREE.AddEquation,
-    blendSrc: THREE.OneFactor,
-    blendDst: THREE.OneFactor,
-    blendSrcAlpha: THREE.ZeroFactor,
-    blendDstAlpha: THREE.OneFactor,
+    blending: THREE.AdditiveBlending,
     side: THREE.DoubleSide,
     uniforms: {
       uTime: { value: 0 },
@@ -223,17 +218,17 @@ function createInputBeam(length = 14, height = 2.6) {
       uniform float uIntensity;
       void main() {
         float y = abs(vUv.y - 0.5) * 2.0;
-        // Tight, razor-crisp optical beam with silky close bloom (zero wide grey border)
-        float core = exp(-y * y * 680.0);
-        float bloom = exp(-y * y * 92.0) * 0.42;
-        float soft = exp(-y * y * 24.0) * 0.07 * smoothstep(0.85, 0.25, y);
+        // Tight, razor-crisp laser core + close tight bloom (zero wide thick glow band)
+        float core = exp(-y * y * 760.0);
+        float bloom = exp(-y * y * 115.0) * 0.36;
         float flow = 0.92 + 0.08 * sin(vUv.x * 16.0 - uTime * 3.2);
         float xFade = smoothstep(0.0, 0.16, vUv.x) * smoothstep(1.0, 0.93, vUv.x);
-        float impactBoost = 1.0 + 0.4 * smoothstep(0.75, 0.98, vUv.x);
-        float energy = (core * 1.15 + bloom + soft) * xFade * flow * uIntensity;
-        vec3 col = mix(vec3(0.74, 0.89, 1.0), vec3(1.0, 1.0, 1.0), core) * impactBoost;
-        // Output premultiplied RGB with alpha=0 so browser composites pure additive light
-        gl_FragColor = vec4(col * energy, 0.0);
+        float impactBoost = 1.0 + 0.35 * smoothstep(0.76, 0.98, vUv.x);
+        float alpha = clamp((core * 1.15 + bloom) * xFade * flow * uIntensity, 0.0, 1.0);
+        // Zero out sub-1/255 alpha tail so no faint border ever renders
+        if (alpha < 0.004) discard;
+        vec3 col = mix(vec3(0.76, 0.9, 1.0), vec3(1.0, 1.0, 1.0), core) * impactBoost;
+        gl_FragColor = vec4(col, alpha);
       }
     `,
   });
@@ -242,18 +237,13 @@ function createInputBeam(length = 14, height = 2.6) {
 }
 
 /* --------------------------------------------------------------------------
-   Analytical Impact Glint (True Premultiplied Additive — Zero Circular Border)
+   Analytical Impact Glint (Cross-Browser Safari/Chrome · Tight Crisp Glint)
    -------------------------------------------------------------------------- */
-function createImpactFlare(size = 1.8) {
+function createImpactFlare(size = 1.4) {
   const mat = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    blending: THREE.CustomBlending,
-    blendEquation: THREE.AddEquation,
-    blendSrc: THREE.OneFactor,
-    blendDst: THREE.OneFactor,
-    blendSrcAlpha: THREE.ZeroFactor,
-    blendDstAlpha: THREE.OneFactor,
+    blending: THREE.AdditiveBlending,
     side: THREE.DoubleSide,
     vertexShader: `
       varying vec2 vUv;
@@ -266,12 +256,12 @@ function createImpactFlare(size = 1.8) {
       varying vec2 vUv;
       void main() {
         float r = length((vUv - 0.5) * 2.0);
-        float mask = smoothstep(0.92, 0.12, r);
-        float core = exp(-r * r * 44.0);
-        float glow = exp(-r * r * 12.0) * 0.34 * mask;
-        float energy = core * 0.9 + glow;
-        vec3 col = mix(vec3(0.74, 0.89, 1.0), vec3(1.0, 1.0, 1.0), core);
-        gl_FragColor = vec4(col * energy, 0.0);
+        float core = exp(-r * r * 52.0);
+        float glow = exp(-r * r * 16.0) * 0.28;
+        float alpha = clamp(core * 0.9 + glow, 0.0, 1.0);
+        if (alpha < 0.004) discard;
+        vec3 col = mix(vec3(0.76, 0.9, 1.0), vec3(1.0, 1.0, 1.0), core);
+        gl_FragColor = vec4(col, alpha);
       }
     `,
   });
