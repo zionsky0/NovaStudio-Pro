@@ -1,10 +1,10 @@
 {
-  "version": "5.1.14",
-  "tag": "v5.1.14",
+  "version": "5.1.15",
+  "tag": "v5.1.15",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.14/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "78b0651937dd88e08ea926331139e84a787d6a9e5b50f29ab89d3658c1ebba41",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.14/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "b0f6f9f5be54df4debbf96f976955ff864939fb5f8bdf35a1634438e71ec6702",
-  "notes": "NovaStudio Pro v5.1.14: Strips leading sequence numbers from YouTube titles across all Vault & Google Drive imports, saves uncut .nova_clips_meta.json sidecar titles/descriptions, and adds 1-click Clean # Titles for already-uploaded YouTube videos."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.15/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "4035a4f3a739635d02683eaab2e3522a0ad4b75fbecddae6ba2c573352f80f98",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.15/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "d02dbede75050f2349b1a381cc6215a915435fccd7ab5ae043977553ee804662",
+  "notes": "NovaStudio Pro v5.1.15: Hermetically strips leading clip/sequence numbers at the final YouTube upload chokepoint (local, Colab Drive, batch, and mobile), cleans Colab Drive auto-queue titles locally, and fixes startup queue cleanup."
 }
