@@ -1,10 +1,10 @@
 {
-  "version": "5.1.16",
-  "tag": "v5.1.16",
+  "version": "5.1.17",
+  "tag": "v5.1.17",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.16/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "a06a17e0bf393c88aab5f667d9a4b7eee2b8966771f3f82149f69214a3953679",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.16/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "7e1bf43228bd8dceefc52d12323118b243fa4d51448ed4e53f7add64be597377",
-  "notes": "NovaStudio Pro v5.1.16: Removes the 95K transcript copy truncation cap (copies 100% of every video + adds 1-click .TXT downloads) and upgrades B-Roll preview with fuzzy local matching, Wikipedia/relaxed free stock fallbacks, and inline retry + Motion Card overlay."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.17/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "9126637507cf16e632309a993ac298ba2dc66b40a7a821fdb7ea5c5e46079388",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.17/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "0dc7f3364d09eb81335f203d74c256531052e1af9bb5684e2c5d5465126ec135",
+  "notes": "NovaStudio Pro v5.1.17: Upgraded transcript-aware Sequence Duplicate Inspector — detects clips sharing the same transcript, overlapping timestamps, or Story Arc beats with live badges, side-by-side auditioning, smart Keep Best/Longest/Tightest/Arcs presets, and per-clip delete checkboxes."
 }
