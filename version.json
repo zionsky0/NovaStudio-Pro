@@ -1,10 +1,10 @@
 {
-  "version": "5.1.15",
-  "tag": "v5.1.15",
+  "version": "5.1.16",
+  "tag": "v5.1.16",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.15/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "4035a4f3a739635d02683eaab2e3522a0ad4b75fbecddae6ba2c573352f80f98",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.15/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "d02dbede75050f2349b1a381cc6215a915435fccd7ab5ae043977553ee804662",
-  "notes": "NovaStudio Pro v5.1.15: Hermetically strips leading clip/sequence numbers at the final YouTube upload chokepoint (local, Colab Drive, batch, and mobile), cleans Colab Drive auto-queue titles locally, and fixes startup queue cleanup."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.16/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "a06a17e0bf393c88aab5f667d9a4b7eee2b8966771f3f82149f69214a3953679",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.16/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "7e1bf43228bd8dceefc52d12323118b243fa4d51448ed4e53f7add64be597377",
+  "notes": "NovaStudio Pro v5.1.16: Removes the 95K transcript copy truncation cap (copies 100% of every video + adds 1-click .TXT downloads) and upgrades B-Roll preview with fuzzy local matching, Wikipedia/relaxed free stock fallbacks, and inline retry + Motion Card overlay."
 }
