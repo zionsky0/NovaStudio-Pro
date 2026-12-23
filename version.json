@@ -1,10 +1,10 @@
 {
-  "version": "5.1.17",
-  "tag": "v5.1.17",
+  "version": "5.1.18",
+  "tag": "v5.1.18",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.17/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "9126637507cf16e632309a993ac298ba2dc66b40a7a821fdb7ea5c5e46079388",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.17/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "0dc7f3364d09eb81335f203d74c256531052e1af9bb5684e2c5d5465126ec135",
-  "notes": "NovaStudio Pro v5.1.17: Upgraded transcript-aware Sequence Duplicate Inspector — detects clips sharing the same transcript, overlapping timestamps, or Story Arc beats with live badges, side-by-side auditioning, smart Keep Best/Longest/Tightest/Arcs presets, and per-clip delete checkboxes."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.18/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "f3e1793f09eba7b21c6293f53de35e02ea38485065285ab5698f089e9c7a1ce2",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.18/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "e5b139198546b3517dbe235bebaf6f01853ce82a2183eb9f0a8644e5572e741c",
+  "notes": "NovaStudio Pro v5.1.18: AI YouTube Metadata & Auto-Tag Engine (clean titles, viewer descriptions + hashtags, 12–20 SEO tags, auto-category, 1-click AI Write & batch Auto-Fill + v5.1.13 index recovery) and full cross-machine YouTube channel sync (Mac now shows all Windows-scheduled & uploaded videos up to 500+)."
 }
