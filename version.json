@@ -1,10 +1,10 @@
 {
-  "version": "5.1.19",
-  "tag": "v5.1.19",
+  "version": "6.0.0",
+  "tag": "v6.0.0",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.19/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "dfdc3e08809c35b56710663b0c04a7fcb1085bf4e0235adab458384eb7c58139",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.19/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "eb30e31a4380579163aa7ed800103d7100c1f14f1545041249176b0c112626a5",
-  "notes": "NovaStudio Pro v5.1.19: Session-scoped compact & chunked transcript exports (~60% fewer tokens, zero old-session leaks), crisp unclipped Auto-Zoom inside white webcam borders, smart 2-person Podcast 50/50 Top/Bottom Face Stack vs. 3-Pane Streamer Split, timestamped original video links + 00_Batch_Index.txt/(2) recovery + live YouTube metadata/tag upgrades on scheduled videos, zero black frames when switching back to Clipper, instant O(N) 200+ clip bulk queuing, and a Master Sequencer Source Video Chooser."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.0.0/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "4472ac4373c4a8ec27c19ceb4c992edcaa32abbe7ab2546122ceff6ff34a4a0e",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.0.0/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "3bf8c91af56b3d334d98e63307a104e0d920a0cea77c18d790c45d852a45cd33",
+  "notes": "NovaStudio Pro v6.0.0: Clean NLE Studio UI with resizable panels & right-click context menus, Auto-Director v5.2 (center-motion podcast vs gameplay detection & split-pane zoom seam guard), Unified Semantic B-Roll Resolver v5.3, YouTube Release Calendar & background upload daemon v5.5, Multi-Layer Zero-Jitter ASS Subtitles v5.6, Portable Saved Workflows v5.7, Checkpointed 7-Stage Autopilot v5.8, Native MCP Server v5.9, Auto-Turbo 0-Quota RSS Channel Watcher Command Center, Desktop+Mobile Tinder Swipe Review Deck, 20x faster instant-remux 360p scrub proxies, macOS PyAV/PEP-668 local Whisper hardening, and starter MP3 archive removed."
 }
