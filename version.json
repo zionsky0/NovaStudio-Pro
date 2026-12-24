@@ -1,10 +1,10 @@
 {
-  "version": "5.1.18",
-  "tag": "v5.1.18",
+  "version": "5.1.19",
+  "tag": "v5.1.19",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.18/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "f3e1793f09eba7b21c6293f53de35e02ea38485065285ab5698f089e9c7a1ce2",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.18/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "e5b139198546b3517dbe235bebaf6f01853ce82a2183eb9f0a8644e5572e741c",
-  "notes": "NovaStudio Pro v5.1.18: AI YouTube Metadata & Auto-Tag Engine (clean titles, viewer descriptions + hashtags, 12–20 SEO tags, auto-category, 1-click AI Write & batch Auto-Fill + v5.1.13 index recovery) and full cross-machine YouTube channel sync (Mac now shows all Windows-scheduled & uploaded videos up to 500+)."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.19/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "dfdc3e08809c35b56710663b0c04a7fcb1085bf4e0235adab458384eb7c58139",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v5.1.19/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "eb30e31a4380579163aa7ed800103d7100c1f14f1545041249176b0c112626a5",
+  "notes": "NovaStudio Pro v5.1.19: Session-scoped compact & chunked transcript exports (~60% fewer tokens, zero old-session leaks), crisp unclipped Auto-Zoom inside white webcam borders, smart 2-person Podcast 50/50 Top/Bottom Face Stack vs. 3-Pane Streamer Split, timestamped original video links + 00_Batch_Index.txt/(2) recovery + live YouTube metadata/tag upgrades on scheduled videos, zero black frames when switching back to Clipper, instant O(N) 200+ clip bulk queuing, and a Master Sequencer Source Video Chooser."
 }
