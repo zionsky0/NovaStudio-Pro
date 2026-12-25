@@ -1,10 +1,10 @@
 {
-  "version": "6.1.2",
-  "tag": "v6.1.2",
+  "version": "6.1.3",
+  "tag": "v6.1.3",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.2/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "8ddfd6aad1ef6ca6c8513633e5168320f58daf114aa00c6a503544bfb9462f7a",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.2/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "2d8e2c0990b6875e256b6aae4b339ea5b60ae8258bbfe1a6088b7abf532b6ee4",
-  "notes": "NovaStudio Pro v6.1.2: Fixed New Session being overwritten by a previous session when switching browser tabs, fixed stale Refine clip count badge persisting after starting a New Session, and added manual Custom Clip Duration (seconds or minutes up to 60m stitched videos, with 45s / 3m / 9m / 15m quick presets) across Cloud AI Scout, Local Fast-Scout, Free Prompter, and AI Director Refine."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.3/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "526e2f1ee87d4aea800a67c8ef6a6f871e22315aa9e43102d7eceb9d7bdef9d0",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.3/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "d2daf4f790c0af68b444bd02164feb55b0b7b2cbd96fd8fe2c2222c757949091",
+  "notes": "NovaStudio Pro v6.1.3: Fixed custom long-form clip durations (8-10m+ stitched videos) by removing hardcoded 32s/75s boundary clamps and dynamically expanding Stage 0 transcript windows up to 1.45x target length, and restored the slim AI Suggestion Sessions switcher bar (+ New / Rename / Delete) in the right AI panel."
 }
