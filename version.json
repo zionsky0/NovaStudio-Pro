@@ -1,10 +1,10 @@
 {
-  "version": "6.1.0",
-  "tag": "v6.1.0",
+  "version": "6.1.1",
+  "tag": "v6.1.1",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.0/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "396ca526e22ce0ff661b247cfea39465ce41c7c801776c7f0dadcc6bc30697db",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.0/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "d1a5d81e5d59fba982870b55f40297fa471f43d4669b3a5d1bef4f2bf3a72b99",
-  "notes": "NovaStudio Pro v6.1.0: Icon-only Preview & Quick Render buttons on compact AI cards, auto-dismiss countdown timer on finished/failed bottom job bars, smart default output folder names (no more NovaStudio_Montage prefix), Clean Cam Seam defaulted OFF, intuitive YouTube Calendar status colors (Grey=Not Uploaded, Blue=Scheduled, Green=Live), Replace Existing button in YouTube duplicate modal, automatic & self-healing YouTube queue paths on Vault folder/file renames, and Turbo Mode Render Top 3 fix + Render All + Pre-Render Keep/Bin Swipe Triage."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.1/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "64242f629ab04719ea7fe19046cdbc51f1ce9d9e41ecfeeb5f72e3adf7817922",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.1/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "f9be6243ba5f71ccb7945b6c5c2ff7604f934efc7c0d8e2926a6366954347a09",
+  "notes": "NovaStudio Pro v6.1.1: Fixed built-in auto-updater on both Windows (PowerShell EncodedCommand + Unblock-File out-of-job relaunch) and macOS (native admin replace of /Applications/NovaStudio Pro.app + clean process shutdown), fixed YouTube login persistence (silent GIS background renewal, 42-min keepalive, fast login_hint reconnect without forced consent checkboxes, zero-flicker restart hydration, and visible Permanent Auto-Refresh OAuth button), and unlocked full host-level access (saved Gemini API key, AI providers, tools, updates) for paired Tailscale/LAN devices."
 }
