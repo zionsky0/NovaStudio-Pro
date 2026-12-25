@@ -1,10 +1,10 @@
 {
-  "version": "6.1.1",
-  "tag": "v6.1.1",
+  "version": "6.1.2",
+  "tag": "v6.1.2",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.1/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "64242f629ab04719ea7fe19046cdbc51f1ce9d9e41ecfeeb5f72e3adf7817922",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.1/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "f9be6243ba5f71ccb7945b6c5c2ff7604f934efc7c0d8e2926a6366954347a09",
-  "notes": "NovaStudio Pro v6.1.1: Fixed built-in auto-updater on both Windows (PowerShell EncodedCommand + Unblock-File out-of-job relaunch) and macOS (native admin replace of /Applications/NovaStudio Pro.app + clean process shutdown), fixed YouTube login persistence (silent GIS background renewal, 42-min keepalive, fast login_hint reconnect without forced consent checkboxes, zero-flicker restart hydration, and visible Permanent Auto-Refresh OAuth button), and unlocked full host-level access (saved Gemini API key, AI providers, tools, updates) for paired Tailscale/LAN devices."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.2/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "8ddfd6aad1ef6ca6c8513633e5168320f58daf114aa00c6a503544bfb9462f7a",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.2/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "2d8e2c0990b6875e256b6aae4b339ea5b60ae8258bbfe1a6088b7abf532b6ee4",
+  "notes": "NovaStudio Pro v6.1.2: Fixed New Session being overwritten by a previous session when switching browser tabs, fixed stale Refine clip count badge persisting after starting a New Session, and added manual Custom Clip Duration (seconds or minutes up to 60m stitched videos, with 45s / 3m / 9m / 15m quick presets) across Cloud AI Scout, Local Fast-Scout, Free Prompter, and AI Director Refine."
 }
