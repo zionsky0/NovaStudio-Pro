@@ -1,10 +1,10 @@
 {
-  "version": "6.0.1",
-  "tag": "v6.0.1",
+  "version": "6.1.0",
+  "tag": "v6.1.0",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.0.1/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "c5da1593ad86dad648d1d51ee8b37efb1b9a9408487081ce94075d9528586c1e",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.0.1/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "29b9de5554d38f828d77a08ffa3ce03af4359b96db2d46eb63dee992af7132de",
-  "notes": "NovaStudio Pro v6.0.1: Studio-wide 120-step Undo/Redo with right-click History Jump Menu (covers Queue removals, IN/OUT markers, Transcript quick-clips, Overlay layers, AI B-Roll cues, Output aspect ratio, Subtitles & Ctrl+K), plus fixed stale local transcripts leaking or hanging when switching to a new Queue video."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.0/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "396ca526e22ce0ff661b247cfea39465ce41c7c801776c7f0dadcc6bc30697db",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.0/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "d1a5d81e5d59fba982870b55f40297fa471f43d4669b3a5d1bef4f2bf3a72b99",
+  "notes": "NovaStudio Pro v6.1.0: Icon-only Preview & Quick Render buttons on compact AI cards, auto-dismiss countdown timer on finished/failed bottom job bars, smart default output folder names (no more NovaStudio_Montage prefix), Clean Cam Seam defaulted OFF, intuitive YouTube Calendar status colors (Grey=Not Uploaded, Blue=Scheduled, Green=Live), Replace Existing button in YouTube duplicate modal, automatic & self-healing YouTube queue paths on Vault folder/file renames, and Turbo Mode Render Top 3 fix + Render All + Pre-Render Keep/Bin Swipe Triage."
 }
