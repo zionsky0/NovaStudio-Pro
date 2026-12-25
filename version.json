@@ -1,10 +1,10 @@
 {
-  "version": "6.1.3",
-  "tag": "v6.1.3",
+  "version": "6.1.4",
+  "tag": "v6.1.4",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.3/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "526e2f1ee87d4aea800a67c8ef6a6f871e22315aa9e43102d7eceb9d7bdef9d0",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.3/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "d2daf4f790c0af68b444bd02164feb55b0b7b2cbd96fd8fe2c2222c757949091",
-  "notes": "NovaStudio Pro v6.1.3: Fixed custom long-form clip durations (8-10m+ stitched videos) by removing hardcoded 32s/75s boundary clamps and dynamically expanding Stage 0 transcript windows up to 1.45x target length, and restored the slim AI Suggestion Sessions switcher bar (+ New / Rename / Delete) in the right AI panel."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.4/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "83d50469666ca1f7a8023fcead00450496cbbc3db205fe8a7d98c8326350827c",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.4/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "e493fc6e485a7813df031e556b47168e1a81508b096aa7566049af3571f1fe32",
+  "notes": "NovaStudio Pro v6.1.4: Fixed macOS built-in auto-updater script terminating itself via pkill -f on /bin/sh -c (now executes from an isolated temp script file with bracket-guarded pkill so in-place replacement and automatic relaunch complete reliably)."
 }
