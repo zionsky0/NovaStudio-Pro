@@ -1,10 +1,10 @@
 {
-  "version": "6.0.0",
-  "tag": "v6.0.0",
+  "version": "6.0.1",
+  "tag": "v6.0.1",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.0.0/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "4472ac4373c4a8ec27c19ceb4c992edcaa32abbe7ab2546122ceff6ff34a4a0e",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.0.0/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "3bf8c91af56b3d334d98e63307a104e0d920a0cea77c18d790c45d852a45cd33",
-  "notes": "NovaStudio Pro v6.0.0: Clean NLE Studio UI with resizable panels & right-click context menus, Auto-Director v5.2 (center-motion podcast vs gameplay detection & split-pane zoom seam guard), Unified Semantic B-Roll Resolver v5.3, YouTube Release Calendar & background upload daemon v5.5, Multi-Layer Zero-Jitter ASS Subtitles v5.6, Portable Saved Workflows v5.7, Checkpointed 7-Stage Autopilot v5.8, Native MCP Server v5.9, Auto-Turbo 0-Quota RSS Channel Watcher Command Center, Desktop+Mobile Tinder Swipe Review Deck, 20x faster instant-remux 360p scrub proxies, macOS PyAV/PEP-668 local Whisper hardening, and starter MP3 archive removed."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.0.1/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "c5da1593ad86dad648d1d51ee8b37efb1b9a9408487081ce94075d9528586c1e",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.0.1/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "29b9de5554d38f828d77a08ffa3ce03af4359b96db2d46eb63dee992af7132de",
+  "notes": "NovaStudio Pro v6.0.1: Studio-wide 120-step Undo/Redo with right-click History Jump Menu (covers Queue removals, IN/OUT markers, Transcript quick-clips, Overlay layers, AI B-Roll cues, Output aspect ratio, Subtitles & Ctrl+K), plus fixed stale local transcripts leaking or hanging when switching to a new Queue video."
 }
