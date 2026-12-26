@@ -4304,6 +4304,14 @@ main {
   color: var(--ink-muted);
 }
 
+/* Clean borderless hero price caption (replaces bulky boxed bar) */
+.cine-price-note {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(207, 215, 227, 0.72);
+  margin: 2px 0 0;
+}
+
 @media (max-width: 960px) {
   .phrase-grid {
     grid-template-columns: 1fr;
