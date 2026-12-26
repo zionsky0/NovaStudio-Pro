@@ -1,10 +1,10 @@
 {
-  "version": "6.1.6",
-  "tag": "v6.1.6",
+  "version": "6.1.7",
+  "tag": "v6.1.7",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.6/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "e9d3dc01ad4a0e60e75d945c556feebc924368456aaf05849579c1ac2e8d1574",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.6/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "a87421a88bb6e043027224c1b1d557af25ded5214dbc9896e5023726842bffc0",
-  "notes": "NovaStudio Pro v6.1.6: Restored the slim sub-sequence tab switcher bar (+ Seq / Ren / Dup / Delete) in the Sequence panel, fixed long-form Arcs mode to stitch 6-16 distinct highlights across the full VOD instead of one uncut block, and upgraded AI Director prompting with Cold-Open Flash-Forward Teasers, 3-Gate Anti-Fragment/Dead-Zone Surgery, Concrete-Stakes Creator Packaging, and Beat-Budget Duration Math."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.7/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "836b689d9641ea964a639dc53516d905f7fe3171cf104c2480c339010ad407e0",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.7/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "8411d40633beff02521654e5b1d11222fe892631c198dab6b852412c3291af12",
+  "notes": "NovaStudio Pro v6.1.7: Running render/scout jobs no longer expire mid-job after 15 minutes, replaced the popping bottom bar with a persistent scrollable multi-render Output & Activity Dock + expandable Queue Drawer, and added live Vault population so individual clips and multi-beat Story Arcs stitch and appear in Vault as each one finishes."
 }
