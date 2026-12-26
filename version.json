@@ -1,10 +1,10 @@
 {
-  "version": "6.1.5",
-  "tag": "v6.1.5",
+  "version": "6.1.6",
+  "tag": "v6.1.6",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.5/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "e71c011aa625ebb9eeb6e682318340388b6244227103d92ad068d74bb1e1da04",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.5/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "e8f0a8074f4987de4c91243fd2758a53283064bea81e82026cbdb0d9735bdde5",
-  "notes": "NovaStudio Pro v6.1.5: Fixed Windows built-in auto-updater by replacing in-process Shell.Application with native Win32 CreateProcessW (CREATE_BREAKAWAY_FROM_JOB) + WMI fallback and persistent update logs so the installer survives parent Job Object termination; fixed macOS ReferenceError (updateWorkDir) in apply-update.sh."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.6/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "e9d3dc01ad4a0e60e75d945c556feebc924368456aaf05849579c1ac2e8d1574",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.6/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "a87421a88bb6e043027224c1b1d557af25ded5214dbc9896e5023726842bffc0",
+  "notes": "NovaStudio Pro v6.1.6: Restored the slim sub-sequence tab switcher bar (+ Seq / Ren / Dup / Delete) in the Sequence panel, fixed long-form Arcs mode to stitch 6-16 distinct highlights across the full VOD instead of one uncut block, and upgraded AI Director prompting with Cold-Open Flash-Forward Teasers, 3-Gate Anti-Fragment/Dead-Zone Surgery, Concrete-Stakes Creator Packaging, and Beat-Budget Duration Math."
 }
