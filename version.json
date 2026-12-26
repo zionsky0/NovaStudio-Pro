@@ -1,10 +1,10 @@
 {
-  "version": "6.1.7",
-  "tag": "v6.1.7",
+  "version": "6.1.9",
+  "tag": "v6.1.9",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.7/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "836b689d9641ea964a639dc53516d905f7fe3171cf104c2480c339010ad407e0",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.7/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "8411d40633beff02521654e5b1d11222fe892631c198dab6b852412c3291af12",
-  "notes": "NovaStudio Pro v6.1.7: Running render/scout jobs no longer expire mid-job after 15 minutes, replaced the popping bottom bar with a persistent scrollable multi-render Output & Activity Dock + expandable Queue Drawer, and added live Vault population so individual clips and multi-beat Story Arcs stitch and appear in Vault as each one finishes."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.9/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "7b2a8fb9ff727f3c5cd49955e16e683fbaa42eab5f671bbf3589358881bb7a5f",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.9/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "fe1535c5028167d12bb3de7f27e5941eb142054b3d556ee4ee50fbe4bec39965",
+  "notes": "NovaStudio Pro v6.1.9: Added a 120s FFmpeg stall watchdog + transient GPU fallback + batch-resilient clip isolation so one hung clip never kills a 300-clip batch, and added a Duplicate-Face Guard + 2-frame hysteresis so centered fullscreen facecams never duplicate the same face onto both top and bottom split-screen panes."
 }
