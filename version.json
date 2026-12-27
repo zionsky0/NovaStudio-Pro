@@ -1,10 +1,10 @@
 {
-  "version": "6.1.9",
-  "tag": "v6.1.9",
+  "version": "6.1.10",
+  "tag": "v6.1.10",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.9/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "7b2a8fb9ff727f3c5cd49955e16e683fbaa42eab5f671bbf3589358881bb7a5f",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.9/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "fe1535c5028167d12bb3de7f27e5941eb142054b3d556ee4ee50fbe4bec39965",
-  "notes": "NovaStudio Pro v6.1.9: Added a 120s FFmpeg stall watchdog + transient GPU fallback + batch-resilient clip isolation so one hung clip never kills a 300-clip batch, and added a Duplicate-Face Guard + 2-frame hysteresis so centered fullscreen facecams never duplicate the same face onto both top and bottom split-screen panes."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.10/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "cf5c5c75fb2ca19d001304df1f241117bdef2958df13365d8b77ea4671e69847",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.1.10/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "65e7edf11440af79d892fb424c3d233933bc8fb962b61df2a48de616e5a93617",
+  "notes": "NovaStudio Pro v6.1.10: Fixed Phrase Search returning 0 matches on YouTube videos whose json3 captions split words into sub-word syllable chunks (auto-heals already-cached transcripts too, preserving exact word timestamps), kept the Smart Transcript Find button compact, and silenced the Inno Setup Folder Exists prompt on Windows upgrades."
 }
