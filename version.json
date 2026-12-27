@@ -1,10 +1,10 @@
 {
-  "version": "6.2.4",
-  "tag": "v6.2.4",
+  "version": "6.3.0",
+  "tag": "v6.3.0",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.2.4/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "c70457b589841714db553b8ebe9b5425c3e439d1cc494397b85fed5615183073",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.2.4/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "c08eceed00c8187a5d900dda6a84ae4700229d8261af875eba282d4e44f600ff",
-  "notes": "NovaStudio Pro v6.2.4: Added 1-click Play/Loop button directly on Sequence card headers (no need to expand Details), Ultra Stitch fully directed multi-beat YouTube edit mode (14-48 rapid-fire micro-beats), Auto (AI Decides) dynamic clip count scaling by video length & quality, and zero-duplicate repeat Auto Scout / Find New."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.0/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "1cc255fa6064cd0aa71062a9d7a9f6ad179246ad013b3d317f651b561dad7d52",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.0/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "f953345d12930db3892ff164cd7e3b29acc79c45a86bcd5a7fc6c5722800c403",
+  "notes": "NovaStudio Pro v6.3.0 \u2014 Auto Thumbnail Studio: Automatically generates 1280x720 YouTube thumbnails using Smart Frame + Bold Title (free & instant) or Nano Banana AI (gemini-3.1-flash-image-preview with 4 creator styles + custom prompt), with live previews, 1-click regeneration on queue cards, and automatic YouTube thumbnails.set upload."
 }
