@@ -1,10 +1,10 @@
 {
-  "version": "6.3.1",
-  "tag": "v6.3.1",
+  "version": "6.3.3",
+  "tag": "v6.3.3",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.1/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "4fdd958f29126ff645c536dffeb1dbcdae2758861ca683d3f437c9f42a7be896",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.1/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "fe80cb4f04bd3d7380f2c0794caf969d6e890d5d8830c540c2cab659e1be41fd",
-  "notes": "NovaStudio Pro v6.3.1: Added the 1-click Play Arc button directly on Story Arc sequence card headers too (matching single clips and Grid/Zoom-Out Walls), on top of v6.3.0 Auto Thumbnail Studio (Smart Frame + Title & Nano Banana AI + YouTube auto-upload)."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.3/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "f93ca87afa0c39930eb14dbed14afa4f539a7962c56a47574e700fff5d611ee6",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.3/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "bb3da5c5fcae957332a0394795fec92bfa04f0b28ae3e99fe317b96e93ae3772",
+  "notes": "NovaStudio Pro v6.3.3: Automatically switches Framing from Streamer Split to Standard when selecting 16:9 or 21:9 aspect ratio (preventing accidental 5-way vertical split renders on horizontal long-form videos), and updated the parallel render progress bar to show Done X/N \u00b7 Encoding #Y so long clips never look stuck."
 }
