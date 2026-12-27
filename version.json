@@ -1,10 +1,10 @@
 {
-  "version": "6.2.0",
-  "tag": "v6.2.0",
+  "version": "6.2.4",
+  "tag": "v6.2.4",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.2.0/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "4b9883cb5dd1f8e85a742cd6ac8fefb67611ffcd03c75d4e2591007e092e02a2",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.2.0/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "e26ced0220aa38532f0d5ced8cf8745e34f0918c271aecea6d99bc4c7656abd1",
-  "notes": "NovaStudio Pro v6.2.0 \u2014 Prosody & Syllable-Intent Engine: Preserves true acoustic word ends & compact YouTube sub-word BPE timing, auto-profiles streaming BPE vs Whisper vs legacy 80ms captions, extracts speaker-normalized vocal stress/rant/punchline/deadpan/quote/ad-read-flatness signals for Fast Scout & Gemini AI Director, and triggers automatic emphasis pop + crisp pause release in ASS karaoke subtitles."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.2.4/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "c70457b589841714db553b8ebe9b5425c3e439d1cc494397b85fed5615183073",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.2.4/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "c08eceed00c8187a5d900dda6a84ae4700229d8261af875eba282d4e44f600ff",
+  "notes": "NovaStudio Pro v6.2.4: Added 1-click Play/Loop button directly on Sequence card headers (no need to expand Details), Ultra Stitch fully directed multi-beat YouTube edit mode (14-48 rapid-fire micro-beats), Auto (AI Decides) dynamic clip count scaling by video length & quality, and zero-duplicate repeat Auto Scout / Find New."
 }
