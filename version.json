@@ -1,10 +1,10 @@
 {
-  "version": "6.3.0",
-  "tag": "v6.3.0",
+  "version": "6.3.1",
+  "tag": "v6.3.1",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.0/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "1cc255fa6064cd0aa71062a9d7a9f6ad179246ad013b3d317f651b561dad7d52",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.0/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "f953345d12930db3892ff164cd7e3b29acc79c45a86bcd5a7fc6c5722800c403",
-  "notes": "NovaStudio Pro v6.3.0 \u2014 Auto Thumbnail Studio: Automatically generates 1280x720 YouTube thumbnails using Smart Frame + Bold Title (free & instant) or Nano Banana AI (gemini-3.1-flash-image-preview with 4 creator styles + custom prompt), with live previews, 1-click regeneration on queue cards, and automatic YouTube thumbnails.set upload."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.1/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "4fdd958f29126ff645c536dffeb1dbcdae2758861ca683d3f437c9f42a7be896",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.1/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "fe80cb4f04bd3d7380f2c0794caf969d6e890d5d8830c540c2cab659e1be41fd",
+  "notes": "NovaStudio Pro v6.3.1: Added the 1-click Play Arc button directly on Story Arc sequence card headers too (matching single clips and Grid/Zoom-Out Walls), on top of v6.3.0 Auto Thumbnail Studio (Smart Frame + Title & Nano Banana AI + YouTube auto-upload)."
 }
