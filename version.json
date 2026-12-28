@@ -1,10 +1,10 @@
 {
-  "version": "6.3.6",
-  "tag": "v6.3.6",
+  "version": "6.3.7",
+  "tag": "v6.3.7",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.6/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "32d9abbc31c174587832a0bfb2cec8781cd864fd046c2db76ab283fe15e7d335",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.6/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "2c213ccaac919f58eb4e3402a6a64080e7d173bb7c739a69f9d9ac4cccd67b0e",
-  "notes": "NovaStudio Pro v6.3.6: Fixed Fast Scout internal model notes leaking into YouTube descriptions, stopped local Vault folder names and filler word bigrams from leaking into YouTube tags & hashtags, and prevented false #AI tagging from model names."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.7/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "2c84af85e62f5549e3d3b6d206358a97f5c3844bf8eaa1a85dee6d5cb7f430e8",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.7/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "f1a395fdef7d47f39605532e0b03f999a1d28f7a328e5149a4f02a843077af84",
+  "notes": "NovaStudio Pro v6.3.7: Added Always-On-Top Overlay Asset to Clip Bumpers & Soundtrack \u2014 composite any PNG, GIF, WebM, or Green/Black-Screen MP4 on top of every clip at Start, Middle, End, or Always (Full Clip) with placement, size %, alpha/chroma-key, and automatic audio mixing."
 }
