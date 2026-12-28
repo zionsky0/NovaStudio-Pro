@@ -1,10 +1,10 @@
 {
-  "version": "6.3.7",
-  "tag": "v6.3.7",
+  "version": "6.3.8",
+  "tag": "v6.3.8",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.7/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "2c84af85e62f5549e3d3b6d206358a97f5c3844bf8eaa1a85dee6d5cb7f430e8",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.7/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "f1a395fdef7d47f39605532e0b03f999a1d28f7a328e5149a4f02a843077af84",
-  "notes": "NovaStudio Pro v6.3.7: Added Always-On-Top Overlay Asset to Clip Bumpers & Soundtrack \u2014 composite any PNG, GIF, WebM, or Green/Black-Screen MP4 on top of every clip at Start, Middle, End, or Always (Full Clip) with placement, size %, alpha/chroma-key, and automatic audio mixing."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.8/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "cce91593ef66f43b34ab4c4db51fb15f8a416e0404fdfdf51924440d2c239345",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.8/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "b84b67d5e628997029eec11526177a1e5a0bd61143a7f55a81f2d15f8390820b",
+  "notes": "NovaStudio Pro v6.3.8: Added a persistent multi-line Always Include in Description box in YouTube Upload Manager (auto-saved to disk & synced across devices) that automatically appends your links, socials, or disclaimers alongside AI descriptions, schedules, and live uploads without duplication."
 }
