@@ -1,10 +1,10 @@
 {
-  "version": "6.3.5",
-  "tag": "v6.3.5",
+  "version": "6.3.6",
+  "tag": "v6.3.6",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.5/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "7c2ac39d1201bc83c28c0d0a243dbc5373ed48b07af9e93bb9e14f3630525046",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.5/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "018d9916d95390dbf7325b4592ca56203a74d95b4d1973ff4f2fd258410294d2",
-  "notes": "NovaStudio Pro v6.3.5: Auto Thumbnails (Off / Frame + Title / Nano Banana AI) integrated directly inside the YouTube Upload Manager, plus automatic Published/Live status promotion for already-uploaded YouTube videos whose scheduled date has passed."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.6/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "32d9abbc31c174587832a0bfb2cec8781cd864fd046c2db76ab283fe15e7d335",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.6/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "2c213ccaac919f58eb4e3402a6a64080e7d173bb7c739a69f9d9ac4cccd67b0e",
+  "notes": "NovaStudio Pro v6.3.6: Fixed Fast Scout internal model notes leaking into YouTube descriptions, stopped local Vault folder names and filler word bigrams from leaking into YouTube tags & hashtags, and prevented false #AI tagging from model names."
 }
