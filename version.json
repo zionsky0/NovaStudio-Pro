@@ -1,10 +1,10 @@
 {
-  "version": "6.3.8",
-  "tag": "v6.3.8",
+  "version": "6.3.9",
+  "tag": "v6.3.9",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.8/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "cce91593ef66f43b34ab4c4db51fb15f8a416e0404fdfdf51924440d2c239345",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.8/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "b84b67d5e628997029eec11526177a1e5a0bd61143a7f55a81f2d15f8390820b",
-  "notes": "NovaStudio Pro v6.3.8: Added a persistent multi-line Always Include in Description box in YouTube Upload Manager (auto-saved to disk & synced across devices) that automatically appends your links, socials, or disclaimers alongside AI descriptions, schedules, and live uploads without duplication."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.9/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "2bb255f48d8ee083e3c56319756fbc06d24b7195dccd159498a6c4a7574c3b92",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.9/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "1bb38fead99634a6bef6087f7184718e395696cdfd269f15631e7316a91c5a05",
+  "notes": "NovaStudio Pro v6.3.9: Fixed transparent .webm overlay alpha decoding (forces libvpx-vp9/libvpx so WebM overlays preserve true transparency instead of rendering a black background) and fixed all right-click context menu clip actions (Remove Clip, Add to Sequence, Loop/Preview, Extend, Split, Duplicate, Move Up/Down)."
 }
