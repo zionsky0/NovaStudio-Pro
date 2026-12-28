@@ -1,10 +1,10 @@
 {
-  "version": "6.3.3",
-  "tag": "v6.3.3",
+  "version": "6.3.5",
+  "tag": "v6.3.5",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.3/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "f93ca87afa0c39930eb14dbed14afa4f539a7962c56a47574e700fff5d611ee6",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.3/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "bb3da5c5fcae957332a0394795fec92bfa04f0b28ae3e99fe317b96e93ae3772",
-  "notes": "NovaStudio Pro v6.3.3: Automatically switches Framing from Streamer Split to Standard when selecting 16:9 or 21:9 aspect ratio (preventing accidental 5-way vertical split renders on horizontal long-form videos), and updated the parallel render progress bar to show Done X/N \u00b7 Encoding #Y so long clips never look stuck."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.5/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "7c2ac39d1201bc83c28c0d0a243dbc5373ed48b07af9e93bb9e14f3630525046",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.5/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "018d9916d95390dbf7325b4592ca56203a74d95b4d1973ff4f2fd258410294d2",
+  "notes": "NovaStudio Pro v6.3.5: Auto Thumbnails (Off / Frame + Title / Nano Banana AI) integrated directly inside the YouTube Upload Manager, plus automatic Published/Live status promotion for already-uploaded YouTube videos whose scheduled date has passed."
 }
