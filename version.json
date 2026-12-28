@@ -1,10 +1,10 @@
 {
-  "version": "6.3.9",
-  "tag": "v6.3.9",
+  "version": "6.3.10",
+  "tag": "v6.3.10",
   "websiteUrl": "https://novastudiopro.tech/#download",
-  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.9/NovaStudio-Pro-Setup.exe",
-  "windowsSha256": "2bb255f48d8ee083e3c56319756fbc06d24b7195dccd159498a6c4a7574c3b92",
-  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.9/NovaStudio-Pro-macOS-AppleSilicon.zip",
-  "macSha256": "1bb38fead99634a6bef6087f7184718e395696cdfd269f15631e7316a91c5a05",
-  "notes": "NovaStudio Pro v6.3.9: Fixed transparent .webm overlay alpha decoding (forces libvpx-vp9/libvpx so WebM overlays preserve true transparency instead of rendering a black background) and fixed all right-click context menu clip actions (Remove Clip, Add to Sequence, Loop/Preview, Extend, Split, Duplicate, Move Up/Down)."
+  "windowsUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.10/NovaStudio-Pro-Setup.exe",
+  "windowsSha256": "80fdcc3e61be5cadbcbedf08c818580fe0e00ab48e3e761fa06b27324c49ca83",
+  "macUrl": "https://github.com/zionsky0/NovaStudio-Pro/releases/download/v6.3.10/NovaStudio-Pro-macOS-AppleSilicon.zip",
+  "macSha256": "22585406c3f865c7eec2a1f734508a263beee012f9ddb73282e839e276d0c7a8",
+  "notes": "NovaStudio Pro v6.3.10: Fixed Gemini API key saving/updating so new keys immediately replace old keys without restarting, reset the cached Gemini SDK client on key change, and surfaced exact Google 429 quota/key diagnostics."
 }
